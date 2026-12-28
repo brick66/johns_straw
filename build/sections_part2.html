@@ -1,0 +1,605 @@
+<!-- ====================================================================== -->
+<!-- SECTION 4: ARCHITECTURE & INDUSTRIAL DESIGN CONCEPTS                   -->
+<!-- ====================================================================== -->
+<section id="design" class="section">
+  <div class="section-header">
+    <span class="section-eyebrow">Section 04 &middot; Architecture &amp; Industrial Design</span>
+    <h2>Cooling Technologies &amp; Industrial Design Form Factors</h2>
+    <p class="section-lead">
+      Comparing four refrigeration architectures reveals why solid-state Hybrid TEC + Copper-Foam PCM is uniquely viable for a handheld straw—and how three distinct industrial designs serve portable, travel, and zero-tipping tabletop use cases.
+    </p>
+  </div>
+
+  <!-- Cooling Technology Comparison Table -->
+  <div class="card">
+    <h3>Cooling Technology Trade-Off Matrix</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cooling Technology</th>
+            <th>Realistic COP<sub>sys</sub></th>
+            <th>Mass &amp; Envelope</th>
+            <th>Orientation / Tilt</th>
+            <th>Noise</th>
+            <th>Hygiene &amp; Reliability</th>
+            <th>Engineering Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight">
+            <td><strong>Hybrid Peltier TEC + Cu-Foam PCM (Selected)</strong></td>
+            <td><strong>0.73&ndash;0.85</strong></td>
+            <td><strong>237&ndash;307&thinsp;g</strong>, &Oslash;&thinsp;56&thinsp;&times;&thinsp;88&thinsp;mm</td>
+            <td><strong>Any angle (360&deg; solid-state)</strong></td>
+            <td>&lt;&thinsp;33&thinsp;dBA</td>
+            <td>High (solid-state + pull-out auger)</td>
+            <td><span class="badge success">Optimal Portable &amp; Desktop</span></td>
+          </tr>
+          <tr>
+            <td><strong>Direct Inline TEC (No PCM Buffer)</strong></td>
+            <td>0.65&ndash;0.80</td>
+            <td>230&thinsp;g (at 30&thinsp;W) or &gt;&thinsp;2.5&thinsp;kg (at 450&thinsp;W)</td>
+            <td>360&deg;</td>
+            <td>33&ndash;58&thinsp;dBA</td>
+            <td>High</td>
+            <td><span class="badge danger">Fails Thermally</span> (&Delta;T only 0.7&ndash;4.1&thinsp;K at 30&thinsp;W)</td>
+          </tr>
+          <tr>
+            <td><strong>Miniature Rotary Vapor Compression (R600a/R134a)</strong></td>
+            <td>1.80&ndash;2.30</td>
+            <td>650&ndash;850&thinsp;g, bulky</td>
+            <td><strong>Fails &gt;&thinsp;35&deg; tilt</strong> (oil sump starvation)</td>
+            <td>42&ndash;48&thinsp;dBA</td>
+            <td>Moderate (refrigerant lines, vibration)</td>
+            <td><span class="badge warn">Tabletop Sidecar Only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Passive Swappable Freezer-Stick Straw (No USB-C)</strong></td>
+            <td>N/A (home freezer)</td>
+            <td>140&thinsp;g</td>
+            <td>360&deg;</td>
+            <td>0&thinsp;dBA</td>
+            <td>High</td>
+            <td><span class="badge">No USB-C</span> (depletes after ~0.7 can)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Industrial Design Form Factors Showcase -->
+  <div class="figure-card">
+    <div class="figure-header">
+      <h3>Three Industrial Design Form Factor Concepts</h3>
+      <span class="badge accent">CryoCollar Pod &middot; AeroWand Slim &middot; Sidecar Tower</span>
+    </div>
+    <img src="{{IMG_FORM_FACTORS}}" alt="Three USB-C Refrigerator Straw Industrial Design Form Factors" class="figure-img" />
+    <p class="figure-caption">
+      <strong>Industrial Design Exploration:</strong> From left to right—<strong>01 CryoCollar Pod</strong> (coaxial low-CG universal rim collar, 307&thinsp;g), <strong>02 AeroWand Slim</strong> (237&thinsp;g handheld/rim-clip travel wand), and <strong>03 Sidecar Chiller Tower</strong> (540&thinsp;g weighted zero-tipping tabletop station with arched 316L whip tube).
+    </p>
+  </div>
+
+  <!-- 3 Side-by-Side Concept Cards -->
+  <div class="grid-3">
+    <div class="card concept-card recommended">
+      <div class="card-header">
+        <span class="badge success">Recommended Primary Spec</span>
+        <h3>01 &mdash; CryoCollar Pod</h3>
+      </div>
+      <p class="concept-desc">
+        Universal portable + desk dock chiller; snaps coaxially onto 12 oz cans &amp; longneck bottles and bridges open pint glasses.
+      </p>
+      <ul class="spec-list">
+        <li><strong>Core:</strong> 48&thinsp;g PCM, 30&thinsp;W TEC, 27.4&thinsp;Wh (2S 18650 low-CG skirt), <strong>307&thinsp;g</strong></li>
+        <li><strong>Outlet (22&thinsp;&deg;C In):</strong> <strong>9.5&thinsp;&deg;C</strong> docked / <strong>10.4&thinsp;&deg;C</strong> portable</li>
+        <li><strong>Endurance:</strong> <strong>3.9&ndash;6.0&times;</strong> cans/charge (&infin; on USB-C)</li>
+        <li><strong>Mounting:</strong> Stepped elastomer skirt grips &Oslash;&thinsp;54&thinsp;mm can rim &amp; &Oslash;&thinsp;26.5&thinsp;mm bottle crown; fold-out 3-spoke rim bridge for pint glasses</li>
+      </ul>
+    </div>
+
+    <div class="card concept-card">
+      <div class="card-header">
+        <span class="badge">Ultra-Portable Travel</span>
+        <h3>02 &mdash; AeroWand Slim</h3>
+      </div>
+      <p class="concept-desc">
+        Slim handheld chiller wand held like a bombilla or hooked on a glass rim (active vents &amp; TEC stay strictly <em>above</em> the liquid line).
+      </p>
+      <ul class="spec-list">
+        <li><strong>Core:</strong> 28&thinsp;g PCM, 18&thinsp;W TEC, 18.5&thinsp;Wh (1&times; 21700), <strong>237&thinsp;g</strong></li>
+        <li><strong>Outlet (22&thinsp;&deg;C In):</strong> <strong>11.4&thinsp;&deg;C</strong> docked / <strong>12.5&thinsp;&deg;C</strong> portable</li>
+        <li><strong>Endurance:</strong> <strong>4.3&ndash;5.5&times;</strong> cans/charge</li>
+        <li><strong>Mounting:</strong> Hand-held while sipping or rests on silicone glass rim-clip (too top-heavy to leave unsupported on an empty 13.5&thinsp;g Al can)</li>
+      </ul>
+    </div>
+
+    <div class="card concept-card">
+      <div class="card-header">
+        <span class="badge">Zero-Tipping Desk Station</span>
+        <h3>03 &mdash; Sidecar Chiller Tower</h3>
+      </div>
+      <p class="concept-desc">
+        Home, office desk, and patio station sitting beside any vessel via an arched sanitary 316L stainless whip tube.
+      </p>
+      <ul class="spec-list">
+        <li><strong>Core:</strong> 75&thinsp;g PCM, 45&thinsp;W TEC (or micro-compressor), 44&thinsp;Wh, <strong>540&thinsp;g</strong></li>
+        <li><strong>Outlet (22&thinsp;&deg;C In):</strong> <strong>7.4&ndash;8.5&thinsp;&deg;C</strong></li>
+        <li><strong>Endurance:</strong> <strong>6.5&ndash;9.0&times;</strong> cans/charge (&infin; on USB-C)</li>
+        <li><strong>Mounting:</strong> Weighted tabletop base sits beside can, bottle, or cocktail glass—<strong>zero overturning moment</strong> on delicate glassware</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- SECTION 5: INTERNAL MECHANICAL & CLEANABILITY ARCHITECTURE             -->
+<!-- ====================================================================== -->
+<section id="mechanical" class="section">
+  <div class="section-header">
+    <span class="section-eyebrow">Section 05 &middot; Mechanical Design &amp; Hygiene</span>
+    <h2>Internal Mechanical &amp; Cleanability Architecture</h2>
+    <p class="section-lead">
+      A critical failure mode of specialty beverage hardware is biofilm buildup inside unbrushable micro-channels (iced coffee, milk, pulp juice, craft beer). CryoCollar eliminates this with a <strong>Two-Piece Tool-Free Pull-Apart Concentric Core</strong>.
+    </p>
+  </div>
+
+  <!-- Cutaway Figure -->
+  <div class="figure-card">
+    <div class="figure-header">
+      <h3>CryoCollar Internal Mechanical &amp; Thermal Cutaway</h3>
+      <span class="badge success">IPX6 Washdown &middot; Dishwasher-Safe Fluid Path</span>
+    </div>
+    <img src="{{IMG_CUTAWAY}}" alt="CryoCollar Internal Mechanical and Thermal Cutaway" class="figure-img" />
+    <p class="figure-caption">
+      <strong>Concentric Layered Construction:</strong> From inside out—removable 10-start helical fluted auger &rarr; 0.18&thinsp;mm electropolished 316L sanitary cladding &rarr; brazed C11000 copper foam impregnated with 48&thinsp;g +2.5&thinsp;&deg;C bio-ester PCM &rarr; dual 127-couple Peltier TECs &rarr; 360&deg; skived radial fins with top-intake/radial-exhaust centrifugal micro-blower &rarr; low-CG 2S 18650 battery skirt below the container rim plane.
+    </p>
+  </div>
+
+  <!-- 3 Architectural Pillars -->
+  <div class="grid-3">
+    <div class="card">
+      <div class="step-num">1</div>
+      <h3>Sanitary Straight Open Bore</h3>
+      <p>
+        Once disassembled, the permanent cold cylinder inside the pod is a <strong>straight, smooth, crevice-free &Oslash;&thinsp;32.0&thinsp;mm sanitary 316L-clad copper tube</strong> open at both ends. A standard sponge or bottle brush passes straight through under a kitchen faucet thanks to the <strong>IPX6 washdown-sealed</strong> electronics housing.
+      </p>
+    </div>
+    <div class="card">
+      <div class="step-num">2</div>
+      <h3>Dishwasher-Safe 10-Flute Auger</h3>
+      <p>
+        Twisting the top angled silicone mouthpiece <strong>90&deg;</strong> unlocks and extracts the solid 316L/anodized-core <strong>10-start helical screw insert</strong> (sealed with dual food-grade FKM/silicone O-rings) and lower dip tube. All micro-channels become <strong>completely exposed external grooves</strong> that rinse clean in seconds or go straight into a dishwasher utensil basket.
+      </p>
+    </div>
+    <div class="card">
+      <div class="step-num">3</div>
+      <h3>Low-CG Battery Skirt</h3>
+      <p>
+        Positioning the two 18650 Li-Ion cells horizontally/radially in the lower elastomer collar skirt drops the device center of gravity to <strong>8&thinsp;mm below the container rim plane</strong> (<em>z</em><sub>cg,dev</sub> = <em>H</em> &minus; 8&thinsp;mm), preventing empty 13.5&thinsp;g aluminum cans from tipping while preserving universal fit across cans, bottles, and pint glasses.
+      </p>
+    </div>
+  </div>
+
+  <!-- Deep-Dive: Container Compatibility & Tipping Stability Matrix -->
+  <details class="deep-dive">
+    <summary>
+      <span class="dd-pill">Technical Deep-Dive 5A</span>
+      <span class="dd-title">Container Compatibility, Hydraulics &amp; Empty-Container Center-of-Gravity Tipping Matrix</span>
+    </summary>
+    <div class="dd-body">
+      <p>
+        Worst-case static tipping stability is evaluated with only 15&thinsp;g of residual liquid remaining (<em>m</em><sub>rem</sub> = <em>m</em><sub>empty</sub> + 15&thinsp;g, container CG at <em>z</em><sub>cg,cont</sub> = 0.35&thinsp;<em>H</em>) and the 307&thinsp;g CryoCollar skirt centered at <em>z</em><sub>cg,dev</sub> = <em>H</em> &minus; 8&thinsp;mm:
+      </p>
+      <div class="eq-block">
+        z<sub>cg,combined</sub> = <span class="frac"><span class="num">m<sub>rem</sub> &middot; z<sub>cg,cont</sub> + m<sub>dev</sub> &middot; z<sub>cg,dev</sub></span><span class="den">m<sub>rem</sub> + m<sub>dev</sub></span></span>, &nbsp;&nbsp;&nbsp;
+        &theta;<sub>tip</sub> = arctan<span class="paren">(</span><span class="frac"><span class="num">D<sub>base</sub> / 2</span><span class="den">z<sub>cg,combined</sub></span></span><span class="paren">)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Container Type</th>
+              <th>Key Dimensions &amp; Empty Mass</th>
+              <th>Dip Tube Used (&Oslash;&thinsp;9.0&thinsp;mm OD)</th>
+              <th>Suction &Delta;P<sub>total</sub></th>
+              <th>CO<sub>2</sub> Anti-Foam</th>
+              <th>Empty-Container Tip Angle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>12 oz Aluminum Can (355&thinsp;mL)</strong></td>
+              <td><em>H</em> = 122&thinsp;mm, D-tab min 14.8&thinsp;mm, base 54&thinsp;mm, empty 13.5&thinsp;g</td>
+              <td>Short 132&thinsp;mm (&Oslash;&thinsp;6.5&thinsp;mm ID / 9.0&thinsp;mm OD)</td>
+              <td><strong>4.02&thinsp;kPa</strong></td>
+              <td><span class="badge success">Pass</span> (1.81&thinsp;kPa fric)</td>
+              <td><strong>14.0&deg;</strong> (&gt;&thinsp;28&deg; at &ge;&thinsp;30% full)</td>
+            </tr>
+            <tr>
+              <td><strong>12 oz Longneck Bottle (355&thinsp;mL)</strong></td>
+              <td><em>H</em> = 232&thinsp;mm, neck ID 17.2&thinsp;mm, base 61&thinsp;mm, empty 205&thinsp;g</td>
+              <td>Telescoping / Long 242&thinsp;mm (&Oslash;&thinsp;9.0&thinsp;mm OD)</td>
+              <td><strong>5.14&thinsp;kPa</strong></td>
+              <td><span class="badge success">Pass</span> (1.81&thinsp;kPa fric)</td>
+              <td><strong>10.5&deg;</strong> (205&thinsp;g glass stabilizes base)</td>
+            </tr>
+            <tr>
+              <td><strong>16 oz Pint Glass (473&thinsp;mL)</strong></td>
+              <td><em>H</em> = 148&thinsp;mm, rim &Oslash;&thinsp;86&thinsp;mm, base 63&thinsp;mm, empty 310&thinsp;g</td>
+              <td>Short 158&thinsp;mm + 3-spoke rim bridge</td>
+              <td><strong>4.29&thinsp;kPa</strong></td>
+              <td><span class="badge success">Pass</span> (1.81&thinsp;kPa fric)</td>
+              <td><strong>18.4&deg;</strong> (coaxial CG over glass)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ====================================================================== -->
+<!-- SECTION 6: SIMULATION BENCHMARKS & 6 FUNDAMENTAL TRADE-OFF KNOBS       -->
+<!-- ====================================================================== -->
+<section id="tradeoffs" class="section">
+  <div class="section-header">
+    <span class="section-eyebrow">Section 06 &middot; Parametric Benchmarks &amp; Sensitivity</span>
+    <h2>Validated Simulation Benchmarks &amp; Engineering Trade-Offs</h2>
+    <p class="section-lead">
+      Every number below is computed directly by the 0.25&thinsp;s transient coupled Python simulation (<code>sim_refrigerator_straw.py</code>) across a 355&thinsp;mL room-temperature can (22.0&thinsp;&deg;C drink, 25.0&thinsp;&deg;C ambient, 18&thinsp;&times;&thinsp;20&thinsp;mL sips).
+    </p>
+  </div>
+
+  <!-- Validated 7-Mode Benchmarks Table -->
+  <div class="card">
+    <h3>Validated Operating Mode Benchmarks (Modes A&ndash;G)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Operating Mode / Configuration</th>
+            <th>1st Sip</th>
+            <th>Avg Sip</th>
+            <th>Last Sip (#18)</th>
+            <th>Avg &Delta;T</th>
+            <th>Battery / Can</th>
+            <th>Cans / Charge</th>
+            <th>Mass</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-danger">
+            <td><strong>A. Direct 30W Inline TEC (No PCM Buffer, 0s wait)</strong></td>
+            <td>21.1&thinsp;&deg;C</td>
+            <td>17.9&thinsp;&deg;C</td>
+            <td>17.0&thinsp;&deg;C</td>
+            <td>&minus;4.1&thinsp;K <em>(Fails)</em></td>
+            <td>2.27&thinsp;Wh</td>
+            <td>11.1&times;</td>
+            <td>234&thinsp;g</td>
+          </tr>
+          <tr>
+            <td><strong>B. Impatient Portable Start (60&thinsp;s pre-chill)</strong></td>
+            <td>13.1&thinsp;&deg;C</td>
+            <td>12.6&thinsp;&deg;C</td>
+            <td>12.2&thinsp;&deg;C</td>
+            <td>&minus;9.4&thinsp;K</td>
+            <td>4.78&thinsp;Wh</td>
+            <td>5.3&times;</td>
+            <td>307&thinsp;g</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>C. Standard Portable Mode (240&thinsp;s / 4m pre-chill)</strong></td>
+            <td><strong>9.6&thinsp;&deg;C</strong></td>
+            <td><strong>10.4&thinsp;&deg;C</strong></td>
+            <td><strong>12.1&thinsp;&deg;C</strong></td>
+            <td><strong>&minus;11.6&thinsp;K</strong></td>
+            <td><strong>6.47&thinsp;Wh</strong></td>
+            <td><strong>3.9&times;</strong></td>
+            <td><strong>307&thinsp;g</strong></td>
+          </tr>
+          <tr>
+            <td><strong>D. Deep Portable Pre-Freeze (420&thinsp;s / 7m pre-chill)</strong></td>
+            <td>9.4&thinsp;&deg;C</td>
+            <td>9.5&thinsp;&deg;C</td>
+            <td>9.7&thinsp;&deg;C</td>
+            <td>&minus;12.5&thinsp;K</td>
+            <td>8.16&thinsp;Wh</td>
+            <td>3.1&times;</td>
+            <td>307&thinsp;g</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>E. Grab-from-USB-C-Dock (100% Frozen at t=0, Battery Sip)</strong></td>
+            <td><strong>9.2&thinsp;&deg;C</strong></td>
+            <td><strong>9.5&thinsp;&deg;C</strong></td>
+            <td><strong>9.6&thinsp;&deg;C</strong></td>
+            <td><strong>&minus;12.5&thinsp;K</strong></td>
+            <td><strong>4.22&thinsp;Wh</strong></td>
+            <td><strong>6.0&times;</strong></td>
+            <td><strong>307&thinsp;g</strong></td>
+          </tr>
+          <tr>
+            <td><strong>F. AeroWand Slim Variant (28&thinsp;g PCM, 18&thinsp;W TEC, 18.5&thinsp;Wh)</strong></td>
+            <td>9.5&thinsp;&deg;C</td>
+            <td>12.5&thinsp;&deg;C</td>
+            <td>13.7&thinsp;&deg;C</td>
+            <td>&minus;9.5&thinsp;K</td>
+            <td>4.00&thinsp;Wh</td>
+            <td>4.3&times;</td>
+            <td>237&thinsp;g</td>
+          </tr>
+          <tr>
+            <td><strong>G. 0&thinsp;&deg;C Water-Ice Core + Drain Valve (Docked Start)</strong></td>
+            <td><strong>7.7&thinsp;&deg;C</strong></td>
+            <td><strong>7.9&thinsp;&deg;C</strong></td>
+            <td><strong>8.0&thinsp;&deg;C</strong></td>
+            <td><strong>&minus;14.1&thinsp;K</strong></td>
+            <td><strong>4.22&thinsp;Wh</strong></td>
+            <td><strong>6.0&times;</strong></td>
+            <td><strong>307&thinsp;g</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 6 Fundamental Engineering Trade-Off Knobs -->
+  <h3 class="subsection-title">Six Fundamental Engineering Trade-Off Knobs</h3>
+  <div class="grid-2">
+    <!-- Knob 1 -->
+    <div class="card tradeoff-card">
+      <div class="card-header">
+        <span class="badge accent">Knob 01</span>
+        <h4>Channel Radial Gap (<em>H</em><sub>gap</sub>: 0.40 &harr; 1.30&thinsp;mm)</h4>
+      </div>
+      <p>
+        <strong>Pareto Sweet Spot: 0.70&ndash;0.75&thinsp;mm across <em>N</em> = 10 flutes</strong> (&epsilon; = 63.9%, &Delta;P<sub>fric</sub> = 1.81&thinsp;kPa, CO<sub>2</sub>-safe).
+      </p>
+      <details class="deep-dive compact">
+        <summary><span class="dd-pill">Sensitivity Data</span> <span class="dd-title">Tight vs. Wide Gap Physics</span></summary>
+        <div class="dd-body">
+          <ul>
+            <li><strong>Tighter gap (0.40&thinsp;mm):</strong> Raises &epsilon; to 74.0% (7.6&thinsp;&deg;C outlet), <em>but</em> viscous friction explodes to <strong>9.19&thinsp;kPa</strong> (11.4&thinsp;kPa total suction), flashing CO<sub>2</sub> into foam and straining oral suction.</li>
+            <li><strong>Wider gap (1.30&thinsp;mm):</strong> Drops total suction to 2.63&thinsp;kPa, <em>but</em> &epsilon; falls to 53.1% (11.5&thinsp;&deg;C outlet).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- Knob 2 -->
+    <div class="card tradeoff-card">
+      <div class="card-header">
+        <span class="badge accent">Knob 02</span>
+        <h4>Sip Volumetric Flow Rate (<em>V&#775;</em><sub>sip</sub>: 5 &harr; 14&thinsp;mL/s)</h4>
+      </div>
+      <p>
+        <strong>Leisurely sipping at 5.0&thinsp;mL/s delivers ice-cold 6.9&thinsp;&deg;C (&Delta;T = &minus;15.1&thinsp;K)</strong> because NTU = <em>UA</em>/(<em>m&#775; c<sub>p</sub></em>) rises directly with residence time.
+      </p>
+      <details class="deep-dive compact">
+        <summary><span class="dd-pill">Sensitivity Data</span> <span class="dd-title">Flow Rate &amp; User Pacing</span></summary>
+        <div class="dd-body">
+          <ul>
+            <li><strong>Slow sip (5.0&thinsp;mL/s):</strong> &epsilon; climbs to <strong>77.6%</strong> (6.9&thinsp;&deg;C outlet).</li>
+            <li><strong>Fast gulp (14.0&thinsp;mL/s):</strong> Pulls <strong>589&thinsp;W<sub>th</sub></strong> peak flux and drops &epsilon; to <strong>47.2%</strong> (12.7&thinsp;&deg;C outlet). A subtle LED/acoustic flow-pace cue trains users toward the optimal 6&ndash;8&thinsp;mL/s draw.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- Knob 3 -->
+    <div class="card tradeoff-card">
+      <div class="card-header">
+        <span class="badge accent">Knob 03</span>
+        <h4>Peltier TEC Drive Power (<em>P</em><sub>TEC</sub>: 12 &harr; 50&thinsp;W)</h4>
+      </div>
+      <p>
+        <strong>Pareto Sweet Spot: 28&ndash;32&thinsp;W<sub>e</sub> (COP<sub>TEC</sub> &approx; 0.77&ndash;0.85)</strong>—operating in the sub-<em>I</em><sub>max</sub> sweet spot before quadratic <em>I</em><sup>2</sup><em>R</em> Joule heating ruins efficiency.
+      </p>
+      <details class="deep-dive compact">
+        <summary><span class="dd-pill">Sensitivity Data</span> <span class="dd-title">COP Collapse Above 60% I<sub>max</sub></span></summary>
+        <div class="dd-body">
+          <ul>
+            <li><strong>Under-driven (12&thinsp;W):</strong> High COP<sub>TEC</sub> = 0.92 (10.6 cans/charge), but inter-sip recharge is too slow (16.7&thinsp;&deg;C avg).</li>
+            <li><strong>Over-driven (50&thinsp;W):</strong> Hot-sink climbs to <strong>50.1&thinsp;&deg;C</strong> and COP<sub>TEC</sub> collapses to <strong>0.57</strong> (2.7 cans/charge) for only 0.7&thinsp;&deg;C colder sips than 30&thinsp;W.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- Knob 4 -->
+    <div class="card tradeoff-card">
+      <div class="card-header">
+        <span class="badge accent">Knob 04</span>
+        <h4>PCM Mass &amp; USB-C Desk Coaster (28 &harr; 75&thinsp;g)</h4>
+      </div>
+      <p>
+        <strong>48&thinsp;g PCM + 45&thinsp;W Magnetic Desk Coaster</strong> eliminates the 4-minute portable pre-chill wait and boosts untethered capacity from <strong>3.9 to 6.0 cans/charge</strong>.
+      </p>
+      <details class="deep-dive compact">
+        <summary><span class="dd-pill">Sensitivity Data</span> <span class="dd-title">Mass vs. Thermal Fade</span></summary>
+        <div class="dd-body">
+          <ul>
+            <li>Every <strong>10&thinsp;g</strong> of +2.5&thinsp;&deg;C bio-ester PCM adds <strong>2.12&thinsp;kJ</strong> of latent buffer (~2 rapid back-to-back sips unassisted) at a total mass cost of ~16&thinsp;g including copper foam.</li>
+            <li>48&thinsp;g prevents thermal fade across an 18-sip drink at a 25&thinsp;s pace while keeping total device weight near 300&thinsp;g. The Desk Coaster saves <strong>2.25&thinsp;Wh</strong> of battery pre-chill drain per session.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- Knob 5 -->
+    <div class="card tradeoff-card">
+      <div class="card-header">
+        <span class="badge accent">Knob 05</span>
+        <h4>PCM Melting Temp (0.0&thinsp;&deg;C vs. +2.5&thinsp;&deg;C vs. +5.8&thinsp;&deg;C)</h4>
+      </div>
+      <p>
+        <strong>+2.5&thinsp;&deg;C Bio-Ester is intrinsically freeze-proof</strong> with zero moving fluid valves, trading only 1.6&thinsp;&deg;C vs. 0&thinsp;&deg;C water-ice.
+      </p>
+      <details class="deep-dive compact">
+        <summary><span class="dd-pill">Sensitivity Data</span> <span class="dd-title">Ice vs. Bio-Ester vs. Tetradecane</span></summary>
+        <div class="dd-body">
+          <ul>
+            <li><strong>0.0&thinsp;&deg;C Water/Ice:</strong> 1.6&thinsp;&deg;C colder sips (7.9&thinsp;&deg;C vs. 9.5&thinsp;&deg;C) and 57% higher latent heat per gram (333.5 vs. 212&thinsp;kJ/kg), <em>but</em> requires a fail-safe air-break gravity drain valve so stagnant beverage cannot freeze solid in the 0.72&thinsp;mm flutes.</li>
+            <li><strong>+5.8&thinsp;&deg;C n-Tetradecane:</strong> Freeze-safe (227&thinsp;kJ/kg), but raises outlet temp ~2.1&thinsp;&deg;C warmer than +2.5&thinsp;&deg;C bio-ester.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- Knob 6 -->
+    <div class="card tradeoff-card">
+      <div class="card-header">
+        <span class="badge accent">Knob 06</span>
+        <h4>Drinking Pace / Sip Interval (10&thinsp;s &harr; 40&thinsp;s)</h4>
+      </div>
+      <p>
+        At a <strong>40&thinsp;s casual pace</strong>, Sip #1 through Sip #18 stay locked flat at <strong>9.58&thinsp;&deg;C</strong>; chugging every 10&thinsp;s outpaces TEC recharge.
+      </p>
+      <details class="deep-dive compact">
+        <summary><span class="dd-pill">Sensitivity Data</span> <span class="dd-title">Inter-Sip Recharge Energy Balance</span></summary>
+        <div class="dd-body">
+          <ul>
+            <li><strong>Casual pace (40&thinsp;s interval):</strong> The 21.8&thinsp;W<sub>th</sub> TEC replenishes <strong>818&thinsp;J</strong> over each 37.5&thinsp;s pause—matching the ~965&thinsp;J removed per sip so PCM never depletes.</li>
+            <li><strong>Chugging (10&thinsp;s interval):</strong> Outpaces TEC recharge, depleting the PCM latent buffer by <strong>Sip #11</strong> and warming Sip #18 to <strong>17.1&thinsp;&deg;C</strong>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- SECTION 7: PRODUCT REQUIREMENT DOCUMENT & ENGINEERING SPECIFICATION    -->
+<!-- ====================================================================== -->
+<section id="spec" class="section">
+  <div class="section-header">
+    <span class="section-eyebrow">Section 07 &middot; Hardware Specification</span>
+    <h2>Product Requirement Document &mdash; <code>CryoCollar Pro &mdash; Rev 1.0</code></h2>
+    <p class="section-lead">
+      Complete subsystem-level engineering specification, food-contact compliance standards, and high-volume BOM/MSRP commercial targets.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Subsystem</th>
+            <th>Parameter</th>
+            <th>Engineering Specification</th>
+            <th>Design Rationale / Standard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2"><strong>Form Factor &amp; Mass</strong></td>
+            <td>Outer Envelope (Pod)</td>
+            <td>&Oslash;&thinsp;56.0&thinsp;mm OD &times; 88.0&thinsp;mm height (excluding mouthpiece &amp; dip tube)</td>
+            <td>Matches &Oslash;&thinsp;54&thinsp;mm standard beverage can rim profile</td>
+          </tr>
+          <tr>
+            <td>Total Dry Mass</td>
+            <td><strong>307&thinsp;g</strong> (with short dip tube); 322&thinsp;g (with telescoping bottle dip tube)</td>
+            <td>Low-CG battery skirt prevents empty-can tipping (&theta;<sub>tip</sub> &ge;&thinsp;14&deg;)</td>
+          </tr>
+          <tr>
+            <td rowspan="5"><strong>Thermal &amp; HX Core</strong></td>
+            <td>Removable HX Core</td>
+            <td>10-start helical fluted 316L/6061-clad auger; <em>D</em><sub>bore</sub> = 32.0&thinsp;mm, <em>L</em> = 82.0&thinsp;mm, <em>H</em><sub>gap</sub> = 0.72&thinsp;mm, <em>W</em><sub>ch</sub> = 4.12&thinsp;mm</td>
+            <td><em>A</em><sub>eff</sub> = 106.8&thinsp;cm<sup>2</sup>, <em>UA</em> = 33.9&thinsp;W/K, &epsilon; = 63.9% at 8&thinsp;mL/s; tool-free pull-out cleaning</td>
+          </tr>
+          <tr>
+            <td>Wetted Food-Contact Materials</td>
+            <td>Electropolished 316L Stainless Steel (<em>R<sub>a</sub></em> &lt;&thinsp;0.2&thinsp;&mu;m), platinum-cured medical-grade silicone, FDA-grade PEEK dip-tube insulator</td>
+            <td>FDA 21 CFR / NSF-51 compliant; taste-neutral; suppresses CO<sub>2</sub> bubble nucleation</td>
+          </tr>
+          <tr>
+            <td>Thermal Capacitor (PCM)</td>
+            <td><strong>48&thinsp;g food-safe bio-based fatty ester eutectic</strong> (<em>T<sub>m</sub></em> = +2.5&thinsp;&deg;C, &Delta;<em>H<sub>f</sub></em> = 212&thinsp;kJ/kg) vacuum-impregnated into 44&thinsp;g brazed open-cell C11000 copper foam (88% porosity)</td>
+            <td>10.2&thinsp;kJ latent (12.8&thinsp;kJ total) buffer; <em>R</em><sub>th</sub> = 0.0095&thinsp;K/W; hermetically laser-welded; <strong>zero channel-freeze risk</strong></td>
+          </tr>
+          <tr>
+            <td>Active Refrigeration</td>
+            <td>2&times; custom 127-couple Bi<sub>2</sub>Te<sub>3</sub> curved/faceted Peltier modules driven at &le;&thinsp;30&thinsp;W<sub>e</sub> (55% <em>I</em><sub>max</sub>)</td>
+            <td><em>Q<sub>c</sub></em> = 21.8&thinsp;W<sub>th</sub> at 2.5&thinsp;&deg;C core / 25&thinsp;&deg;C ambient (COP<sub>TEC</sub> = 0.73&ndash;0.86)</td>
+          </tr>
+          <tr>
+            <td>Air Heat Rejection</td>
+            <td>360&deg; radial skived Al/Cu fin ring (<em>R</em><sub>th</sub> = 0.28&thinsp;K/W) + top-intake / radial-exhaust brushless centrifugal micro-blower (1.5&thinsp;W, IPX5 coated)</td>
+            <td>Exhaust directed <strong>radially outward &amp; slightly upward</strong>, away from user&rsquo;s face and container</td>
+          </tr>
+          <tr>
+            <td rowspan="2"><strong>Hydraulics</strong></td>
+            <td>Dip Tubes Included</td>
+            <td>132&thinsp;mm can/tumbler tube + 242&thinsp;mm longneck bottle tube (&Oslash;&thinsp;6.5&thinsp;mm ID / &Oslash;&thinsp;9.0&thinsp;mm insulated OD) + 3-spoke fold-out glass bridge</td>
+            <td>Fits &ge;&thinsp;14.8&thinsp;mm can tabs, &ge;&thinsp;17.2&thinsp;mm bottle necks, and 70&ndash;100&thinsp;mm open glasses</td>
+          </tr>
+          <tr>
+            <td>Oral Suction &amp; Dead Volume</td>
+            <td><strong>4.02&thinsp;kPa</strong> (can) to <strong>5.14&thinsp;kPa</strong> (bottle) at 8&thinsp;mL/s; HX fluid holdup 4.7&thinsp;mL (10.4&thinsp;mL total with dip tube)</td>
+            <td>Effortless sip draw; carbonated-beverage safe; minimal residual liquid between sips</td>
+          </tr>
+          <tr>
+            <td rowspan="2"><strong>Battery &amp; USB-C PD</strong></td>
+            <td>Internal Battery Pack</td>
+            <td><strong>2S1P High-Energy 18650 Li-Ion</strong> (2&thinsp;&times;&thinsp;3,700&thinsp;mAh, 7.4&thinsp;V nom, <strong>27.4&thinsp;Wh</strong>, 105&thinsp;g, 3C continuous rating) with BMS &amp; cell balancing</td>
+            <td><strong>3.9 cans/charge</strong> standalone portable; <strong>6.0 cans/charge</strong> starting off USB-C Desk Dock</td>
+          </tr>
+          <tr>
+            <td>USB-C Charging &amp; Pass-Through</td>
+            <td><strong>USB-C PD 3.0 Sink (5V/9V/15V/20V, up to 45&thinsp;W)</strong> waterproof IPX6 port + magnetic pogo-pin Desk Coaster (1.8&thinsp;W standby freeze hold)</td>
+            <td>0&thinsp;&rarr;&thinsp;80% battery charge + full PCM re-freeze in <strong>32 minutes</strong>; unlimited continuous desktop cooling</td>
+          </tr>
+          <tr>
+            <td rowspan="2"><strong>Controls &amp; Safety</strong></td>
+            <td>Sensor &amp; Control Suite</td>
+            <td>Dual NTC thermistors (+0.6&thinsp;&deg;C PCM floor, 58&thinsp;&deg;C hot-sink cutoff), MEMS differential sip-pressure sensor, 3-axis IMU tilt/idle sleep, 360&deg; cyan LED frost-charge ring</td>
+            <td>Auto-throttles blower to 1.6&thinsp;W whisper mode (&lt;&thinsp;24&thinsp;dBA) once PCM reaches 100% freeze</td>
+          </tr>
+          <tr>
+            <td>Acoustics &amp; Ingress</td>
+            <td>&le;&thinsp;33&thinsp;dBA active cooling at 0.5&thinsp;m; <strong>IPX6</strong> washdown body + <strong>dishwasher-safe</strong> removable fluid path</td>
+            <td>Safe under kitchen tap; zero electronic contact with beverage</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>Commercial</strong></td>
+            <td>Target BOM / Retail</td>
+            <td>Estimated high-volume BOM <strong>$52&ndash;$58</strong>; Target MSRP <strong>$159</strong> (including USB-C Magnetic Desk Coaster &amp; 2 dip tubes)</td>
+            <td>Comparable margin structure to active temperature-controlled smart mugs (e.g., Ember)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- SECTION 8: REPRODUCIBLE PYTHON SIMULATION SOURCE CODE                  -->
+<!-- ====================================================================== -->
+<section id="code" class="section">
+  <div class="section-header">
+    <span class="section-eyebrow">Section 08 &middot; Reproducible Model</span>
+    <h2>Complete Python Physics Simulation Source</h2>
+    <p class="section-lead">
+      Expand below to inspect or copy the complete, zero-dependency Python 3 simulation (<code>sim_refrigerator_straw.py</code>) that powers every benchmark, trade-off sweep, and interactive chart in this report.
+    </p>
+  </div>
+
+  <details class="deep-dive">
+    <summary>
+      <span class="dd-pill">Source Code</span>
+      <span class="dd-title">sim_refrigerator_straw.py &mdash; Coupled Thermo-Fluid, TEC, PCM, Hydraulic &amp; Battery Model (638 lines)</span>
+    </summary>
+    <div class="dd-body">
+      <div class="code-toolbar">
+        <span class="code-filename">sim_refrigerator_straw.py</span>
+        <button class="copy-btn" data-copy="pythonSource">Copy Python Simulation</button>
+      </div>
+      <div class="code-wrap">
+        <pre><code id="pythonSource">{{PYTHON_SOURCE_ESCAPED}}</code></pre>
+      </div>
+    </div>
+  </details>
+</section>

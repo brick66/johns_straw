@@ -1,0 +1,1190 @@
+<section id="simulator" class="section">
+  <style>
+    #simulator .sim-shell {
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    #simulator .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+    #simulator .sim-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text, #0f172a);
+    }
+    #simulator .sim-subtitle {
+      margin: 0.35rem 0 0;
+      font-size: 0.875rem;
+      color: var(--muted, #475569);
+      max-width: 62ch;
+    }
+    #simulator .sim-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    #simulator .sim-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border, #e2e8f0);
+      background: var(--surface-2, #f8fafc);
+      white-space: nowrap;
+    }
+    #simulator .sim-badge.ok {
+      color: var(--success, #059669);
+      border-color: color-mix(in srgb, var(--success, #059669) 35%, var(--border, #e2e8f0));
+    }
+    #simulator .sim-badge.warn {
+      color: var(--warning, #d97706);
+      border-color: color-mix(in srgb, var(--warning, #d97706) 40%, var(--border, #e2e8f0));
+    }
+    #simulator .sim-badge.err {
+      color: var(--danger, #dc2626);
+      border-color: color-mix(in srgb, var(--danger, #dc2626) 40%, var(--border, #e2e8f0));
+    }
+
+    #simulator .sim-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 0 1.15rem;
+    }
+    #simulator .sim-presets-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted, #475569);
+      margin-right: 0.25rem;
+    }
+    #simulator .sim-preset-btn {
+      appearance: none;
+      border: 1px solid var(--border, #e2e8f0);
+      background: var(--surface-2, #f8fafc);
+      color: var(--text, #0f172a);
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    #simulator .sim-preset-btn:hover {
+      border-color: var(--accent, #0284c7);
+    }
+    #simulator .sim-preset-btn.active {
+      background: var(--accent, #0284c7);
+      border-color: var(--accent, #0284c7);
+      color: #ffffff;
+    }
+
+    #simulator .sim-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 1080px) {
+      #simulator .sim-kpi-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      #simulator .sim-kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    #simulator .sim-kpi {
+      background: var(--surface-2, #f8fafc);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      min-width: 0;
+    }
+    #simulator .sim-kpi-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted, #475569);
+      line-height: 1.25;
+    }
+    #simulator .sim-kpi-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--text, #0f172a);
+      margin-top: 0.25rem;
+      line-height: 1.2;
+    }
+    #simulator .sim-kpi-sub {
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted, #475569);
+      margin-top: 0.25rem;
+      line-height: 1.3;
+    }
+
+    #simulator .sim-workbench {
+      display: grid;
+      grid-template-columns: minmax(290px, 410px) minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      #simulator .sim-workbench {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #simulator .sim-panel {
+      background: var(--surface-2, #f8fafc);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+    #simulator .sim-panel + .sim-panel,
+    #simulator .sim-panel + details.deep-dive,
+    #simulator details.deep-dive + .sim-panel {
+      margin-top: 1rem;
+    }
+    #simulator .sim-panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+    #simulator .sim-panel-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text, #0f172a);
+    }
+    #simulator .sim-panel-hint {
+      font-size: 0.75rem;
+      color: var(--muted, #475569);
+    }
+
+    #simulator .sim-field {
+      margin-bottom: 0.85rem;
+    }
+    #simulator .sim-field:last-child {
+      margin-bottom: 0;
+    }
+    #simulator .sim-field-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.8rem;
+    }
+    #simulator .sim-field-label {
+      color: var(--muted, #475569);
+      font-weight: 500;
+    }
+    #simulator .sim-field-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--text, #0f172a);
+      font-size: 0.8rem;
+    }
+    #simulator .sim-select {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border, #e2e8f0);
+      background: var(--surface, #ffffff);
+      color: var(--text, #0f172a);
+      font-size: 0.82rem;
+      font-weight: 500;
+      outline: none;
+    }
+    #simulator .sim-select:focus {
+      border-color: var(--accent, #0284c7);
+    }
+    #simulator .sim-range {
+      width: 100%;
+      accent-color: var(--accent, #0284c7);
+      cursor: pointer;
+      margin: 0;
+    }
+    #simulator .sim-toggles {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-top: 0.65rem;
+      margin-top: 0.75rem;
+      border-top: 1px solid var(--border, #e2e8f0);
+    }
+    #simulator .sim-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text, #0f172a);
+      cursor: pointer;
+      user-select: none;
+    }
+    #simulator .sim-toggle input {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--accent, #0284c7);
+      cursor: pointer;
+    }
+    #simulator .sim-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    #simulator .sim-charts-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 0;
+    }
+    #simulator .sim-chart-card {
+      background: var(--surface-2, #f8fafc);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      min-width: 0;
+    }
+    #simulator .sim-chart-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text, #0f172a);
+    }
+    #simulator .sim-chart-sub {
+      margin: 0.2rem 0 0.7rem;
+      font-size: 0.76rem;
+      color: var(--muted, #475569);
+    }
+    #simulator .sim-canvas-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+    #simulator canvas.sim-canvas {
+      display: block;
+      width: 100%;
+    }
+
+    #simulator .sim-diag-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      padding-top: 0.25rem;
+    }
+    @media (max-width: 720px) {
+      #simulator .sim-diag-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    #simulator .sim-diag-item {
+      border-left: 2px solid var(--accent, #0284c7);
+      padding-left: 0.65rem;
+      min-width: 0;
+    }
+    #simulator .sim-diag-k {
+      font-size: 0.74rem;
+      color: var(--muted, #475569);
+    }
+    #simulator .sim-diag-v {
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--text, #0f172a);
+      margin-top: 0.15rem;
+    }
+    #simulator .sim-controls-col details.deep-dive,
+    #simulator .sim-charts-col details.deep-dive {
+      margin: 0;
+    }
+    #simulator .sim-knob-body {
+      padding-top: 0.35rem;
+    }
+    #simulator .sim-disabled {
+      opacity: 0.45;
+      transition: opacity 0.15s ease;
+    }
+  </style>
+
+  <div class="sim-shell">
+    <!-- Header & Status Badges -->
+    <div class="sim-header">
+      <div>
+        <h2 class="sim-title">Interactive Coupled Thermo-Fluid, PCM &amp; USB-C Energy Simulator</h2>
+        <p class="sim-subtitle">
+          Explore the exact 0.25&thinsp;s enthalpy-method PCM transient, nonlinear Peltier TEC solver, helical Dean-vortex heat exchanger, and Darcy-Weisbach suction hydraulics directly in your browser.
+        </p>
+      </div>
+      <div class="sim-badges" id="simStatusBadges" aria-live="polite"></div>
+    </div>
+
+    <!-- 5 Scenario Presets -->
+    <div class="sim-presets" role="group" aria-label="Simulation scenario presets">
+      <span class="sim-presets-label">Presets:</span>
+      <button type="button" data-preset="recommended" class="sim-preset-btn active">CryoCollar Spec (4m Pre-Chill)</button>
+      <button type="button" data-preset="docked" class="sim-preset-btn">USB-C Dock Start (0s Wait)</button>
+      <button type="button" data-preset="wand" class="sim-preset-btn">Slim AeroWand (237g)</button>
+      <button type="button" data-preset="nobuffer" class="sim-preset-btn">No PCM Buffer (Direct TEC Fails)</button>
+      <button type="button" data-preset="ice" class="sim-preset-btn">0°C Water-Ice + Drain Valve</button>
+    </div>
+
+    <!-- 6-Tile Live KPI Readout Strip -->
+    <div class="sim-kpi-strip">
+      <div class="sim-kpi">
+        <div class="sim-kpi-label">Avg Sip Outlet Temp</div>
+        <div id="simKpiAvgOut" class="sim-kpi-val">--</div>
+        <div id="simKpiSipRange" class="sim-kpi-sub">--</div>
+      </div>
+      <div class="sim-kpi">
+        <div class="sim-kpi-label">Cooling Drop (&Delta;T)</div>
+        <div id="simKpiDeltaT" class="sim-kpi-val">--</div>
+        <div id="simKpiPeakQ" class="sim-kpi-sub">--</div>
+      </div>
+      <div class="sim-kpi">
+        <div class="sim-kpi-label">Oral Suction (&Delta;P)</div>
+        <div id="simKpiSuction" class="sim-kpi-val">--</div>
+        <div id="simKpiSuctionSplit" class="sim-kpi-sub">--</div>
+      </div>
+      <div class="sim-kpi">
+        <div class="sim-kpi-label">HX Effectiveness (&epsilon;)</div>
+        <div id="simKpiEps" class="sim-kpi-val">--</div>
+        <div id="simKpiNTU" class="sim-kpi-sub">--</div>
+      </div>
+      <div class="sim-kpi">
+        <div class="sim-kpi-label">Drinks / Charge</div>
+        <div id="simKpiDrinks" class="sim-kpi-val">--</div>
+        <div id="simKpiWhCan" class="sim-kpi-sub">--</div>
+      </div>
+      <div class="sim-kpi">
+        <div class="sim-kpi-label">Mass &amp; Empty Tip</div>
+        <div id="simKpiMass" class="sim-kpi-val">--</div>
+        <div id="simKpiTip" class="sim-kpi-sub">--</div>
+      </div>
+    </div>
+
+    <!-- Main Workbench -->
+    <div class="sim-workbench">
+      <!-- Left Column: Everyday Usage + Expandable Hardware Knobs -->
+      <div class="sim-controls-col">
+        <div class="sim-panel">
+          <div class="sim-panel-head">
+            <h3 class="sim-panel-title">Everyday Usage</h3>
+            <span class="sim-panel-hint">Live recalculation</span>
+          </div>
+
+          <div class="sim-field">
+            <label for="simContainerType" class="sim-field-row">
+              <span class="sim-field-label">Beverage Container</span>
+            </label>
+            <select id="simContainerType" class="sim-select">
+              <option value="can_355ml">12 oz Aluminum Can (355 mL)</option>
+              <option value="bottle_355ml">12 oz Longneck Bottle (355 mL)</option>
+              <option value="pint_473ml">16 oz Pint Glass (473 mL)</option>
+            </select>
+          </div>
+
+          <div class="sim-field">
+            <div class="sim-field-row">
+              <label for="simTDrink" class="sim-field-label">Initial Drink Temp (T<sub>in</sub>)</label>
+              <span id="simValTDrink" class="sim-field-val">22.0 °C</span>
+            </div>
+            <input id="simTDrink" class="sim-range" type="range" min="12" max="34" step="0.5" value="22" />
+          </div>
+
+          <div class="sim-field">
+            <div class="sim-field-row">
+              <label for="simSipFlow" class="sim-field-label">Sip Flow Rate (V&#775;<sub>sip</sub>)</label>
+              <span id="simValFlow" class="sim-field-val">8.0 mL/s</span>
+            </div>
+            <input id="simSipFlow" class="sim-range" type="range" min="4" max="16" step="0.5" value="8" />
+          </div>
+
+          <div class="sim-field">
+            <div class="sim-field-row">
+              <label for="simSipInterval" class="sim-field-label">Drinking Pace (Sip Cycle)</label>
+              <span id="simValInterval" class="sim-field-val">25 s</span>
+            </div>
+            <input id="simSipInterval" class="sim-range" type="range" min="10" max="50" step="1" value="25" />
+          </div>
+
+          <div class="sim-toggles">
+            <label class="sim-toggle">
+              <input type="checkbox" id="simDockCharged" />
+              <span>Start Frozen off USB-C Dock (0s Wait)</span>
+            </label>
+            <label class="sim-toggle">
+              <input type="checkbox" id="simCarbonated" checked />
+              <span>Carbonated Beverage (CO&#8322; Anti-Foam Check)</span>
+            </label>
+            <label class="sim-toggle">
+              <input type="checkbox" id="simUsbPlugged" />
+              <span>45W USB-C PD Tethered (Unlimited Runtime)</span>
+            </label>
+          </div>
+        </div>
+
+        <details class="deep-dive" id="simHardwareKnobs">
+          <summary>Hardware Engineering Knobs</summary>
+          <div class="deep-dive-body sim-knob-body">
+            <div class="sim-field">
+              <label for="simPcmType" class="sim-field-row">
+                <span class="sim-field-label">PCM Buffer Chemistry</span>
+              </label>
+              <select id="simPcmType" class="sim-select">
+                <option value="bio_ester_2.5C">Bio-Ester +2.5°C (Intrinsic Non-Freeze)</option>
+                <option value="tetradecane_5.8C">n-Tetradecane +5.8°C (Pure Paraffin)</option>
+                <option value="water_ice_0C">Water-Ice 0.0°C (+Air-Break Drain Valve)</option>
+              </select>
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-row">
+                <label for="simPcmMass" class="sim-field-label">PCM Thermal Capacitor Mass (m<sub>PCM</sub>)</label>
+                <span id="simValPcmMass" class="sim-field-val">48 g</span>
+              </div>
+              <input id="simPcmMass" class="sim-range" type="range" min="0" max="85" step="2" value="48" />
+            </div>
+
+            <div class="sim-field" id="simPrechillWrap">
+              <div class="sim-field-row">
+                <label for="simPrechillTime" class="sim-field-label">Battery Pre-Chill Time before Sip #1</label>
+                <span id="simValPrechill" class="sim-field-val">240 s (4.0m)</span>
+              </div>
+              <input id="simPrechillTime" class="sim-range" type="range" min="0" max="480" step="15" value="240" />
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-row">
+                <label for="simTecPower" class="sim-field-label">Peltier TEC Max Power (P<sub>TEC</sub>)</label>
+                <span id="simValTecPower" class="sim-field-val">30 W</span>
+              </div>
+              <input id="simTecPower" class="sim-range" type="range" min="8" max="52" step="2" value="30" />
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-row">
+                <label for="simHxGap" class="sim-field-label">HX Radial Channel Gap (H<sub>gap</sub>)</label>
+                <span id="simValGap" class="sim-field-val">0.72 mm</span>
+              </div>
+              <input id="simHxGap" class="sim-range" type="range" min="0.36" max="1.50" step="0.04" value="0.72" />
+            </div>
+
+            <div class="sim-grid-2">
+              <div class="sim-field">
+                <div class="sim-field-row">
+                  <label for="simHxStarts" class="sim-field-label">Helical Flutes (N)</label>
+                  <span id="simValStarts" class="sim-field-val">10</span>
+                </div>
+                <input id="simHxStarts" class="sim-range" type="range" min="4" max="14" step="1" value="10" />
+              </div>
+              <div class="sim-field">
+                <div class="sim-field-row">
+                  <label for="simBattWh" class="sim-field-label">Battery Pack</label>
+                  <span id="simValBatt" class="sim-field-val">27.4 Wh</span>
+                </div>
+                <input id="simBattWh" class="sim-range" type="range" min="12" max="42" step="1.5" value="27.4" />
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Right Column: Two High-DPI Charts + Expandable Diagnostics -->
+      <div class="sim-charts-col">
+        <div class="sim-chart-card">
+          <h3 class="sim-chart-title">Multi-Sip Transient Thermal &amp; PCM State-of-Charge</h3>
+          <p class="sim-chart-sub">Dots = discrete 20&thinsp;mL sips; solid curve = PCM core temperature; shaded area = frozen PCM %</p>
+          <div class="sim-canvas-wrap" id="simTimelineWrap">
+            <canvas id="simTimelineCanvas" class="sim-canvas" style="height: 240px;"></canvas>
+          </div>
+        </div>
+
+        <div class="sim-chart-card">
+          <h3 class="sim-chart-title">HX Channel Gap Pareto Trade-Off: Outlet Temp vs. Oral Suction &Delta;P</h3>
+          <p class="sim-chart-sub">Sweeps H<sub>gap</sub> from 0.36&thinsp;mm to 1.50&thinsp;mm at current flow rate &amp; container lift; dashed line marks active design</p>
+          <div class="sim-canvas-wrap" id="simParetoWrap">
+            <canvas id="simParetoCanvas" class="sim-canvas" style="height: 200px;"></canvas>
+          </div>
+        </div>
+
+        <details class="deep-dive" id="simDiagDrawer">
+          <summary>Internal Thermo-Fluid &amp; Electrical Diagnostics</summary>
+          <div class="deep-dive-body">
+            <div id="simDiagGrid" class="sim-diag-grid"></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PCM_LIBRARY = {
+        "tetradecane_5.8C": {
+          name: "n-Tetradecane (+5.8°C)", T_melt_C: 5.8, melt_band_K: 0.7,
+          latent_J_g: 227.0, cp_solid: 1.90, cp_liquid: 2.18, freeze_risk: false, min_ctrl_C: 3.0
+        },
+        "bio_ester_2.5C": {
+          name: "Bio-Ester (+2.5°C)", T_melt_C: 2.5, melt_band_K: 0.7,
+          latent_J_g: 212.0, cp_solid: 1.95, cp_liquid: 2.16, freeze_risk: false, min_ctrl_C: 0.6
+        },
+        "water_ice_0C": {
+          name: "Water-Ice (0.0°C)", T_melt_C: 0.0, melt_band_K: 0.5,
+          latent_J_g: 333.5, cp_solid: 2.09, cp_liquid: 4.18, freeze_risk: true, min_ctrl_C: -1.5
+        }
+      };
+
+      const CONTAINERS = {
+        "can_355ml": { label: "12 oz Can", vol_ml: 355, height_mm: 122, opening_mm: 14.8, base_mm: 54, empty_g: 13.5, dip_mm: 132 },
+        "bottle_355ml": { label: "12 oz Bottle", vol_ml: 355, height_mm: 232, opening_mm: 17.2, base_mm: 61, empty_g: 205, dip_mm: 242 },
+        "pint_473ml": { label: "16 oz Pint", vol_ml: 473, height_mm: 148, opening_mm: 86.0, base_mm: 63, empty_g: 310, dip_mm: 158 }
+      };
+
+      function waterViscosity(T_C) {
+        const Tc = Math.max(0.5, Math.min(60.0, T_C));
+        return 2.414e-5 * Math.pow(10.0, 247.8 / (Tc + 273.15 - 140.0)) * 1.06;
+      }
+
+      function computeHX(p, T_mean_C) {
+        const rho = 1015.0, cp = 4100.0, kf = 0.585;
+        const mu = waterViscosity(T_mean_C);
+        const Pr = cp * mu / kf;
+
+        const bore_mm = 32.0, active_len_mm = 82.0, pitch_mm = 60.0, fin_land_mm = 1.0, dip_id_mm = 6.5;
+        const D_mean_m = (bore_mm - p.hxGap) * 1e-3;
+        const R_curv_m = D_mean_m / 2.0;
+        const circ_m = Math.PI * D_mean_m;
+        const pitch_m = pitch_mm * 1e-3;
+        const helix_angle = Math.atan2(pitch_m, circ_m);
+        const turns = active_len_mm / pitch_mm;
+        const L_helix_m = turns * Math.hypot(circ_m, pitch_m);
+        const R_helix_m = R_curv_m * (1.0 + Math.pow(pitch_m / circ_m, 2));
+
+        const normal_pitch_m = circ_m * Math.sin(helix_angle);
+        const W_ch_m = Math.max(1.1e-3, (normal_pitch_m / p.hxStarts) - (fin_land_mm * 1e-3));
+        const H_gap_m = p.hxGap * 1e-3;
+        const D_h_m = (2.0 * W_ch_m * H_gap_m) / (W_ch_m + H_gap_m);
+        const A_flow_m2 = p.hxStarts * W_ch_m * H_gap_m;
+
+        const V_dot = p.sipFlow * 1e-6;
+        const m_dot = rho * V_dot;
+        const v_hx = V_dot / A_flow_m2;
+        const Re = rho * v_hx * D_h_m / mu;
+        const De = Re * Math.sqrt(D_h_m / (2.0 * R_helix_m));
+
+        const alpha = Math.min(H_gap_m, W_ch_m) / Math.max(H_gap_m, W_ch_m);
+        const Nu_fd = 7.541 * (1 - 2.610 * alpha + 4.970 * alpha * alpha - 5.119 * Math.pow(alpha, 3) + 2.702 * Math.pow(alpha, 4) - 0.548 * Math.pow(alpha, 5));
+        const Gz = D_h_m * Re * Pr / Math.max(0.01, L_helix_m);
+        const Nu_entry = Nu_fd + (0.0668 * Gz) / (1.0 + 0.04 * Math.pow(Gz, 2 / 3));
+
+        let Nu_dean = Nu_fd;
+        if (De > 2.0) {
+          const x1 = Math.pow(1.0 + 1342.0 / (De * De * Pr), 2);
+          const term_fd = Nu_fd + 4.636 / x1;
+          const term_dean = 1.816 * Math.pow(De / (1.0 + 1.15 / Pr), 1.5);
+          Nu_dean = Math.cbrt(Math.pow(term_fd, 3) + term_dean);
+        }
+        const Nu = Math.max(Nu_entry, Nu_dean);
+        const h_conv = Nu * kf / D_h_m;
+
+        const A_outer = p.hxStarts * W_ch_m * L_helix_m;
+        const A_sec = p.hxStarts * (2.0 * H_gap_m + W_ch_m) * L_helix_m;
+        const A_eff = A_outer + 0.48 * A_sec;
+
+        const R_conv = 1.0 / (h_conv * A_eff);
+        const R_liner = 0.00018 / (16.2 * Math.max(1e-4, A_outer));
+        const R_pcm_wall = p.pcmMass > 2 ? 0.0095 : 0.018;
+        const UA = 1.0 / (R_pcm_wall + R_liner + R_conv);
+        const C_dot = m_dot * cp;
+        const NTU = UA / C_dot;
+        const eps = 1.0 - Math.exp(-NTU);
+
+        const f_rect_Re = 96.0 * (1 - 1.3553 * alpha + 1.9467 * alpha * alpha - 1.7012 * Math.pow(alpha, 3) + 0.9564 * Math.pow(alpha, 4) - 0.2537 * Math.pow(alpha, 5));
+        const f_straight = f_rect_Re / Math.max(1.0, Re);
+        const curv_mult = De > 11.6 ? (1.0 + 0.033 * Math.pow(Math.log10(Math.max(1.0, De)), 4)) : 1.0;
+        const dP_hx = (f_straight * curv_mult) * (L_helix_m / D_h_m) * 0.5 * rho * v_hx * v_hx + 1.6 * 0.5 * rho * v_hx * v_hx;
+
+        const cont = CONTAINERS[p.containerType];
+        const D_dip = dip_id_mm * 1e-3;
+        const L_dip = (cont.dip_mm + 42.0) * 1e-3;
+        const A_dip = Math.PI * D_dip * D_dip / 4.0;
+        const v_dip = V_dot / A_dip;
+        const Re_dip = rho * v_dip * D_dip / mu;
+        const f_dip = Re_dip < 2300 ? (64.0 / Math.max(1.0, Re_dip)) : (0.3164 / Math.pow(Re_dip, 0.25));
+        const dP_dip = f_dip * (L_dip / D_dip) * 0.5 * rho * v_dip * v_dip + 1.4 * 0.5 * rho * v_dip * v_dip;
+
+        const H_lift = (cont.height_mm + active_len_mm + 18.0) * 1e-3;
+        const dP_hydro = rho * 9.81 * H_lift;
+
+        return {
+          W_ch_mm: W_ch_m * 1e3, D_h_mm: D_h_m * 1e3, v_hx, Re, De, Nu, h_conv,
+          A_eff_cm2: A_eff * 1e4, UA, NTU, eps,
+          dP_fric_kPa: (dP_hx + dP_dip) / 1000.0,
+          dP_hydro_kPa: dP_hydro / 1000.0,
+          dP_total_kPa: (dP_hx + dP_dip + dP_hydro) / 1000.0,
+          dead_vol_ml: (A_flow_m2 * L_helix_m + A_dip * L_dip) * 1e6
+        };
+      }
+
+      function solveTEC(T_pcm_C, P_target_W, T_amb_C) {
+        if (P_target_W <= 0.05) return { Q_c: 0, Q_h: 0, P_e: 0, COP: 0, T_h_C: T_amb_C };
+        const N = 254, S = N * 0.000425, R = N * 0.0125, K = N * 0.0036;
+        const R_sink = 0.28, R_cold = 0.045;
+        const T_pcm_K = T_pcm_C + 273.15, T_amb_K = T_amb_C + 273.15;
+        let T_c = T_pcm_K - 1.2, T_h = T_amb_K + P_target_W * 1.4 * R_sink, I = 1.0, Q_c = 0, Q_h = 0;
+
+        for (let k = 0; k < 20; k++) {
+          const dT = T_h - T_c;
+          const disc = Math.max(0.0, (S * dT) * (S * dT) + 4.0 * R * P_target_W);
+          I = (-(S * dT) + Math.sqrt(disc)) / (2.0 * R);
+          Q_c = S * I * T_c - 0.5 * I * I * R - K * dT;
+          Q_h = S * I * T_h + 0.5 * I * I * R - K * dT;
+          T_c = 0.5 * T_c + 0.5 * (T_pcm_K - Q_c * R_cold);
+          T_h = 0.5 * T_h + 0.5 * (T_amb_K + Q_h * R_sink);
+        }
+        const Qc_pos = Math.max(0.0, Q_c);
+        const P_act = I * I * R + S * I * (T_h - T_c);
+        return { Q_c: Qc_pos, Q_h, P_e: P_act, COP: P_act > 0 ? Qc_pos / P_act : 0, T_h_C: T_h - 273.15 };
+      }
+
+      function simulate(p) {
+        const spec = PCM_LIBRARY[p.pcmType];
+        const cont = CONTAINERS[p.containerType];
+        const T_amb_C = 25.0;
+        const sip_vol_ml = 20.0;
+        const hx = computeHX(p, 0.5 * (p.TDrink + 8.0));
+
+        const m_pcm = Math.max(0.2, p.pcmMass);
+        const m_cu = p.pcmMass > 2 ? (16.0 + 0.58 * p.pcmMass) : 18.0;
+        const T_low = spec.T_melt_C - 0.5 * spec.melt_band_K;
+        const T_high = spec.T_melt_C + 0.5 * spec.melt_band_K;
+        const C_s = m_pcm * spec.cp_solid + m_cu * 0.385;
+        const C_l = m_pcm * spec.cp_liquid + m_cu * 0.385;
+        const H_high = m_pcm * spec.latent_J_g + spec.melt_band_K * 0.5 * (C_s + C_l);
+
+        function tempToH(T) {
+          if (T <= T_low) return (T - T_low) * C_s;
+          if (T >= T_high) return H_high + (T - T_high) * C_l;
+          return ((T - T_low) / spec.melt_band_K) * H_high;
+        }
+        function hToState(H) {
+          if (H <= 0) return { T: T_low + H / C_s, sf: p.pcmMass > 1 ? 1.0 : 0.0 };
+          if (H >= H_high) return { T: T_high + (H - H_high) / C_l, sf: 0.0 };
+          const fm = H / Math.max(1e-4, H_high);
+          return { T: T_low + fm * spec.melt_band_K, sf: p.pcmMass > 1 ? (1.0 - fm) : 0.0 };
+        }
+
+        const T_start = (p.dockCharged && p.pcmMass > 1) ? spec.min_ctrl_C : T_amb_C;
+        const pre_s = (p.dockCharged || p.pcmMass <= 1) ? 0.0 : p.prechillTime;
+        let H = tempToH(T_start);
+
+        const dt = 0.25;
+        const sip_dur = sip_vol_ml / p.sipFlow;
+        const num_sips = Math.ceil(cont.vol_ml / sip_vol_ml);
+        const total_s = pre_s + num_sips * p.sipInterval;
+        const C_dot_sip = (p.sipFlow * 1e-6 * 1015.0) * 4100.0;
+
+        let E_batt_J = 0, E_th_J = 0, vol_ml = 0, peakQ = 0;
+        let cur_sip = -1, sip_accum = 0, sip_n = 0;
+        const sips = [], timeline = [];
+        const steps = Math.floor(total_s / dt);
+        let lastCOP = 0, maxSinkC = T_amb_C;
+
+        for (let st = 0; st < steps; st++) {
+          const t = st * dt;
+          const { T: T_pcm, sf } = hToState(H);
+          let sipping = false;
+
+          if (t >= pre_s && vol_ml < cont.vol_ml - 1e-5) {
+            const td = t - pre_s;
+            const cidx = Math.floor(td / p.sipInterval);
+            const tc = td - cidx * p.sipInterval;
+            if (cidx < num_sips && tc < sip_dur) {
+              sipping = true;
+              if (cidx !== cur_sip) { cur_sip = cidx; sip_accum = 0; sip_n = 0; }
+            }
+          }
+
+          let P_cmd = p.tecPower;
+          if (T_pcm <= spec.min_ctrl_C) P_cmd = 1.6;
+          else if (T_pcm <= spec.min_ctrl_C + 1.2) P_cmd = 1.6 + (p.tecPower - 1.6) * ((T_pcm - spec.min_ctrl_C) / 1.2);
+
+          const tec = solveTEC(T_pcm, P_cmd, T_amb_C);
+          if (tec.P_e > 5) lastCOP = tec.COP;
+          if (tec.T_h_C > maxSinkC) maxSinkC = tec.T_h_C;
+
+          const Q_leak = 0.032 * (T_amb_C - T_pcm);
+          let Q_sip = 0, T_out = T_pcm;
+
+          if (sipping) {
+            T_out = p.TDrink - hx.eps * (p.TDrink - T_pcm);
+            Q_sip = C_dot_sip * (p.TDrink - T_out);
+            if (Q_sip > peakQ) peakQ = Q_sip;
+            vol_ml += Math.min(p.sipFlow * dt, cont.vol_ml - vol_ml);
+            E_th_J += Q_sip * dt;
+            sip_accum += T_out;
+            sip_n++;
+          } else if (sip_n > 0 && cur_sip >= sips.length) {
+            sips.push({ idx: cur_sip + 1, t: t - sip_dur * 0.5, T_out: sip_accum / sip_n });
+          }
+
+          H += (Q_sip + Q_leak - tec.Q_c) * dt;
+          const P_sys = (tec.P_e / 0.93) + (tec.P_e > 2.5 ? 1.5 : 0.15);
+          E_batt_J += P_sys * dt;
+
+          if (st % 8 === 0) {
+            timeline.push({ t, T_pcm, sf, T_sip: sipping ? T_out : null });
+          }
+        }
+        if (sip_n > 0 && cur_sip >= sips.length) {
+          sips.push({ idx: cur_sip + 1, t: total_s, T_out: sip_accum / sip_n });
+        }
+
+        const avgOut = sips.reduce((a, b) => a + b.T_out, 0) / Math.max(1, sips.length);
+        const firstOut = sips.length ? sips[0].T_out : p.TDrink;
+        const lastOut = sips.length ? sips[sips.length - 1].T_out : p.TDrink;
+        const E_batt_Wh = E_batt_J / 3600.0;
+        const E_th_Wh = E_th_J / 3600.0;
+        const drinks = p.usbPlugged ? Infinity : (p.battWh * 0.92) / Math.max(0.05, E_batt_Wh);
+
+        const batt_g = p.battWh / 0.260;
+        const mass_g = p.pcmMass + m_cu + batt_g + 56.0 + 54.0;
+        const m_rem = cont.empty_g + 15.0;
+        const z_cg = (m_rem * (cont.height_mm * 0.35) + mass_g * (cont.height_mm - 8.0)) / (m_rem + mass_g);
+        const tip_deg = Math.atan2(cont.base_mm / 2.0, z_cg) * (180 / Math.PI);
+
+        const co2_safe = !p.carbonated || (hx.dP_fric_kPa <= 2.2 && hx.v_hx <= 0.55);
+        const suction_ok = hx.dP_total_kPa <= 5.2;
+        const freeze_warn = spec.freeze_risk;
+
+        return {
+          hx, sips, timeline, pre_s, total_s,
+          avgOut, firstOut, lastOut, dT: p.TDrink - avgOut, peakQ,
+          E_batt_Wh, E_th_kJ: E_th_J / 1000.0, sysCOP: E_th_Wh / Math.max(1e-4, E_batt_Wh),
+          tecCOP: lastCOP, maxSinkC, drinks, mass_g, tip_deg, co2_safe, suction_ok, freeze_warn
+        };
+      }
+
+      function getThemeColors() {
+        const s = getComputedStyle(document.documentElement);
+        const v = (name, fb) => (s.getPropertyValue(name).trim() || fb);
+        return {
+          text: v('--text', '#0f172a'),
+          muted: v('--muted', '#475569'),
+          border: v('--border', '#e2e8f0'),
+          accent: v('--accent', '#0284c7'),
+          success: v('--success', '#059669'),
+          warning: v('--warning', '#d97706'),
+          danger: v('--danger', '#dc2626')
+        };
+      }
+
+      function setupCanvas(canvas, cssHeight) {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(260, Math.floor(rect.width));
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(cssHeight * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h: cssHeight };
+      }
+
+      function drawTimeline(res, p) {
+        const canvas = document.getElementById('simTimelineCanvas');
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvas(canvas, 240);
+        const c = getThemeColors();
+        ctx.clearRect(0, 0, w, h);
+
+        const pad = { l: 44, r: 44, t: 22, b: 30 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        const tMax = Math.max(60, res.total_s);
+        const yMin = -3, yMax = Math.max(30, p.TDrink + 4);
+
+        const tx = t => pad.l + (t / tMax) * pw;
+        const ty = T => pad.t + ((yMax - T) / (yMax - yMin)) * ph;
+        const sfy = sf => pad.t + (1.0 - sf) * ph;
+
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        for (let T = 0; T <= yMax; T += 10) {
+          const y = ty(T);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+          ctx.fillStyle = c.muted;
+          ctx.textAlign = 'right';
+          ctx.fillText(T + '°C', pad.l - 6, y + 4);
+        }
+        [0, 0.5, 1.0].forEach(sf => {
+          const y = sfy(sf);
+          ctx.fillStyle = c.success;
+          ctx.textAlign = 'left';
+          ctx.fillText(Math.round(sf * 100) + '%', pad.l + pw + 6, y + 4);
+        });
+
+        const tStep = tMax > 600 ? 120 : (tMax > 300 ? 60 : 30);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = c.muted;
+        for (let t = 0; t <= tMax; t += tStep) {
+          ctx.fillText(t + 's', tx(t), h - 8);
+        }
+
+        if (res.pre_s > 0) {
+          const xp = tx(res.pre_s);
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = c.muted;
+          ctx.beginPath(); ctx.moveTo(xp, pad.t); ctx.lineTo(xp, pad.t + ph); ctx.stroke();
+          ctx.fillStyle = c.muted;
+          ctx.textAlign = 'left';
+          ctx.fillText('Sips Start', Math.min(xp + 5, pad.l + pw - 68), pad.t + 13);
+          ctx.restore();
+        }
+
+        if (res.timeline.length > 1) {
+          ctx.save();
+          ctx.globalAlpha = 0.16;
+          ctx.fillStyle = c.success;
+          ctx.beginPath();
+          ctx.moveTo(tx(res.timeline[0].t), pad.t + ph);
+          res.timeline.forEach(pt => ctx.lineTo(tx(pt.t), sfy(pt.sf)));
+          ctx.lineTo(tx(res.timeline[res.timeline.length - 1].t), pad.t + ph);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = c.danger;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(pad.l, ty(p.TDrink)); ctx.lineTo(pad.l + pw, ty(p.TDrink)); ctx.stroke();
+        ctx.restore();
+
+        if (res.timeline.length > 1) {
+          ctx.strokeStyle = c.success;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          res.timeline.forEach((pt, i) => {
+            const x = tx(pt.t), y = ty(pt.T_pcm);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        }
+
+        if (res.sips.length > 0) {
+          ctx.strokeStyle = c.accent;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          res.sips.forEach((s, i) => {
+            const x = tx(s.t), y = ty(s.T_out);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+
+          res.sips.forEach(s => {
+            ctx.fillStyle = c.accent;
+            ctx.beginPath();
+            ctx.arc(tx(s.t), ty(s.T_out), 3.6, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        ctx.font = '600 11px system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'left';
+        const lx = pad.l + 4, ly = pad.t - 7;
+        ctx.fillStyle = c.accent; ctx.fillText('● Sip Outlet', lx, ly);
+        ctx.fillStyle = c.success; ctx.fillText('— PCM Core & Solid %', lx + 86, ly);
+        ctx.fillStyle = c.danger; ctx.fillText('-- Inlet ' + p.TDrink.toFixed(1) + '°C', lx + 238, ly);
+      }
+
+      function drawPareto(p, currentRes) {
+        const canvas = document.getElementById('simParetoCanvas');
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvas(canvas, 200);
+        const c = getThemeColors();
+        ctx.clearRect(0, 0, w, h);
+
+        const pad = { l: 44, r: 48, t: 20, b: 30 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+
+        const gaps = [];
+        for (let g = 0.36; g <= 1.501; g += 0.06) {
+          const pg = Object.assign({}, p, { hxGap: g });
+          const hx = computeHX(pg, 0.5 * (p.TDrink + 8.0));
+          const T_ref = PCM_LIBRARY[p.pcmType].T_melt_C + 0.3;
+          const T_out = p.TDrink - hx.eps * (p.TDrink - T_ref);
+          gaps.push({ g, T_out, dP: hx.dP_total_kPa, dPf: hx.dP_fric_kPa });
+        }
+
+        const gx = g => pad.l + ((g - 0.36) / (1.50 - 0.36)) * pw;
+        const tMin = 4, tMax = Math.max(20, p.TDrink);
+        const ty = T => pad.t + ((tMax - T) / (tMax - tMin)) * ph;
+        const pMax = 14.0;
+        const py = dP => pad.t + ((pMax - Math.min(pMax, dP)) / pMax) * ph;
+
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1;
+        ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        [6, 12, 18].forEach(T => {
+          if (T <= tMax) {
+            const y = ty(T);
+            ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+            ctx.fillStyle = c.accent; ctx.textAlign = 'right';
+            ctx.fillText(T + '°C', pad.l - 6, y + 4);
+          }
+        });
+        [0, 5, 10].forEach(dp => {
+          const y = py(dp);
+          ctx.fillStyle = c.warning; ctx.textAlign = 'left';
+          ctx.fillText(dp + 'kPa', pad.l + pw + 5, y + 4);
+        });
+
+        ctx.fillStyle = c.muted; ctx.textAlign = 'center';
+        [0.4, 0.7, 1.0, 1.3, 1.5].forEach(g => {
+          ctx.fillText(g.toFixed(1) + 'mm', gx(g), h - 8);
+        });
+
+        let foamEdgeG = 0.36;
+        gaps.forEach(pt => { if (pt.dPf > 2.2) foamEdgeG = pt.g; });
+        if (foamEdgeG > 0.37 && p.carbonated) {
+          ctx.save();
+          ctx.globalAlpha = 0.14;
+          ctx.fillStyle = c.danger;
+          const xEnd = gx(foamEdgeG);
+          ctx.fillRect(pad.l, pad.t, xEnd - pad.l, ph);
+          ctx.globalAlpha = 0.95;
+          ctx.fillStyle = c.danger;
+          ctx.font = '600 11px system-ui, -apple-system, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('CO₂ Foam Zone', pad.l + 6, pad.t + ph - 10);
+          ctx.restore();
+        }
+
+        ctx.strokeStyle = c.accent; ctx.lineWidth = 2;
+        ctx.beginPath();
+        gaps.forEach((pt, i) => {
+          const x = gx(pt.g), y = ty(pt.T_out);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        ctx.strokeStyle = c.warning; ctx.lineWidth = 2;
+        ctx.beginPath();
+        gaps.forEach((pt, i) => {
+          const x = gx(pt.g), y = py(pt.dP);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        const xc = gx(p.hxGap);
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = c.text;
+        ctx.beginPath(); ctx.moveTo(xc, pad.t); ctx.lineTo(xc, pad.t + ph); ctx.stroke();
+        ctx.restore();
+
+        const T_ref_cur = PCM_LIBRARY[p.pcmType].T_melt_C + 0.3;
+        const T_cur = p.TDrink - currentRes.hx.eps * (p.TDrink - T_ref_cur);
+        ctx.fillStyle = c.accent; ctx.beginPath(); ctx.arc(xc, ty(T_cur), 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = c.warning; ctx.beginPath(); ctx.arc(xc, py(currentRes.hx.dP_total_kPa), 4.5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.font = '600 11px system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = c.accent; ctx.fillText('— Outlet Temp (°C)', pad.l + 4, pad.t - 6);
+        ctx.fillStyle = c.warning; ctx.fillText('— Suction ΔP (kPa)', pad.l + 128, pad.t - 6);
+      }
+
+      const CONTROL_MAP = {
+        containerType: 'simContainerType',
+        pcmType: 'simPcmType',
+        dockCharged: 'simDockCharged',
+        carbonated: 'simCarbonated',
+        usbPlugged: 'simUsbPlugged',
+        TDrink: 'simTDrink',
+        sipFlow: 'simSipFlow',
+        sipInterval: 'simSipInterval',
+        prechillTime: 'simPrechillTime',
+        pcmMass: 'simPcmMass',
+        tecPower: 'simTecPower',
+        hxGap: 'simHxGap',
+        hxStarts: 'simHxStarts',
+        battWh: 'simBattWh'
+      };
+
+      function readParams() {
+        return {
+          containerType: document.getElementById('simContainerType').value,
+          pcmType: document.getElementById('simPcmType').value,
+          dockCharged: document.getElementById('simDockCharged').checked,
+          carbonated: document.getElementById('simCarbonated').checked,
+          usbPlugged: document.getElementById('simUsbPlugged').checked,
+          TDrink: parseFloat(document.getElementById('simTDrink').value),
+          sipFlow: parseFloat(document.getElementById('simSipFlow').value),
+          sipInterval: parseFloat(document.getElementById('simSipInterval').value),
+          prechillTime: parseFloat(document.getElementById('simPrechillTime').value),
+          pcmMass: parseFloat(document.getElementById('simPcmMass').value),
+          tecPower: parseFloat(document.getElementById('simTecPower').value),
+          hxGap: parseFloat(document.getElementById('simHxGap').value),
+          hxStarts: parseInt(document.getElementById('simHxStarts').value, 10),
+          battWh: parseFloat(document.getElementById('simBattWh').value)
+        };
+      }
+
+      let latestRes = null, latestParams = null;
+
+      function updateAll() {
+        const p = readParams();
+        latestParams = p;
+
+        document.getElementById('simValTDrink').textContent = p.TDrink.toFixed(1) + ' °C';
+        document.getElementById('simValFlow').textContent = p.sipFlow.toFixed(1) + ' mL/s';
+        document.getElementById('simValInterval').textContent = p.sipInterval.toFixed(0) + ' s';
+        document.getElementById('simValPrechill').textContent = p.dockCharged
+          ? 'Docked (0s wait)'
+          : (p.prechillTime + ' s (' + (p.prechillTime / 60).toFixed(1) + 'm)');
+        document.getElementById('simPrechillWrap').classList.toggle('sim-disabled', p.dockCharged);
+        document.getElementById('simValPcmMass').textContent = p.pcmMass.toFixed(0) + ' g';
+        document.getElementById('simValTecPower').textContent = p.tecPower.toFixed(0) + ' W';
+        document.getElementById('simValGap').textContent = p.hxGap.toFixed(2) + ' mm';
+        document.getElementById('simValStarts').textContent = p.hxStarts;
+        document.getElementById('simValBatt').textContent = p.battWh.toFixed(1) + ' Wh';
+
+        const res = simulate(p);
+        latestRes = res;
+
+        document.getElementById('simKpiAvgOut').textContent = res.avgOut.toFixed(1) + ' °C';
+        document.getElementById('simKpiSipRange').textContent = '1st ' + res.firstOut.toFixed(1) + '° → Last ' + res.lastOut.toFixed(1) + '°';
+        document.getElementById('simKpiDeltaT').textContent = '-' + res.dT.toFixed(1) + ' K';
+        document.getElementById('simKpiPeakQ').textContent = 'Peak ' + res.peakQ.toFixed(0) + ' W_th';
+        document.getElementById('simKpiSuction').textContent = res.hx.dP_total_kPa.toFixed(2) + ' kPa';
+        document.getElementById('simKpiSuctionSplit').textContent = 'Fric ' + res.hx.dP_fric_kPa.toFixed(2) + ' + Lift ' + res.hx.dP_hydro_kPa.toFixed(2);
+        document.getElementById('simKpiEps').textContent = (res.hx.eps * 100).toFixed(1) + '%';
+        document.getElementById('simKpiNTU').textContent = 'NTU ' + res.hx.NTU.toFixed(2) + ' | UA ' + res.hx.UA.toFixed(1) + ' W/K';
+        document.getElementById('simKpiDrinks').textContent = !isFinite(res.drinks) ? 'Unlimited' : res.drinks.toFixed(1) + 'x';
+        document.getElementById('simKpiWhCan').textContent = res.E_batt_Wh.toFixed(2) + ' Wh/drink (COP ' + res.sysCOP.toFixed(2) + ')';
+        document.getElementById('simKpiMass').textContent = res.mass_g.toFixed(0) + ' g';
+        document.getElementById('simKpiTip').textContent = 'Empty tip ' + res.tip_deg.toFixed(1) + '°';
+
+        const badges = [];
+        badges.push(`<span class="sim-badge ${res.suction_ok ? 'ok' : 'err'}">${res.suction_ok ? '✓ Effortless Suction' : '⚠ High Suction >5.2 kPa'}</span>`);
+        if (p.carbonated) {
+          badges.push(`<span class="sim-badge ${res.co2_safe ? 'ok' : 'err'}">${res.co2_safe ? '✓ CO₂ Anti-Foam Safe' : '⚠ CO₂ Foaming Risk'}</span>`);
+        }
+        if (res.freeze_warn) {
+          badges.push(`<span class="sim-badge warn">! Needs Air-Break Drain Valve</span>`);
+        } else {
+          badges.push(`<span class="sim-badge ok">✓ Zero-Clog (&gt;0°C)</span>`);
+        }
+        document.getElementById('simStatusBadges').innerHTML = badges.join('');
+
+        const dItems = [
+          ['Channel Width W_ch', res.hx.W_ch_mm.toFixed(2) + ' mm'],
+          ['Hydraulic Diam D_h', res.hx.D_h_mm.toFixed(2) + ' mm'],
+          ['Fluid Velocity v', res.hx.v_hx.toFixed(2) + ' m/s'],
+          ['Reynolds / Dean', res.hx.Re.toFixed(0) + ' / ' + res.hx.De.toFixed(0)],
+          ['Nusselt / h_conv', res.hx.Nu.toFixed(1) + ' / ' + res.hx.h_conv.toFixed(0) + ' W/m²K'],
+          ['Effective HX Area', res.hx.A_eff_cm2.toFixed(1) + ' cm²'],
+          ['Internal Dead Vol', res.hx.dead_vol_ml.toFixed(1) + ' mL'],
+          ['Hot-Sink Peak Temp', res.maxSinkC.toFixed(1) + ' °C (TEC COP ' + res.tecCOP.toFixed(2) + ')']
+        ];
+        document.getElementById('simDiagGrid').innerHTML = dItems.map(([k, val]) => `
+          <div class="sim-diag-item">
+            <div class="sim-diag-k">${k}</div>
+            <div class="sim-diag-v">${val}</div>
+          </div>
+        `).join('');
+
+        drawTimeline(res, p);
+        drawPareto(p, res);
+      }
+
+      const PRESETS = {
+        recommended: { containerType: 'can_355ml', pcmType: 'bio_ester_2.5C', dockCharged: false, carbonated: true, usbPlugged: false, TDrink: 22, sipFlow: 8, sipInterval: 25, prechillTime: 240, pcmMass: 48, tecPower: 30, hxGap: 0.72, hxStarts: 10, battWh: 27.4 },
+        docked: { containerType: 'can_355ml', pcmType: 'bio_ester_2.5C', dockCharged: true, carbonated: true, usbPlugged: false, TDrink: 22, sipFlow: 8, sipInterval: 25, prechillTime: 240, pcmMass: 48, tecPower: 30, hxGap: 0.72, hxStarts: 10, battWh: 27.4 },
+        wand: { containerType: 'pint_473ml', pcmType: 'bio_ester_2.5C', dockCharged: false, carbonated: true, usbPlugged: false, TDrink: 22, sipFlow: 7.5, sipInterval: 28, prechillTime: 240, pcmMass: 28, tecPower: 18, hxGap: 0.76, hxStarts: 8, battWh: 18.5 },
+        nobuffer: { containerType: 'can_355ml', pcmType: 'bio_ester_2.5C', dockCharged: false, carbonated: true, usbPlugged: false, TDrink: 22, sipFlow: 8, sipInterval: 25, prechillTime: 0, pcmMass: 0, tecPower: 30, hxGap: 0.72, hxStarts: 10, battWh: 27.4 },
+        ice: { containerType: 'bottle_355ml', pcmType: 'water_ice_0C', dockCharged: true, carbonated: true, usbPlugged: false, TDrink: 22, sipFlow: 8, sipInterval: 25, prechillTime: 240, pcmMass: 48, tecPower: 30, hxGap: 0.72, hxStarts: 10, battWh: 27.4 }
+      };
+
+      const presetButtons = document.querySelectorAll('#simulator .sim-preset-btn');
+      presetButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cfg = PRESETS[btn.dataset.preset];
+          if (!cfg) return;
+          presetButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          Object.entries(cfg).forEach(([k, val]) => {
+            const el = document.getElementById(CONTROL_MAP[k]);
+            if (!el) return;
+            if (el.type === 'checkbox') el.checked = val;
+            else el.value = val;
+          });
+          updateAll();
+        });
+      });
+
+      Object.values(CONTROL_MAP).forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const onChange = () => {
+          presetButtons.forEach(b => b.classList.remove('active'));
+          updateAll();
+        };
+        el.addEventListener('input', onChange);
+        el.addEventListener('change', onChange);
+      });
+
+      function redrawCharts() {
+        if (latestRes && latestParams) {
+          drawTimeline(latestRes, latestParams);
+          drawPareto(latestParams, latestRes);
+        }
+      }
+
+      window.addEventListener('themechange', redrawCharts);
+      window.addEventListener('load', redrawCharts);
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(redrawCharts);
+        const tlWrap = document.getElementById('simTimelineWrap');
+        const paWrap = document.getElementById('simParetoWrap');
+        if (tlWrap) ro.observe(tlWrap);
+        if (paWrap) ro.observe(paWrap);
+      }
+
+      updateAll();
+    })();
+  </script>
+</section>

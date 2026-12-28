@@ -1,0 +1,141 @@
+<figure class="figure-card arch-diagram">
+  <div class="arch-svg-wrap">
+    <svg class="arch-svg" viewBox="0 0 980 426" role="img" aria-labelledby="archTitle archDesc" xmlns="http://www.w3.org/2000/svg">
+      <title id="archTitle">CryoCollar Pro System Architecture &amp; Thermo-Fluid Energy Flow</title>
+      <desc id="archDesc">System flow diagram showing Bulk Drink entering the Dip Tube into the 10-Flute Helical Heat Exchanger, thermally coupled to 48g Bio-Ester PCM in Copper Foam and a 30W Peltier TEC rejecting heat through Skived Radial Fins and Blower, powered by 2S Li-Ion and 45W USB-C PD.</desc>
+      <defs>
+        <marker id="arr-cold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--accent)" />
+        </marker>
+        <marker id="arr-hot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--danger)" />
+        </marker>
+        <marker id="arr-pcm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--success)" />
+        </marker>
+        <marker id="arr-pwr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--warning)" />
+        </marker>
+      </defs>
+
+      <!-- Zone 1: Sanitary Fluid Path -->
+      <rect x="14" y="12" width="952" height="120" rx="14" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1" />
+      <text x="30" y="32" font-size="10.5" font-weight="700" letter-spacing="0.08em" fill="var(--accent)">SANITARY FLUID PATH — IN-SIP COOLING (8.0 mL/s · 414–455 W PEAK EXTRACTION)</text>
+
+      <!-- Zone 2: Thermal Capacitor & Above-Rim Heat Rejection -->
+      <rect x="14" y="168" width="952" height="130" rx="14" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1" />
+      <text x="30" y="188" font-size="10.5" font-weight="700" letter-spacing="0.08em" fill="var(--success)">THERMAL CAPACITOR &amp; ABOVE-RIM HEAT REJECTION (ZERO HEAT REJECTED INTO DRINK)</text>
+
+      <!-- Zone 3: Power Bus -->
+      <rect x="14" y="314" width="952" height="98" rx="14" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1" />
+      <text x="30" y="334" font-size="10.5" font-weight="700" letter-spacing="0.08em" fill="var(--warning)">POWER BUS &amp; LOW-CG ANTI-TIP BASE SKIRT</text>
+
+      <!-- ROW 1: FLUID PATH NODES -->
+      <!-- 1. Bulk Drink -->
+      <g>
+        <rect x="30" y="46" width="150" height="72" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+        <text x="105" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Bulk Drink</text>
+        <text x="105" y="88" text-anchor="middle" font-size="11" fill="var(--muted)">22.0°C · 355 mL</text>
+        <text x="105" y="104" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">Can / Bottle / Glass</text>
+      </g>
+
+      <!-- Arrow 1 -> 2 -->
+      <line x1="180" y1="82" x2="212" y2="82" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr-cold)" />
+
+      <!-- 2. Dip Tube -->
+      <g>
+        <rect x="216" y="46" width="144" height="72" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+        <text x="288" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Dip Tube</text>
+        <text x="288" y="88" text-anchor="middle" font-size="11" fill="var(--muted)">Insulated 316L/PEEK</text>
+        <text x="288" y="104" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">Ø 9.0 mm OD · 6.5 mm ID</text>
+      </g>
+
+      <!-- Arrow 2 -> 3 -->
+      <line x1="360" y1="82" x2="392" y2="82" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr-cold)" />
+
+      <!-- 3. 10-Flute Helical HX -->
+      <g>
+        <rect x="396" y="44" width="308" height="76" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+        <text x="550" y="68" text-anchor="middle" font-size="13.5" font-weight="750" fill="var(--accent)">10-Flute Helical HX</text>
+        <text x="550" y="86" text-anchor="middle" font-size="11" fill="var(--text)">316L SS Core · 0.72 mm Gap · Pull-Apart</text>
+        <text x="550" y="104" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">Dean Vortices (De=47) · NTU 1.02 · ε 63.9%</text>
+      </g>
+
+      <!-- Arrow 3 -> 4 -->
+      <line x1="704" y1="82" x2="742" y2="82" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#arr-cold)" />
+
+      <!-- 4. Chilled Sip Outlet -->
+      <g>
+        <rect x="746" y="46" width="204" height="72" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" />
+        <text x="848" y="70" text-anchor="middle" font-size="13" font-weight="750" fill="var(--accent)">9.5°C Sip Outlet</text>
+        <text x="848" y="88" text-anchor="middle" font-size="11" fill="var(--text)">4.02 kPa Oral Suction</text>
+        <text x="848" y="104" text-anchor="middle" font-size="10" font-weight="600" fill="var(--success)">CO₂ Anti-Foam · Zero-Clog</text>
+      </g>
+
+      <!-- ORTHOGONAL THERMAL COUPLING BRIDGE: 10-Flute Helical HX <-> 48g Bio-Ester PCM -->
+      <path d="M 550 124 L 550 150 L 180 150 L 180 198" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linejoin="round" marker-start="url(#arr-pcm)" marker-end="url(#arr-pcm)" />
+      <rect x="282" y="138" width="196" height="24" rx="12" fill="var(--surface)" stroke="var(--success-border)" stroke-width="1.2" />
+      <text x="380" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--success)">415–455 W Burst Thermal Sink</text>
+
+      <!-- ROW 2: THERMAL CAPACITOR, TEC & HEAT REJECTION -->
+      <!-- 5. 48g Bio-Ester PCM in Cu Foam -->
+      <g>
+        <rect x="30" y="204" width="300" height="80" rx="10" fill="var(--surface)" stroke="var(--success)" stroke-width="2" />
+        <text x="180" y="228" text-anchor="middle" font-size="13" font-weight="750" fill="var(--success)">48 g Bio-Ester PCM in Cu Foam</text>
+        <text x="180" y="247" text-anchor="middle" font-size="11" fill="var(--text)">T_m = +2.5°C (Intrinsic Zero-Clog) · 10.2 kJ</text>
+        <text x="180" y="265" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">88%-Porosity Cu Foam · k_eff ≈ 35 W/m·K</text>
+      </g>
+
+      <!-- Arrow PCM <-> TEC -->
+      <line x1="336" y1="244" x2="382" y2="244" stroke="var(--success)" stroke-width="2.4" marker-start="url(#arr-pcm)" marker-end="url(#arr-pcm)" />
+      <text x="359" y="233" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--success)">21.8 W</text>
+
+      <!-- 6. 30W Peltier TEC -->
+      <g>
+        <rect x="388" y="204" width="246" height="80" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8" />
+        <text x="511" y="228" text-anchor="middle" font-size="13.5" font-weight="750" fill="var(--text)">30 W Peltier TEC</text>
+        <text x="511" y="247" text-anchor="middle" font-size="11" fill="var(--text-secondary)">2× 127-Couple Bi₂Te₃ · COP 0.73–0.86</text>
+        <text x="511" y="265" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">Recharges PCM Between Sips</text>
+      </g>
+
+      <!-- Arrow TEC -> Heat Sink -->
+      <line x1="634" y1="244" x2="690" y2="244" stroke="var(--danger)" stroke-width="2.6" marker-end="url(#arr-hot)" />
+      <text x="662" y="233" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--danger)">~52 W</text>
+
+      <!-- 7. Skived Radial Fins + Blower -->
+      <g>
+        <rect x="696" y="204" width="254" height="80" rx="10" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1.8" />
+        <text x="823" y="228" text-anchor="middle" font-size="13" font-weight="750" fill="var(--danger)">Skived Radial Fins + Blower</text>
+        <text x="823" y="247" text-anchor="middle" font-size="11" fill="var(--text)">1.5 W Centrifugal Blower · 40.6°C Peak</text>
+        <text x="823" y="265" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">Rejects Waste Heat to Ambient Air</text>
+      </g>
+
+      <!-- ROW 3: POWER BUS -->
+      <!-- 8. 45W USB-C PD -->
+      <g>
+        <rect x="30" y="344" width="250" height="54" rx="10" fill="var(--surface)" stroke="var(--warning)" stroke-width="1.6" />
+        <text x="155" y="367" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">45 W USB-C PD Input</text>
+        <text x="155" y="385" text-anchor="middle" font-size="10.5" fill="var(--muted)">Desk Coaster Dock · 0 s Pre-Chill Wait</text>
+      </g>
+
+      <!-- Arrow USB-C -> Battery -->
+      <line x1="280" y1="371" x2="338" y2="371" stroke="var(--warning)" stroke-width="2.2" marker-end="url(#arr-pwr)" />
+
+      <!-- 9. 2S Li-Ion Battery Pack -->
+      <g>
+        <rect x="344" y="344" width="320" height="54" rx="10" fill="var(--warning-soft)" stroke="var(--warning)" stroke-width="1.8" />
+        <text x="504" y="367" text-anchor="middle" font-size="12.5" font-weight="750" fill="var(--text)">2S Li-Ion Pack (27.4 Wh · Low-CG Skirt)</text>
+        <text x="504" y="385" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">3.9–6.0 Cans / Charge · Empty-Can Stable</text>
+      </g>
+
+      <!-- Power feed lines UP to TEC & Blower -->
+      <line x1="511" y1="344" x2="511" y2="288" stroke="var(--warning)" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-pwr)" />
+      <path d="M 664 371 L 823 371 L 823 288" fill="none" stroke="var(--warning)" stroke-width="2.2" stroke-dasharray="5 3" stroke-linejoin="round" marker-end="url(#arr-pwr)" />
+      <text x="744" y="363" text-anchor="middle" font-size="10" font-weight="650" fill="var(--warning)">93% Buck PID + Blower (1.5 W)</text>
+    </svg>
+  </div>
+  <figcaption>
+    <strong>Figure 1 — CryoCollar Pro Coupled Thermo-Fluid &amp; Power Architecture.</strong>
+    During an 8.0 mL/s sip, the 10-flute helical heat exchanger dumps <strong>414–455 W</strong> of burst heat into the copper-foam bio-ester PCM capacitor (+2.5°C melt point), decoupling oral sipping from the steady 30 W Peltier TEC (21.8 W cold-side recharge). All waste heat (~52 W) is rejected externally above the container rim via radial skived fins so zero heat re-enters the beverage.
+  </figcaption>
+</figure>
