@@ -26,12 +26,12 @@ CF_PART2_PATH = BUILD_DIR / "cf_part2_documents.html"
 PYTHON_SRC_PATH = ROOT_DIR / "sim_refrigerator_straw.py"
 
 IMAGE_ASSETS: list[tuple[str, str, Path]] = [
-    ("IMG_FORM_FACTORS", "Form Factors JPEG", BRAIN_DIR / "id_form_factors_1798473210494.jpg"),
-    ("IMG_CUTAWAY", "Cutaway JPEG", BRAIN_DIR / "hx_cutaway_diagram_1798473209373.jpg"),
-    ("IMG_KS_HERO", "KS Hero Lifestyle JPEG", BRAIN_DIR / "ks_hero_lifestyle_1798478982042.jpg"),
-    ("IMG_KS_LINEUP", "KS SKU Lineup JPEG", BRAIN_DIR / "ks_sku_lineup_1798478993496.jpg"),
-    ("IMG_KS_EXPLODED", "KS Exploded BOM JPEG", BRAIN_DIR / "ks_exploded_knolling_1798478984826.jpg"),
-    ("IMG_KS_BOX", "KS What's-in-Box JPEG", BRAIN_DIR / "ks_whats_in_box_1798478985734.jpg"),
+    ("IMG_FORM_FACTORS", "Form Factors JPEG", BRAIN_DIR / "id_form_factors_v2_1798483953129.jpg"),
+    ("IMG_CUTAWAY", "Cutaway JPEG", BRAIN_DIR / "hx_cutaway_diagram_v2_1798483895880.jpg"),
+    ("IMG_KS_HERO", "KS Hero Lifestyle JPEG", BRAIN_DIR / "ks_hero_lifestyle_v2_1798483885223.jpg"),
+    ("IMG_KS_LINEUP", "KS SKU Lineup JPEG", BRAIN_DIR / "ks_sku_lineup_v3_1798483953888.jpg"),
+    ("IMG_KS_EXPLODED", "KS Exploded BOM JPEG", BRAIN_DIR / "ks_exploded_knolling_v2_1798483894971.jpg"),
+    ("IMG_KS_BOX", "KS What's-in-Box JPEG", BRAIN_DIR / "ks_whats_in_box_v2_1798483946491.jpg"),
 ]
 
 OUTPUT_PATH = ROOT_DIR / "refrigerator_straw_complete_report.html"
