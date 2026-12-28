@@ -1165,7 +1165,7 @@
     }
 
     @media print {
-      .site-header, .depth-toggle, .theme-btn, .copy-btn {
+      .site-header, .depth-toggle, .unit-toggle, .theme-btn, .copy-btn {
         display: none !important;
       }
       body {
@@ -1206,6 +1206,11 @@
       </nav>
 
       <div class="header-controls">
+        <div class="depth-toggle unit-toggle" role="group" aria-label="Measurement units">
+          <button type="button" class="depth-btn unit-btn active" data-unit="metric" aria-pressed="true" title="Display Metric (SI) units">Metric</button>
+          <button type="button" class="depth-btn unit-btn" data-unit="imperial" aria-pressed="false" title="Display Imperial (US) units">Imperial</button>
+        </div>
+
         <div class="depth-toggle" role="group" aria-label="Reading depth">
           <button type="button" class="depth-btn active" data-depth="overview" aria-pressed="true" title="Collapse technical deep-dive drawers">Overview</button>
           <button type="button" class="depth-btn" data-depth="deep" aria-pressed="false" title="Expand all technical deep-dive drawers">Deep Dive</button>
@@ -1244,7 +1249,7 @@
       /* ----------------------------------------------------------------------
          1. READING DEPTH TOGGLE (Overview <-> Deep Dive)
          ---------------------------------------------------------------------- */
-      var depthButtons = Array.prototype.slice.call(document.querySelectorAll('.depth-btn'));
+      var depthButtons = Array.prototype.slice.call(document.querySelectorAll('.depth-btn[data-depth]'));
 
       function getDeepDives() {
         return Array.prototype.slice.call(document.querySelectorAll('details.deep-dive'));
@@ -1281,6 +1286,251 @@
           setDepthButtonState('overview');
         }
       }, true);
+
+      /* ----------------------------------------------------------------------
+         1B. METRIC / IMPERIAL UNIT ENGINE (Prose, Tables, SVG + Simulator Event)
+         ---------------------------------------------------------------------- */
+      var unitButtons = Array.prototype.slice.call(document.querySelectorAll('.unit-btn[data-unit]'));
+      var currentUnits = 'metric';
+      var textSnapshots = [];
+      var snapshotsBuilt = false;
+
+      function parseNum(str) {
+        return parseFloat(String(str).replace(/,/g, '').replace(/\u2212/g, '-'));
+      }
+
+      function fmtSmart(val, dec, keepPlus) {
+        var abs = Math.abs(val);
+        var d = dec;
+        if (d === undefined) {
+          if (abs >= 100) d = 0;
+          else if (abs >= 10) d = 1;
+          else if (abs >= 1) d = 2;
+          else d = 3;
+        }
+        var out = val.toFixed(d);
+        if (keepPlus && val > 0) out = '+' + out;
+        return out;
+      }
+
+      function convertRangeOrSingle(rawNum, fn, dec) {
+        var rangeRe = /^((?:[~≈≤≥]\s*)?)([+\-\u2212]?\d[\d,.]*)\s*([–\-×↔]|to|vs\.)\s*([+\-\u2212]?\d[\d,.]*)$/;
+        var m = rawNum.match(rangeRe);
+        if (m) {
+          var prefix = m[1] || '';
+          var a = parseNum(m[2]);
+          var sep = m[3] === 'to' ? ' to ' : (m[3] === 'vs.' ? ' vs. ' : (m[3] === '×' ? ' × ' : (m[3] === '↔' ? ' ↔ ' : '–')));
+          var b = parseNum(m[4]);
+          var signA = m[2].charAt(0) === '+';
+          var signB = m[4].charAt(0) === '+';
+          return prefix + fmtSmart(fn(a), dec, signA) + sep + fmtSmart(fn(b), dec, signB);
+        }
+        var singleRe = /^((?:[~≈≤≥]\s*)?)([+\-\u2212]?\d[\d,.]*)$/;
+        var s = rawNum.match(singleRe);
+        if (!s) return rawNum;
+        var pfx = s[1] || '';
+        var n = parseNum(s[2]);
+        var hasPlus = s[2].charAt(0) === '+';
+        var res = fmtSmart(fn(n), dec, hasPlus);
+        if (s[2].charAt(0) === '\u2212' && res.charAt(0) === '-') {
+          res = '\u2212' + res.slice(1);
+        }
+        return pfx + res;
+      }
+
+      function convertTextToImperial(text) {
+        if (!text || !/\d/.test(text)) return text;
+        var NUM = '(?:(?:[~≈≤≥]\\s*)?[+\\-\\u2212]?\\d[\\d,.]*(?:\\s*(?:[–\\-×↔]|to|vs\\.)\\s*[+\\-\\u2212]?\\d[\\d,.]*)?)';
+        var SP = '[\\s\\u00a0\\u2009]*';
+        var out = text;
+
+        // 1. Compound thermal/fluid units first (longest match first)
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'J/\\(kg[·•]K\\)', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 0.000238846; }, 2) + '\u2009BTU/(lb·°F)';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'J/\\(g[·•]K\\)', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 0.238846; }, 3) + '\u2009BTU/(lb·°F)';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + '(?:W/\\(m²[·•]K\\)|W/m²K)', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 0.17611; }, 0) + '\u2009BTU/(h·ft²·°F)';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + '(?:W/\\(m[·•]K\\)|W/m[·•]K)', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 0.577789; }, 2) + '\u2009BTU/(h·ft·°F)';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'kJ/kg(?![A-Za-z])', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 0.429923; }, 1) + '\u2009BTU/lb';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'kg/m³', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 0.062428; }, 1) + '\u2009lb/ft³';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'g/cm³', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 62.428; }, 1) + '\u2009lb/ft³';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'W/K(?![A-Za-z])', 'g'), function (_, n) {
+          var dec = parseNum(n) < 1 ? 3 : 1;
+          return convertRangeOrSingle(n, function (v) { return v * 1.89563; }, dec) + '\u2009BTU/(h·°F)';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'K/W(?![A-Za-z])', 'g'), function (_, n) {
+          var dec = parseNum(n) < 0.05 ? 4 : 3;
+          return convertRangeOrSingle(n, function (v) { return v * 0.527528; }, dec) + '\u2009°F·h/BTU';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'mL/s(?![A-Za-z])', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v / 29.5735; }, 2) + '\u2009fl oz/s';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'm/s(?![A-Za-z])', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 3.28084; }, 2) + '\u2009ft/s';
+        });
+
+        // 2. Temperature deltas phrased as "X °C colder/warmer" or "only X °C" before absolute °C
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + '°C(\\s+(?:colder|warmer))', 'gi'), function (_, n, tail) {
+          return convertRangeOrSingle(n, function (v) { return v * 1.8; }, 1) + '\u2009°F' + tail;
+        });
+        out = out.replace(new RegExp('(only\\s+)(' + NUM + ')' + SP + '°C(?![A-Za-z])', 'gi'), function (_, lead, n) {
+          return lead + convertRangeOrSingle(n, function (v) { return v * 1.8; }, 1) + '\u2009°F';
+        });
+
+        // 3. Absolute temperatures (°C -> °F)
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + '°C(?![A-Za-z])', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 1.8 + 32; }, 1) + '\u2009°F';
+        });
+
+        // 4. Temperature differences (K -> °F)
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'K(?![A-Za-z/])', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 1.8; }, 1) + '\u2009°F';
+        });
+
+        // 5. Area, length, roughness, volume, pressure, energy, mass
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'cm²', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v / 6.4516; }, 1) + '\u2009in²';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'mm(?![A-Za-z])', 'g'), function (_, n) {
+          var v0 = Math.abs(parseNum(n));
+          var dec = v0 < 2 ? 3 : 2;
+          return convertRangeOrSingle(n, function (v) { return v / 25.4; }, dec) + '\u2009in';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + '[μµ]m(?![A-Za-z])', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 39.3701; }, 1) + '\u2009µin';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'mL(?![A-Za-z/])', 'g'), function (_, n) {
+          var v0 = Math.abs(parseNum(n));
+          var dec = v0 >= 50 ? 1 : 2;
+          return convertRangeOrSingle(n, function (v) { return v / 29.5735; }, dec) + '\u2009fl oz';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'kPa(?![A-Za-z])', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 0.145038; }, 2) + '\u2009psi';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'kJ(?![A-Za-z/])', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 0.947817; }, 1) + '\u2009BTU';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')[\\s\\u00a0\\u2009]+J(?![A-Za-z/])', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 0.000947817; }, 2) + '\u2009BTU';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'kg(?![A-Za-z/])', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 2.20462; }, 1) + '\u2009lb';
+        });
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'g(?![A-Za-z/])', 'g'), function (_, n) {
+          var v0 = Math.abs(parseNum(n));
+          var dec = v0 < 30 ? 2 : 1;
+          return convertRangeOrSingle(n, function (v) { return v / 28.3495; }, dec) + '\u2009oz';
+        });
+        // Meters only when separated by whitespace (never matches "4m" or "7m" minutes)
+        out = out.replace(new RegExp('(' + NUM + ')[\\s\\u00a0\\u2009]+m(?![A-Za-z/²³])', 'g'), function (_, n) {
+          return convertRangeOrSingle(n, function (v) { return v * 3.28084; }, 1) + '\u2009ft';
+        });
+
+        return out;
+      }
+
+      function buildTextSnapshots() {
+        if (snapshotsBuilt) return;
+        snapshotsBuilt = true;
+        var mainEl = document.getElementById('main-content');
+        if (!mainEl) return;
+
+        function walk(node) {
+          if (!node) return;
+          if (node.nodeType === 1) {
+            var tag = node.tagName ? node.tagName.toUpperCase() : '';
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'PRE' || tag === 'CODE') return;
+            if (node.id === 'simulator' || node.id === 'code') return;
+            if (node.classList && node.classList.contains('no-unit-convert')) return;
+            for (var i = 0; i < node.childNodes.length; i++) {
+              walk(node.childNodes[i]);
+            }
+          } else if (node.nodeType === 3) {
+            var val = node.nodeValue;
+            if (val && /\d/.test(val)) {
+              var imp = convertTextToImperial(val);
+              if (imp !== val) {
+                textSnapshots.push({ node: node, metric: val, imperial: imp });
+              }
+            }
+          }
+        }
+        walk(mainEl);
+      }
+
+      function setUnitButtonState(mode) {
+        unitButtons.forEach(function (btn) {
+          var isActive = btn.getAttribute('data-unit') === mode;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+      }
+
+      function applyUnits(mode, persist) {
+        var next = mode === 'imperial' ? 'imperial' : 'metric';
+        currentUnits = next;
+        buildTextSnapshots();
+        document.documentElement.setAttribute('data-units', next);
+        setUnitButtonState(next);
+
+        for (var i = 0; i < textSnapshots.length; i++) {
+          var item = textSnapshots[i];
+          item.node.nodeValue = next === 'imperial' ? item.imperial : item.metric;
+        }
+
+        if (persist) {
+          try { localStorage.setItem('cryocollar-units', next); } catch (e) {}
+        }
+        window.dispatchEvent(new CustomEvent('unitchange', { detail: { units: next } }));
+      }
+
+      window.CryoUnits = {
+        getMode: function () { return currentUnits; },
+        isImperial: function () { return currentUnits === 'imperial'; },
+        setMode: function (m) { applyUnits(m, true); },
+        cToF: function (c) { return c * 1.8 + 32; },
+        dKToDF: function (k) { return k * 1.8; },
+        mmToIn: function (mm) { return mm / 25.4; },
+        mlToOz: function (ml) { return ml / 29.5735; },
+        gToOz: function (g) { return g / 28.3495; },
+        kPaToPsi: function (k) { return k * 0.145038; },
+        msToFts: function (ms) { return ms * 3.28084; },
+        cm2ToIn2: function (cm2) { return cm2 / 6.4516; },
+        wm2kToBtu: function (w) { return w * 0.17611; },
+        wkToBtu: function (w) { return w * 1.89563; },
+        wToBtuh: function (w) { return w * 3.41214; }
+      };
+
+      unitButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyUnits(btn.getAttribute('data-unit'), true);
+        });
+      });
+
+      // Initialize saved unit preference (default Metric)
+      var savedUnits = 'metric';
+      try {
+        var u = localStorage.getItem('cryocollar-units');
+        if (u === 'imperial' || u === 'metric') savedUnits = u;
+      } catch (e) {}
+      if (savedUnits === 'imperial') {
+        applyUnits('imperial', false);
+      } else {
+        document.documentElement.setAttribute('data-units', 'metric');
+        setUnitButtonState('metric');
+      }
 
       /* ----------------------------------------------------------------------
          2. LIGHT / DARK THEME TOGGLE + themechange EVENT FOR CANVAS CHARTS

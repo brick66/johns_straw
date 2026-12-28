@@ -522,7 +522,7 @@
       <div class="sim-charts-col">
         <div class="sim-chart-card">
           <h3 class="sim-chart-title">Multi-Sip Transient Thermal &amp; PCM State-of-Charge</h3>
-          <p class="sim-chart-sub">Dots = discrete 20&thinsp;mL sips; solid curve = PCM core temperature; shaded area = frozen PCM %</p>
+          <p class="sim-chart-sub" id="simTimelineSub">Dots = discrete 20&thinsp;mL sips; solid curve = PCM core temperature; shaded area = frozen PCM %</p>
           <div class="sim-canvas-wrap" id="simTimelineWrap">
             <canvas id="simTimelineCanvas" class="sim-canvas" style="height: 240px;"></canvas>
           </div>
@@ -530,7 +530,7 @@
 
         <div class="sim-chart-card">
           <h3 class="sim-chart-title">HX Channel Gap Pareto Trade-Off: Outlet Temp vs. Oral Suction &Delta;P</h3>
-          <p class="sim-chart-sub">Sweeps H<sub>gap</sub> from 0.36&thinsp;mm to 1.50&thinsp;mm at current flow rate &amp; container lift; dashed line marks active design</p>
+          <p class="sim-chart-sub" id="simParetoSub">Sweeps H<sub>gap</sub> from 0.36&thinsp;mm to 1.50&thinsp;mm at current flow rate &amp; container lift; dashed line marks active design</p>
           <div class="sim-canvas-wrap" id="simParetoWrap">
             <canvas id="simParetoCanvas" class="sim-canvas" style="height: 200px;"></canvas>
           </div>
@@ -819,11 +819,28 @@
         return { ctx, w, h: cssHeight };
       }
 
+      function isImp() {
+        return !!(window.CryoUnits && window.CryoUnits.isImperial());
+      }
+      function fmtTemp(c, dec) {
+        const d = dec === undefined ? 1 : dec;
+        return isImp() ? (c * 1.8 + 32).toFixed(d) + ' °F' : c.toFixed(d) + ' °C';
+      }
+      function fmtTempShort(c, dec) {
+        const d = dec === undefined ? 1 : dec;
+        return isImp() ? (c * 1.8 + 32).toFixed(d) + '°F' : c.toFixed(d) + '°C';
+      }
+      function fmtDeltaT(k, dec) {
+        const d = dec === undefined ? 1 : dec;
+        return isImp() ? (k * 1.8).toFixed(d) + ' °F' : k.toFixed(d) + ' K';
+      }
+
       function drawTimeline(res, p) {
         const canvas = document.getElementById('simTimelineCanvas');
         if (!canvas) return;
         const { ctx, w, h } = setupCanvas(canvas, 240);
         const c = getThemeColors();
+        const imp = isImp();
         ctx.clearRect(0, 0, w, h);
 
         const pad = { l: 44, r: 44, t: 22, b: 30 };
@@ -838,12 +855,25 @@
         ctx.strokeStyle = c.border;
         ctx.lineWidth = 1;
         ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
-        for (let T = 0; T <= yMax; T += 10) {
-          const y = ty(T);
-          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
-          ctx.fillStyle = c.muted;
-          ctx.textAlign = 'right';
-          ctx.fillText(T + '°C', pad.l - 6, y + 4);
+        if (imp) {
+          const yMinF = yMin * 1.8 + 32, yMaxF = yMax * 1.8 + 32;
+          for (let Tf = 32; Tf <= yMaxF; Tf += 18) {
+            const Tc = (Tf - 32) / 1.8;
+            if (Tc < yMin || Tc > yMax) continue;
+            const y = ty(Tc);
+            ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+            ctx.fillStyle = c.muted;
+            ctx.textAlign = 'right';
+            ctx.fillText(Math.round(Tf) + '°F', pad.l - 6, y + 4);
+          }
+        } else {
+          for (let T = 0; T <= yMax; T += 10) {
+            const y = ty(T);
+            ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+            ctx.fillStyle = c.muted;
+            ctx.textAlign = 'right';
+            ctx.fillText(T + '°C', pad.l - 6, y + 4);
+          }
         }
         [0, 0.5, 1.0].forEach(sf => {
           const y = sfy(sf);
@@ -925,7 +955,7 @@
         const lx = pad.l + 4, ly = pad.t - 7;
         ctx.fillStyle = c.accent; ctx.fillText('● Sip Outlet', lx, ly);
         ctx.fillStyle = c.success; ctx.fillText('— PCM Core & Solid %', lx + 86, ly);
-        ctx.fillStyle = c.danger; ctx.fillText('-- Inlet ' + p.TDrink.toFixed(1) + '°C', lx + 238, ly);
+        ctx.fillStyle = c.danger; ctx.fillText('-- Inlet ' + fmtTempShort(p.TDrink, 1), lx + 238, ly);
       }
 
       function drawPareto(p, currentRes) {
@@ -933,9 +963,10 @@
         if (!canvas) return;
         const { ctx, w, h } = setupCanvas(canvas, 200);
         const c = getThemeColors();
+        const imp = isImp();
         ctx.clearRect(0, 0, w, h);
 
-        const pad = { l: 44, r: 48, t: 20, b: 30 };
+        const pad = { l: 44, r: 52, t: 20, b: 30 };
         const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
 
         const gaps = [];
@@ -956,23 +987,44 @@
         ctx.strokeStyle = c.border;
         ctx.lineWidth = 1;
         ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
-        [6, 12, 18].forEach(T => {
-          if (T <= tMax) {
-            const y = ty(T);
-            ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
-            ctx.fillStyle = c.accent; ctx.textAlign = 'right';
-            ctx.fillText(T + '°C', pad.l - 6, y + 4);
-          }
-        });
-        [0, 5, 10].forEach(dp => {
-          const y = py(dp);
-          ctx.fillStyle = c.warning; ctx.textAlign = 'left';
-          ctx.fillText(dp + 'kPa', pad.l + pw + 5, y + 4);
-        });
+        if (imp) {
+          [45, 55, 65, 75].forEach(Tf => {
+            const Tc = (Tf - 32) / 1.8;
+            if (Tc >= tMin && Tc <= tMax) {
+              const y = ty(Tc);
+              ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+              ctx.fillStyle = c.accent; ctx.textAlign = 'right';
+              ctx.fillText(Tf + '°F', pad.l - 6, y + 4);
+            }
+          });
+          [0, 1.0, 2.0].forEach(psi => {
+            const kpa = psi / 0.145038;
+            if (kpa <= pMax + 0.1) {
+              const y = py(kpa);
+              ctx.fillStyle = c.warning; ctx.textAlign = 'left';
+              ctx.fillText(psi.toFixed(1) + 'psi', pad.l + pw + 5, y + 4);
+            }
+          });
+        } else {
+          [6, 12, 18].forEach(T => {
+            if (T <= tMax) {
+              const y = ty(T);
+              ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+              ctx.fillStyle = c.accent; ctx.textAlign = 'right';
+              ctx.fillText(T + '°C', pad.l - 6, y + 4);
+            }
+          });
+          [0, 5, 10].forEach(dp => {
+            const y = py(dp);
+            ctx.fillStyle = c.warning; ctx.textAlign = 'left';
+            ctx.fillText(dp + 'kPa', pad.l + pw + 5, y + 4);
+          });
+        }
 
         ctx.fillStyle = c.muted; ctx.textAlign = 'center';
         [0.4, 0.7, 1.0, 1.3, 1.5].forEach(g => {
-          ctx.fillText(g.toFixed(1) + 'mm', gx(g), h - 8);
+          const lbl = imp ? (g / 25.4).toFixed(3) + '"' : g.toFixed(1) + 'mm';
+          ctx.fillText(lbl, gx(g), h - 8);
         });
 
         let foamEdgeG = 0.36;
@@ -1021,8 +1073,8 @@
 
         ctx.font = '600 11px system-ui, -apple-system, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillStyle = c.accent; ctx.fillText('— Outlet Temp (°C)', pad.l + 4, pad.t - 6);
-        ctx.fillStyle = c.warning; ctx.fillText('— Suction ΔP (kPa)', pad.l + 128, pad.t - 6);
+        ctx.fillStyle = c.accent; ctx.fillText(imp ? '— Outlet Temp (°F)' : '— Outlet Temp (°C)', pad.l + 4, pad.t - 6);
+        ctx.fillStyle = c.warning; ctx.fillText(imp ? '— Suction ΔP (psi)' : '— Suction ΔP (kPa)', pad.l + 132, pad.t - 6);
       }
 
       const CONTROL_MAP = {
@@ -1041,6 +1093,39 @@
         hxStarts: 'simHxStarts',
         battWh: 'simBattWh'
       };
+
+      function syncStaticSimLabels() {
+        const imp = isImp();
+        const wandBtn = document.querySelector('#simulator .sim-preset-btn[data-preset="wand"]');
+        if (wandBtn) wandBtn.textContent = imp ? 'Slim AeroWand (8.4 oz)' : 'Slim AeroWand (237g)';
+        const iceBtn = document.querySelector('#simulator .sim-preset-btn[data-preset="ice"]');
+        if (iceBtn) iceBtn.textContent = imp ? '32°F Water-Ice + Drain Valve' : '0°C Water-Ice + Drain Valve';
+
+        const contSel = document.getElementById('simContainerType');
+        if (contSel && contSel.options.length >= 3) {
+          contSel.options[0].text = imp ? '12 fl oz Aluminum Can' : '12 oz Aluminum Can (355 mL)';
+          contSel.options[1].text = imp ? '12 fl oz Longneck Bottle' : '12 oz Longneck Bottle (355 mL)';
+          contSel.options[2].text = imp ? '16 fl oz Pint Glass' : '16 oz Pint Glass (473 mL)';
+        }
+        const pcmSel = document.getElementById('simPcmType');
+        if (pcmSel && pcmSel.options.length >= 3) {
+          pcmSel.options[0].text = imp ? 'Bio-Ester +36.5°F (Intrinsic Non-Freeze)' : 'Bio-Ester +2.5°C (Intrinsic Non-Freeze)';
+          pcmSel.options[1].text = imp ? 'n-Tetradecane +42.4°F (Pure Paraffin)' : 'n-Tetradecane +5.8°C (Pure Paraffin)';
+          pcmSel.options[2].text = imp ? 'Water-Ice 32.0°F (+Air-Break Drain Valve)' : 'Water-Ice 0.0°C (+Air-Break Drain Valve)';
+        }
+        const tlSub = document.getElementById('simTimelineSub');
+        if (tlSub) {
+          tlSub.textContent = imp
+            ? 'Dots = discrete 0.68 fl oz sips; solid curve = PCM core temperature; shaded area = frozen PCM %'
+            : 'Dots = discrete 20 mL sips; solid curve = PCM core temperature; shaded area = frozen PCM %';
+        }
+        const paSub = document.getElementById('simParetoSub');
+        if (paSub) {
+          paSub.innerHTML = imp
+            ? 'Sweeps H<sub>gap</sub> from 0.014 in to 0.059 in at current flow rate &amp; container lift; dashed line marks active design'
+            : 'Sweeps H<sub>gap</sub> from 0.36&thinsp;mm to 1.50&thinsp;mm at current flow rate &amp; container lift; dashed line marks active design';
+        }
+      }
 
       function readParams() {
         return {
@@ -1064,59 +1149,77 @@
       let latestRes = null, latestParams = null;
 
       function updateAll() {
+        syncStaticSimLabels();
         const p = readParams();
         latestParams = p;
+        const imp = isImp();
 
-        document.getElementById('simValTDrink').textContent = p.TDrink.toFixed(1) + ' °C';
-        document.getElementById('simValFlow').textContent = p.sipFlow.toFixed(1) + ' mL/s';
+        document.getElementById('simValTDrink').textContent = fmtTemp(p.TDrink, 1);
+        document.getElementById('simValFlow').textContent = imp
+          ? (p.sipFlow / 29.5735).toFixed(2) + ' fl oz/s'
+          : p.sipFlow.toFixed(1) + ' mL/s';
         document.getElementById('simValInterval').textContent = p.sipInterval.toFixed(0) + ' s';
         document.getElementById('simValPrechill').textContent = p.dockCharged
           ? 'Docked (0s wait)'
           : (p.prechillTime + ' s (' + (p.prechillTime / 60).toFixed(1) + 'm)');
         document.getElementById('simPrechillWrap').classList.toggle('sim-disabled', p.dockCharged);
-        document.getElementById('simValPcmMass').textContent = p.pcmMass.toFixed(0) + ' g';
+        document.getElementById('simValPcmMass').textContent = imp
+          ? (p.pcmMass / 28.3495).toFixed(2) + ' oz'
+          : p.pcmMass.toFixed(0) + ' g';
         document.getElementById('simValTecPower').textContent = p.tecPower.toFixed(0) + ' W';
-        document.getElementById('simValGap').textContent = p.hxGap.toFixed(2) + ' mm';
+        document.getElementById('simValGap').textContent = imp
+          ? (p.hxGap / 25.4).toFixed(3) + ' in'
+          : p.hxGap.toFixed(2) + ' mm';
         document.getElementById('simValStarts').textContent = p.hxStarts;
         document.getElementById('simValBatt').textContent = p.battWh.toFixed(1) + ' Wh';
 
         const res = simulate(p);
         latestRes = res;
 
-        document.getElementById('simKpiAvgOut').textContent = res.avgOut.toFixed(1) + ' °C';
-        document.getElementById('simKpiSipRange').textContent = '1st ' + res.firstOut.toFixed(1) + '° → Last ' + res.lastOut.toFixed(1) + '°';
-        document.getElementById('simKpiDeltaT').textContent = '-' + res.dT.toFixed(1) + ' K';
-        document.getElementById('simKpiPeakQ').textContent = 'Peak ' + res.peakQ.toFixed(0) + ' W_th';
-        document.getElementById('simKpiSuction').textContent = res.hx.dP_total_kPa.toFixed(2) + ' kPa';
-        document.getElementById('simKpiSuctionSplit').textContent = 'Fric ' + res.hx.dP_fric_kPa.toFixed(2) + ' + Lift ' + res.hx.dP_hydro_kPa.toFixed(2);
+        document.getElementById('simKpiAvgOut').textContent = fmtTemp(res.avgOut, 1);
+        document.getElementById('simKpiSipRange').textContent = '1st ' + fmtTempShort(res.firstOut, 1) + ' → Last ' + fmtTempShort(res.lastOut, 1);
+        document.getElementById('simKpiDeltaT').textContent = '-' + fmtDeltaT(res.dT, 1);
+        document.getElementById('simKpiPeakQ').textContent = imp
+          ? 'Peak ' + (res.peakQ * 3.41214).toFixed(0) + ' BTU/h'
+          : 'Peak ' + res.peakQ.toFixed(0) + ' W_th';
+        document.getElementById('simKpiSuction').textContent = imp
+          ? (res.hx.dP_total_kPa * 0.145038).toFixed(2) + ' psi'
+          : res.hx.dP_total_kPa.toFixed(2) + ' kPa';
+        document.getElementById('simKpiSuctionSplit').textContent = imp
+          ? 'Fric ' + (res.hx.dP_fric_kPa * 0.145038).toFixed(2) + ' + Lift ' + (res.hx.dP_hydro_kPa * 0.145038).toFixed(2)
+          : 'Fric ' + res.hx.dP_fric_kPa.toFixed(2) + ' + Lift ' + res.hx.dP_hydro_kPa.toFixed(2);
         document.getElementById('simKpiEps').textContent = (res.hx.eps * 100).toFixed(1) + '%';
-        document.getElementById('simKpiNTU').textContent = 'NTU ' + res.hx.NTU.toFixed(2) + ' | UA ' + res.hx.UA.toFixed(1) + ' W/K';
+        document.getElementById('simKpiNTU').textContent = imp
+          ? 'NTU ' + res.hx.NTU.toFixed(2) + ' | UA ' + (res.hx.UA * 1.89563).toFixed(1) + ' BTU/(h·°F)'
+          : 'NTU ' + res.hx.NTU.toFixed(2) + ' | UA ' + res.hx.UA.toFixed(1) + ' W/K';
         document.getElementById('simKpiDrinks').textContent = !isFinite(res.drinks) ? 'Unlimited' : res.drinks.toFixed(1) + 'x';
         document.getElementById('simKpiWhCan').textContent = res.E_batt_Wh.toFixed(2) + ' Wh/drink (COP ' + res.sysCOP.toFixed(2) + ')';
-        document.getElementById('simKpiMass').textContent = res.mass_g.toFixed(0) + ' g';
+        document.getElementById('simKpiMass').textContent = imp
+          ? (res.mass_g / 28.3495).toFixed(1) + ' oz'
+          : res.mass_g.toFixed(0) + ' g';
         document.getElementById('simKpiTip').textContent = 'Empty tip ' + res.tip_deg.toFixed(1) + '°';
 
         const badges = [];
-        badges.push(`<span class="sim-badge ${res.suction_ok ? 'ok' : 'err'}">${res.suction_ok ? '✓ Effortless Suction' : '⚠ High Suction >5.2 kPa'}</span>`);
+        badges.push(`<span class="sim-badge ${res.suction_ok ? 'ok' : 'err'}">${res.suction_ok ? '✓ Effortless Suction' : (imp ? '⚠ High Suction >0.75 psi' : '⚠ High Suction >5.2 kPa')}</span>`);
         if (p.carbonated) {
           badges.push(`<span class="sim-badge ${res.co2_safe ? 'ok' : 'err'}">${res.co2_safe ? '✓ CO₂ Anti-Foam Safe' : '⚠ CO₂ Foaming Risk'}</span>`);
         }
         if (res.freeze_warn) {
           badges.push(`<span class="sim-badge warn">! Needs Air-Break Drain Valve</span>`);
         } else {
-          badges.push(`<span class="sim-badge ok">✓ Zero-Clog (&gt;0°C)</span>`);
+          badges.push(`<span class="sim-badge ok">${imp ? '✓ Zero-Clog (&gt;32°F)' : '✓ Zero-Clog (&gt;0°C)'}</span>`);
         }
         document.getElementById('simStatusBadges').innerHTML = badges.join('');
 
         const dItems = [
-          ['Channel Width W_ch', res.hx.W_ch_mm.toFixed(2) + ' mm'],
-          ['Hydraulic Diam D_h', res.hx.D_h_mm.toFixed(2) + ' mm'],
-          ['Fluid Velocity v', res.hx.v_hx.toFixed(2) + ' m/s'],
+          ['Channel Width W_ch', imp ? (res.hx.W_ch_mm / 25.4).toFixed(3) + ' in' : res.hx.W_ch_mm.toFixed(2) + ' mm'],
+          ['Hydraulic Diam D_h', imp ? (res.hx.D_h_mm / 25.4).toFixed(3) + ' in' : res.hx.D_h_mm.toFixed(2) + ' mm'],
+          ['Fluid Velocity v', imp ? (res.hx.v_hx * 3.28084).toFixed(2) + ' ft/s' : res.hx.v_hx.toFixed(2) + ' m/s'],
           ['Reynolds / Dean', res.hx.Re.toFixed(0) + ' / ' + res.hx.De.toFixed(0)],
-          ['Nusselt / h_conv', res.hx.Nu.toFixed(1) + ' / ' + res.hx.h_conv.toFixed(0) + ' W/m²K'],
-          ['Effective HX Area', res.hx.A_eff_cm2.toFixed(1) + ' cm²'],
-          ['Internal Dead Vol', res.hx.dead_vol_ml.toFixed(1) + ' mL'],
-          ['Hot-Sink Peak Temp', res.maxSinkC.toFixed(1) + ' °C (TEC COP ' + res.tecCOP.toFixed(2) + ')']
+          ['Nusselt / h_conv', res.hx.Nu.toFixed(1) + ' / ' + (imp ? (res.hx.h_conv * 0.17611).toFixed(0) + ' BTU/(h·ft²·°F)' : res.hx.h_conv.toFixed(0) + ' W/m²K')],
+          ['Effective HX Area', imp ? (res.hx.A_eff_cm2 / 6.4516).toFixed(1) + ' in²' : res.hx.A_eff_cm2.toFixed(1) + ' cm²'],
+          ['Internal Dead Vol', imp ? (res.hx.dead_vol_ml / 29.5735).toFixed(2) + ' fl oz' : res.hx.dead_vol_ml.toFixed(1) + ' mL'],
+          ['Hot-Sink Peak Temp', fmtTemp(res.maxSinkC, 1) + ' (TEC COP ' + res.tecCOP.toFixed(2) + ')']
         ];
         document.getElementById('simDiagGrid').innerHTML = dItems.map(([k, val]) => `
           <div class="sim-diag-item">
@@ -1174,7 +1277,8 @@
       }
 
       window.addEventListener('themechange', redrawCharts);
-      window.addEventListener('load', redrawCharts);
+      window.addEventListener('unitchange', updateAll);
+      window.addEventListener('load', updateAll);
 
       if (typeof ResizeObserver !== 'undefined') {
         const ro = new ResizeObserver(redrawCharts);
