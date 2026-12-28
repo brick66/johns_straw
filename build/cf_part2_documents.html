@@ -1,0 +1,1239 @@
+<!-- ====================================================================== -->
+<!-- PART II — SECTION 04: COMPLETE KICKSTARTER CAMPAIGN STORY PAGE         -->
+<!-- ====================================================================== -->
+<style>
+  /* Scoped inner layout refinements for Part II Sections 04–06 (100% CSS-var theme-aware) */
+  #cf-campaign-page .ks-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  #cf-campaign-page .ks-url-pill {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.24rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  #cf-campaign-page .ks-inner {
+    padding: 1.75rem 1.65rem 2rem;
+  }
+  #cf-campaign-page .ks-hero-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+  #cf-campaign-page .ks-cat-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: var(--success);
+  }
+  #cf-campaign-page .ks-title {
+    font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.55rem;
+    color: var(--text);
+  }
+  #cf-campaign-page .ks-subtitle {
+    font-size: 1.04rem;
+    color: var(--text-secondary);
+    max-width: 76ch;
+    margin-bottom: 1.25rem;
+    line-height: 1.58;
+  }
+  #cf-campaign-page .ks-funding-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.1rem;
+  }
+  #cf-campaign-page .ks-progress-track {
+    width: 100%;
+    height: 10px;
+    background: var(--surface-3);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    margin-bottom: 0.85rem;
+  }
+  #cf-campaign-page .ks-progress-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #059669, #10b981);
+    border-radius: var(--radius-pill);
+  }
+  #cf-campaign-page .ks-funding-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.85rem;
+    align-items: baseline;
+  }
+  #cf-campaign-page .ks-stat-val {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  #cf-campaign-page .ks-stat-val.emerald {
+    color: var(--success);
+  }
+  #cf-campaign-page .ks-stat-lbl {
+    font-size: 0.77rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+  #cf-campaign-page .ks-trust-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.95rem;
+  }
+  #cf-campaign-page .ks-story-block {
+    padding: 1.45rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  #cf-campaign-page .ks-story-block:last-child {
+    border-bottom: none;
+    padding-bottom: 0.25rem;
+  }
+  #cf-campaign-page .ks-block-tag {
+    display: inline-block;
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+  #cf-campaign-page .ks-box-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.35rem;
+    align-items: start;
+    margin-top: 1rem;
+  }
+  #cf-assets .asset-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+  #cf-assets .asset-spec-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.65rem;
+  }
+  #cf-docs .doc-summary-meta {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  @media (max-width: 820px) {
+    #cf-campaign-page .ks-inner {
+      padding: 1.25rem 1rem 1.4rem;
+    }
+    #cf-campaign-page .ks-box-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section id="cf-campaign-page" class="section">
+  <div class="section-header">
+    <span class="section-eyebrow">Part II &middot; Section 04 &middot; Campaign Story Architecture</span>
+    <h2>Complete Kickstarter Campaign Story Page (Live Mockup &amp; Copyable Markdown)</h2>
+    <p class="section-lead">
+      Below is the complete, publication-ready Kickstarter campaign narrative designed to convert both non-technical everyday beverage drinkers in 30 seconds and skeptical hardware backers who scrutinize thermodynamics, cleanability, and battery math. Expand the Markdown drawer below the preview to copy the entire campaign text in one click.
+    </p>
+  </div>
+
+  <!-- Live Editorial Kickstarter Campaign Story Mockup -->
+  <div class="ks-preview-frame card">
+    <div class="ks-topbar">
+      <span><strong>KICKSTARTER CAMPAIGN PREVIEW</strong> &middot; Design &amp; Tech &rarr; Product Design</span>
+      <span class="ks-url-pill">kickstarter.com/projects/cryocollar/cryocollar-ice-cold-from-sip-1</span>
+    </div>
+
+    <div class="ks-inner">
+      <!-- Campaign Header & Funding Bar Mockup -->
+      <div class="ks-hero-header">
+        <div class="ks-cat-row">
+          <span class="badge badge-success">Project We Love &middot; Hardware Target</span>
+          <span>Design &amp; Tech &rsaquo; Product Design &middot; San Francisco, CA</span>
+        </div>
+        <h3 class="ks-title">CryoCollar: Ice-Cold Drinks From Sip #1. Zero Ice. Zero Waiting.</h3>
+        <p class="ks-subtitle">
+          The pocket-sized USB-C solid-state refrigerator collar that chills room-temperature cans, bottles, and pint glasses down to a crisp 9.5&thinsp;&deg;C on demand&mdash;with zero meltwater dilution and a 3-second dishwasher-safe pull-apart core.
+        </p>
+
+        <div class="ks-funding-box">
+          <div class="ks-progress-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Kickstarter funding goal progress">
+            <div class="ks-progress-bar"></div>
+          </div>
+          <div class="ks-funding-stats no-unit-convert">
+            <div>
+              <div class="ks-stat-val emerald">$50,000 Goal</div>
+              <div class="ks-stat-lbl">All-or-Nothing &middot; 30-Day Campaign</div>
+            </div>
+            <div>
+              <div class="ks-stat-val">$29 &ndash; $129</div>
+              <div class="ks-stat-lbl">Pure ($29) &middot; Lite ($59) &middot; Pro ($99) &middot; Studio ($129)</div>
+            </div>
+            <div>
+              <div class="ks-stat-val">&minus;38% to &minus;41%</div>
+              <div class="ks-stat-lbl">Super Early Bird Savings off MSRP</div>
+            </div>
+            <div>
+              <div class="ks-stat-val">Month 9 Ship</div>
+              <div class="ks-stat-lbl">EVT Complete &middot; DFM Tooling Ready</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ks-trust-pills">
+          <span class="badge badge-success">Working EVT Prototype</span>
+          <span class="badge badge-accent">Zero Ice Dilution</span>
+          <span class="badge badge-accent">3-Second Dishwasher Clean</span>
+          <span class="badge">USB-C PD</span>
+          <span class="badge">Electropolished 316L Stainless</span>
+        </div>
+      </div>
+
+      <!-- Story Block 1: The Hook -->
+      <div class="ks-story-block">
+        <span class="ks-block-tag">01 &middot; The Hook</span>
+        <h3>Ice-Cold From Sip #1. Zero Ice. Zero Waiting.</h3>
+        <p>
+          Picture pulling a lukewarm 22.0&thinsp;&deg;C can of sparkling water, craft IPA, cola, or cold-brew coffee straight off the pantry shelf. You pop the tab, snap <strong>CryoCollar</strong> onto the rim, and take a sip right away. What hits your lips isn&rsquo;t warm&mdash;and it isn&rsquo;t watered down. It is a crisp, refrigerator-cold <strong>9.5&thinsp;&deg;C</strong> stream from the very first sip to the final drop at the bottom of the can.
+        </p>
+        <p>
+          No waiting 45 minutes for the fridge. No exploded cans forgotten in the freezer. No melting ice cubes turning expensive craft drinks into flat tap water. Just instant, solid-state refrigeration that fits in your palm and charges over standard <strong>USB-C</strong>.
+        </p>
+      </div>
+
+      <!-- Story Block 2: Why Warm Cans & Watered-Down Ice Ruin Drinks -->
+      <div class="ks-story-block">
+        <span class="ks-block-tag">02 &middot; The Problem</span>
+        <h3>Why Warm Cans, Freezers &amp; Melting Ice Ruin Great Drinks</h3>
+        <div class="grid-3">
+          <div class="card">
+            <h4>Ice Destroys Flavor &amp; Fizz</h4>
+            <p>
+              Chilling a 355&thinsp;mL room-temperature drink with ice melts <strong>80&ndash;120&thinsp;mL of water</strong> directly into your glass&mdash;diluting espresso, craft beer, and sodas by up to 30% while rough ice crystals strip dissolved CO<sub>2</sub> on contact.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Fridges Take 45 Minutes</h4>
+            <p>
+              Stagnant cold air inside a refrigerator transfers heat slowly through a thin aluminum wall. Waiting 45 minutes kills spontaneity&mdash;and tossing a can into the freezer is a ticking mess waiting to burst.
+            </p>
+          </div>
+          <div class="card">
+            <h4>&ldquo;USB Cup Coasters&rdquo; Fail Physics</h4>
+            <p>
+              Cheap desktop cooling coasters try to chill the entire 355&thinsp;mL bulk liquid from the bottom while room air warms the bare aluminum walls&mdash;wasting ~45% of their energy and taking 35+ minutes before Sip #1 is cold.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Block 3: How CryoCollar Solves the 450-Watt Sip Paradox -->
+      <div class="ks-story-block">
+        <span class="ks-block-tag">03 &middot; The Physics Breakthrough</span>
+        <h3>How CryoCollar Solves the 450-Watt Sip Paradox</h3>
+        <p>
+          Why hasn&rsquo;t anyone built a battery-powered instant-chill straw before? Because human drinking hides a <strong>15-to-1 power paradox</strong>. When you draw a normal 20&thinsp;mL sip in 2.5 seconds (8.0&thinsp;mL/s), dropping that moving stream by 12.5&thinsp;K instantaneously requires <strong>~450 Watts of thermal cooling power</strong>&mdash;nearly as much as a full-size kitchen refrigerator! Yet because you pause for 20&ndash;35 seconds between sips, the <em>average</em> cooling power over a whole can is only ~22 Watts.
+        </p>
+        <div class="callout info">
+          <div class="callout-title">Think of It Like a Camera Flash&mdash;For Cold</div>
+          <p>
+            A tiny smartphone battery could never power a stadium floodlight continuously, so it charges a capacitor over several seconds and releases a brilliant flash in milliseconds. <strong>CryoCollar is a solid-state Thermal Capacitor.</strong> Inside our sealed core sits <strong>48&thinsp;g of food-safe +2.5&thinsp;&deg;C plant-based bio-ester Phase-Change Material (PCM)</strong> infused into an 88%-porous brazed copper-foam sponge. During your 2.5-second sip, ten spiral micro-flutes pull <strong>450 Watts of heat</strong> straight into the copper-foam thermal battery. During the 25 seconds while you set your drink down, a whisper-quiet (&lt;&thinsp;33&thinsp;dBA) solid-state Peltier engine continuously re-freezes the core&mdash;venting warm air radially upward and away from your drink.
+          </p>
+        </div>
+      </div>
+
+      <!-- Story Block 4: Twist, Pull, Rinse: 3-Second Sanitary Cleanability -->
+      <div class="ks-story-block">
+        <span class="ks-block-tag">04 &middot; Zero-Mold Hygiene</span>
+        <h3>Twist, Pull, Rinse: 3-Second Sanitary Cleanability</h3>
+        <p>
+          We asked hundreds of daily iced-coffee, protein-shake, and craft-beer drinkers their #1 hesitation with specialty straws. Every single person gave the same answer: <em>&ldquo;How do I clean iced latte milk or fruit pulp out of tiny internal cooling passages?&rdquo;</em>
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h4>1. Twist 90&deg; &amp; Slide Out the Solid Auger</h4>
+            <p>
+              CryoCollar has <strong>zero hidden internal tubes</strong>. Quarter-turn the medical-grade silicone mouthpiece and pull out the solid electropolished 316L stainless-steel 10-flute helical insert. Every cooling micro-channel instantly becomes an <strong>exposed external groove</strong> that rinses spotless under a tap in 3 seconds or drops straight into your dishwasher utensil basket.
+            </p>
+          </div>
+          <div class="card">
+            <h4>2. See-Through Straight 32.0&thinsp;mm Open Bore</h4>
+            <p>
+              With the insert removed, the permanent cold chamber inside the IPX6 washdown-sealed pod is a <strong>mirror-smooth, straight &Oslash;&thinsp;32.0&thinsp;mm surgical stainless cylinder open at both ends</strong>. Look straight through it to verify zero residue, or pass a standard sponge right through under running kitchen water.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Block 5: Fits Every Can, Longneck Bottle & Pint Glass -->
+      <div class="ks-story-block">
+        <span class="ks-block-tag">05 &middot; Universal Vessel Fit &amp; Stability</span>
+        <h3>Fits Every Can, Longneck Bottle &amp; Pint Glass&mdash;Without Tipping</h3>
+        <p>
+          Most clip-on drink gadgets fail a basic mechanical test: put 300&thinsp;g on top of an empty 13.5&thinsp;g aluminum can and it falls right over. CryoCollar arranges its power cells radially inside a <strong>Low-Center-of-Gravity Elastomer Collar Skirt</strong> extending 8.0&thinsp;mm <em>below</em> the rim plane&mdash;keeping even a nearly empty aluminum can stable past a <strong>14.0&deg; table tilt</strong> (and &gt;&thinsp;28&deg; when a third full).
+        </p>
+        <ul>
+          <li><strong>12 oz &amp; 16 oz Beverage Cans (355&ndash;473&thinsp;mL):</strong> Stepped food-grade elastomer collar snaps coaxially onto standard &Oslash;&thinsp;54.0&thinsp;mm aluminum can rims with the 132&thinsp;mm insulated dip tube.</li>
+          <li><strong>12 oz Longneck Glass Bottles (355&thinsp;mL):</strong> Inner elastomer crown seal grips &Oslash;&thinsp;26.5&thinsp;mm bottle necks seamlessly using the 242&thinsp;mm bottle dip tube.</li>
+          <li><strong>Open Pint Glasses &amp; Iced-Coffee Tumblers (70&ndash;100&thinsp;mm Rim):</strong> Clip on the fold-out 3-spoke rim bridge so CryoCollar rests centered and balanced atop any open glass.</li>
+          <li><strong>Carbonation-Safe Smooth Draw (4.02&thinsp;kPa):</strong> Mirror-polished 0.72&thinsp;mm helical flutes keep suction effortless&mdash;gentler than drinking a smoothie&mdash;preventing CO<sub>2</sub> cavitation so sodas, seltzers, and beers keep their crisp fizz.</li>
+        </ul>
+      </div>
+
+      <!-- Story Block 6: Choose Your Edition -->
+      <div class="ks-story-block">
+        <span class="ks-block-tag">06 &middot; Three Editions for Every Drinker</span>
+        <h3>Choose Your Edition: Pure vs. Lite vs. Pro</h3>
+        <p>
+          Whether you want an ultra-affordable freezer-ready daily chiller, a lightweight USB-C travel companion, or our flagship CNC-machined desktop powerhouse, all three share the same <strong>3-second pull-apart sanitary fluid core</strong> and <strong>intrinsic freeze-proof +2.5&thinsp;&deg;C bio-ester PCM</strong>:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Specification</th>
+                <th>CryoStraw Pure</th>
+                <th>CryoCollar Lite</th>
+                <th>CryoCollar Pro (Flagship)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Architecture</strong></td>
+                <td>Passive Home-Freezer Core (Zero Battery/Fan)</td>
+                <td>Active 22&thinsp;W Dual-TEC + Extruded Al Star-Fin</td>
+                <td><strong>Active 30&thinsp;W High-COP Bi<sub>2</sub>Te<sub>3</sub> + Brazed Cu-Foam</strong></td>
+              </tr>
+              <tr>
+                <td><strong>PCM &amp; Battery</strong></td>
+                <td>78&thinsp;g Bio-Ester PCM &middot; No Battery</td>
+                <td>44&thinsp;g PCM &middot; 18.5&thinsp;Wh (21700 USB-C)</td>
+                <td><strong>48&thinsp;g PCM &middot; 27.4&thinsp;Wh (2S Low-CG Skirt)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Avg Sip Outlet (22.0&thinsp;&deg;C In)</strong></td>
+                <td><strong>10.6&thinsp;&deg;C</strong> (&minus;11.4&thinsp;K drop)</td>
+                <td><strong>10.6&thinsp;&deg;C</strong> USB pre-frozen / <strong>12.7&thinsp;&deg;C</strong> 4-min portable</td>
+                <td><strong>9.5&thinsp;&deg;C</strong> docked / <strong>10.4&thinsp;&deg;C</strong> 4-min portable</td>
+              </tr>
+              <tr>
+                <td><strong>Cans per Charge (355&thinsp;mL)</strong></td>
+                <td>1 full can per freezer chill</td>
+                <td><strong>3.6&ndash;5.5 cans/charge</strong> (&infin; on USB-C)</td>
+                <td><strong>3.9&ndash;6.0 cans/charge</strong> (&infin; on 45W Coaster)</td>
+              </tr>
+              <tr>
+                <td><strong>Body &amp; Wetted Core</strong></td>
+                <td>Anodized Al + 304SS Pull-Apart Auger (194&thinsp;g)</td>
+                <td>Matte PC-ABS + 304SS/Tritan Auger (254&thinsp;g)</td>
+                <td><strong>CNC Anodized Al + Electropolished 316L (307&thinsp;g)</strong></td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Kickstarter Reward Pricing</strong></td>
+                <td><strong>$29 SEB</strong> / $35 KS <em>($49 MSRP)</em></td>
+                <td><strong>$59 SEB</strong> / $69 EB / $79 KS <em>($99 MSRP)</em></td>
+                <td><strong>$99 SEB</strong> / $109 EB / $119 KS <em>($159 MSRP)</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Want zero-wait desktop chilling all day?</strong> Upgrade to the <strong>CryoCollar Pro Studio Bundle ($129 Early Adopter / $139 KS, $189 MSRP)</strong> adding the <strong>45W Magnetic Pogo-Pin USB-C Desk Coaster</strong> (keeps your core 100% frozen silently at 1.8&thinsp;W standby), 242&thinsp;mm Longneck Bottle Tube, 3-Spoke Pint Glass Bridge, and Travel Pouch. Sharing with family or the office? Grab the <strong>Duo Pack ($199)</strong> or <strong>Party 4-Pack ($359)</strong>.
+        </p>
+      </div>
+
+      <!-- Story Block 7: What's in the Box -->
+      <div class="ks-story-block">
+        <span class="ks-block-tag">07 &middot; Complete Kit Deliverables</span>
+        <h3>What&rsquo;s in the Box</h3>
+        <div class="ks-box-grid">
+          <figure class="figure-card" style="margin: 0;">
+            <img src="{{IMG_KS_BOX}}" alt="CryoCollar Pro What's in the Box Flatlay" />
+            <figcaption>
+              <strong>CryoCollar Pro Studio Bundle Knolling Inventory:</strong> Every adapter, sanitary seal, braided USB-C PD cable, and magnetic pogo-pin Desk Coaster organized out of the box.
+            </figcaption>
+          </figure>
+          <div class="card" style="margin: 0;">
+            <h4>Included in Every CryoCollar Pro Box</h4>
+            <ul>
+              <li><strong>CryoCollar Pro Chiller Pod</strong> (CNC Space-Gray Anodized Aluminum, IPX6 sealed)</li>
+              <li><strong>Removable 10-Flute 316L Helical Auger</strong> + Angled Platinum-Silicone Mouthpiece</li>
+              <li><strong>132&thinsp;mm Insulated Can &amp; Tumbler Dip Tube</strong> (316L liner + FDA PEEK thermal jacket)</li>
+              <li><strong>Braided 1.5&thinsp;m 60W USB-C to USB-C PD Cable</strong></li>
+              <li><strong>Spare Food-Grade Silicone O-Ring Kit</strong> &amp; Pass-Through Nylon Bore Brush</li>
+            </ul>
+            <h4 style="margin-top: 1rem;">Added in Pro Studio Bundle ($129 / $139)</h4>
+            <ul>
+              <li><strong>45W Magnetic Pogo-Pin USB-C Desk Coaster</strong> (instant 0-second grab-and-sip dock)</li>
+              <li><strong>242&thinsp;mm Longneck Bottle Dip Tube</strong> + <strong>Fold-Out 3-Spoke Pint Glass Bridge</strong></li>
+              <li><strong>Padded Microfiber Travel Pouch</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Block 8: Food-Safe Materials & Right-to-Repair Longevity -->
+      <div class="ks-story-block">
+        <span class="ks-block-tag">08 &middot; Sustainability &amp; Longevity</span>
+        <h3>Surgical-Grade Food Safety &amp; Right-to-Repair Longevity</h3>
+        <div class="grid-2">
+          <div class="card">
+            <h4>100% FDA 21 CFR &amp; EU LFGB Food-Contact Path</h4>
+            <p>
+              Your drink touches <strong>only</strong> electropolished 316L surgical stainless steel (surface roughness <em>R<sub>a</sub></em> &lt;&thinsp;0.2&thinsp;&mu;m), platinum-cured medical-grade silicone, and FDA-grade PEEK. Zero BPA, zero phthalates, zero lead solder, and zero electronics ever contact liquid. Even our hermetically laser-welded PCM core uses non-toxic, biodegradable plant-derived fatty esters.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Screw-Together Right-to-Repair Battery Pack</h4>
+            <p>
+              We refuse to build glued-shut disposable gadgets. The solid-state Peltier array and bio-ester PCM core are rated for <strong>10,000+ freeze-thaw cycles</strong>. When the Li-Ion cells eventually age years down the road, four standard <strong>Torx T6 screws</strong> under the bottom elastomer skirt unlock a plug-in replacement battery pack in two minutes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expandable Copy-Ready Markdown Source for Kickstarter Story -->
+  <details class="deep-dive">
+    <summary>
+      <span>Ready-to-Paste Kickstarter Campaign Story Markdown (<code>kickstarter_campaign_story.md</code>)</span>
+    </summary>
+    <div class="deep-dive-body">
+      <div class="doc-header-row" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem;">
+        <span class="badge badge-accent">Complete Campaign Copy &middot; Dual Metric/US Units &middot; Markdown Formatted</span>
+        <button type="button" class="copy-btn" data-copy="ksStoryMarkdown">Copy Campaign Markdown</button>
+      </div>
+      <div class="code-wrap">
+        <div class="code-toolbar">
+          <span>kickstarter_campaign_story.md</span>
+          <button type="button" class="copy-btn" data-copy="ksStoryMarkdown">Copy Campaign Markdown</button>
+        </div>
+        <pre><code id="ksStoryMarkdown"># CryoCollar: Ice-Cold Drinks From Sip #1. Zero Ice. Zero Waiting.
+
+**Subtitle:** The pocket-sized USB-C solid-state refrigerator collar that chills room-temperature cans, bottles, and pint glasses down to 9.5 °C (49 °F) on demand — with zero ice dilution and a 3-second dishwasher-safe pull-apart core.
+
+**Category:** Design &amp; Tech -&gt; Product Design  
+**Funding Goal:** $50,000 (All-or-Nothing · 30-Day Campaign)  
+**Backer Trust Highlights:** Working EVT Prototype · Zero Ice Dilution · 3-Second Dishwasher Clean · USB-C PD 3.0
+
+---
+
+## 1. Ice-Cold From Sip #1. Zero Ice. Zero Waiting.
+
+Pull a warm 22.0 °C (72 °F) can of sparkling water, craft IPA, cola, or cold-brew coffee straight off the pantry shelf. Pop the tab, snap **CryoCollar** onto the rim, and take a sip.
+
+What hits your lips isn't warm—and it isn't watered down. It is a crisp, refrigerator-cold **9.5 °C (49.1 °F)** stream from Sip #1 to Sip #18.
+
+* **Zero Waiting:** Instant cold off the 45W USB-C Desk Coaster (or 4-minute untethered battery pre-chill anywhere).
+* **Zero Dilution:** Never dump 100 mL (3.4 fl oz) of melting tap-water ice into craft beer, cold brew, or soda again.
+* **Zero Mold Anxiety:** Twist 90°, pull out the solid 316L stainless-steel spiral insert, and rinse spotless in 3 seconds.
+
+&gt; **[EMBED AUTOPLAY LOOP GIF: Unedited single-take dual-channel digital thermocouple test showing 22.0 °C (71.6 °F) open beverage can -&gt; 9.5 °C (49.1 °F) mouthpiece stream at 8.0 mL/s]**
+
+---
+
+## 2. Why Warm Cans &amp; Watered-Down Ice Ruin Great Drinks
+
+1. **Ice Destroys Flavor &amp; Carbonation:** Cooling a room-temperature 355 mL (12 fl oz) drink with ice melts **80–120 mL of water** directly into your cup while rough ice crystal edges nucleate and strip dissolved CO2 fizz on contact.
+2. **Refrigerators Take 45 Minutes (and Freezers Explode Cans):** Stagnant fridge air cools aluminum cans painfully slowly, killing spontaneous drinks. Tossing cans in the freezer is a burst mess waiting to happen.
+3. **Desktop "Cooling Coasters" Fight Basic Physics:** Bottom-plate Peltier coasters try to chill all 355 mL at once while warm room air pours heat back through the bare aluminum walls—wasting ~45% of their energy and taking 35+ minutes before your first cold sip.
+
+---
+
+## 3. How CryoCollar Solves the 450-Watt Sip Paradox
+
+Why don't pocket-sized instant beverage chillers already exist? Because human sipping creates a **15-to-1 thermal power paradox**:
+
+* When you take a normal **20 mL sip over 2.5 seconds (8.0 mL/s)**, dropping that flowing stream by 12.5 °C (22.5 °F) in real time requires **~450 Watts of cooling power**—as much as a full-size kitchen fridge.
+* Yet because you rest 20–35 seconds between sips, the **average cooling power** over an entire can is only **~22 Watts** (just 4.2 to 6.5 Wh of battery energy per can!).
+
+**CryoCollar works like a camera flash—for cold.**  
+Instead of trying to pull 450 Watts directly from a massive battery, CryoCollar stores "solid cold" inside a compact **Thermal Capacitor**: **48 g of food-safe +2.5 °C (36.5 °F) plant-based bio-ester Phase-Change Material (PCM)** vacuum-infused into an **88%-porous brazed copper-foam core**.
+
+1. **During your 2.5-second sip:** Liquid spirals through 10 precision micro-flutes, discharging **450 W of cooling** instantaneously from the copper-foam thermal battery.
+2. **Between sips (20–35 seconds):** A whisper-quiet (&lt;33 dBA) solid-state Bismuth-Telluride Peltier engine continuously re-freezes the PCM core, exhausting warm air radially upward and away from your face and drink.
+3. **Intrinsically Freeze-Proof:** Because our bio-ester melts at **+2.5 °C (36.5 °F)**—above water's 0 °C freezing point—your drink can **never** freeze solid or clog the straw.
+
+---
+
+## 4. Twist, Pull, Rinse: 3-Second Sanitary Cleanability
+
+Reusable drinkware lives or dies by how easy it is to clean after an oat-milk iced latte, pulpy orange juice, or stout beer.
+
+* **Quarter-Turn Tool-Free Disassembly:** Twist the medical-grade silicone mouthpiece 90° and slide out the solid electropolished 316L stainless-steel 10-flute auger.
+* **Zero Hidden Micro-Tubes:** Every cooling channel becomes a wide-open **external groove** you can rinse under a faucet in 3 seconds or toss straight into the **dishwasher**.
+* **See-Through Open Bore:** Inside the IPX6 washdown-sealed pod remains a straight, crevice-free **32.0 mm (1.26 in) surgical stainless cylinder** open at both ends—pass a sponge straight through and inspect visually in one glance.
+
+---
+
+## 5. Fits Every Can, Longneck Bottle &amp; Pint Glass (Without Tipping)
+
+* **12 oz &amp; 16 oz Cans:** Stepped elastomer collar snaps coaxially onto standard 54 mm can rims (132 mm insulated dip tube).
+* **Longneck Glass Bottles:** Inner crown seal grips 26.5 mm bottle necks securely (242 mm bottle dip tube).
+* **Open Pint Glasses &amp; Tumblers:** Fold-out 3-spoke rim bridge centers CryoCollar cleanly across 70–100 mm open rims.
+* **Low-CG Anti-Tip Skirt:** Dual battery cells sit radially below the rim plane, keeping even a nearly empty 13.5 g aluminum can planted past a **14° table tilt**.
+* **CO2 Fizz-Safe Draw:** Mirror-electropolished 0.72 mm channels require just **4.02 kPa (0.58 psi)** of gentle suction—preserving crisp carbonation in sodas, seltzers, and beer.
+
+---
+
+## 6. Choose Your Edition (Pure vs. Lite vs. Pro)
+
+| Feature | CryoStraw Pure | CryoCollar Lite | CryoCollar Pro (Flagship) |
+| :--- | :--- | :--- | :--- |
+| **Cooling Engine** | Passive Freezer Core (Zero Electronics) | 22 W Dual Flat TEC + Al Star-Fin | **30 W High-COP Bi2Te3 + Brazed Cu-Foam** |
+| **Thermal Buffer &amp; Battery** | 78 g Bio-Ester PCM · No Battery | 44 g PCM · 18.5 Wh 21700 USB-C | **48 g PCM · 27.4 Wh 2S Low-CG Skirt** |
+| **Avg Sip Temp (22 °C / 72 °F Can)** | **10.6 °C (51.1 °F)** for 1 full can | **10.6 °C** USB pre-frozen / **12.7 °C** portable | **9.5 °C (49.1 °F)** docked / **10.4 °C** portable |
+| **Untethered Endurance** | 1 can per home-freezer chill | **3.6–5.5 cans/charge** (Unlimited on USB-C) | **3.9–6.0 cans/charge** (Unlimited on Coaster) |
+| **Construction &amp; Weight** | Anodized Al + 304SS Auger · 194 g | Matte PC-ABS + 304SS/Tritan · 254 g | **CNC Space-Gray Al + 316L Auger · 307 g** |
+| **Kickstarter Pledge** | **$29 SEB** / $35 KS ($49 MSRP) | **$59 SEB** / $69 EB / $79 KS ($99 MSRP) | **$99 SEB** / $109 EB / $119 KS ($159 MSRP) |
+
+* **CryoCollar Pro Studio Bundle ($129 Early Adopter / $139 KS · $189 MSRP):** Adds the **45W Magnetic Pogo-Pin USB-C Desk Coaster**, 242 mm Longneck Bottle Dip Tube, 3-Spoke Pint Glass Bridge, and Travel Pouch.
+* **Multi-Pack Savings:** **Duo Pack ($199 — Save $119)** · **Party 4-Pack ($359 — Save $277, just $89.75/unit)**.
+
+---
+
+## 7. What's in the Box
+
+* **CryoCollar Pro ($99–$119):** CryoCollar Pro Pod, Removable 316L 10-Flute Auger + Platinum-Silicone Mouthpiece, 132 mm Can/Tumbler Insulated Dip Tube, 1.5 m Braided 60W USB-C PD Cable, Spare Food-Grade Silicone O-Rings &amp; Bore Brush, Quick-Start Guide.
+* **Pro Studio Bundle ($129–$139) Adds:** 45W Magnetic Pogo-Pin USB-C Desk Coaster, 242 mm Longneck Bottle Dip Tube, Fold-Out 3-Spoke Pint Glass Bridge, Microfiber Travel Pouch.
+
+---
+
+## 8. Food-Safe Materials &amp; Right-to-Repair Longevity
+
+* **Surgical-Grade Wetted Path:** Electropolished 316L stainless steel (Ra &lt; 0.2 µm), platinum-cured medical-grade silicone, and FDA-grade PEEK. 100% BPA-free, phthalate-free, FDA 21 CFR &amp; EU LFGB compliant.
+* **Built for a Decade, Not a Landfill:** Solid-state thermoelectric cooling with 10,000+ cycle plant-ester PCM and a user-replaceable battery pack accessible via four standard Torx T6 screws.</code></pre>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PART II — SECTION 05: VISUAL ASSET GALLERY & HARDWARE COMPLIANCE       -->
+<!-- ====================================================================== -->
+<section id="cf-assets" class="section">
+  <div class="section-header">
+    <span class="section-eyebrow">Part II &middot; Section 05 &middot; Visual Assets &amp; Trust Policy</span>
+    <h2>Kickstarter Visual Asset Gallery &amp; Hardware Policy Compliance Guide</h2>
+    <p class="section-lead">
+      High-converting hardware campaigns combine studio visual clarity with ironclad physical prototype transparency. Below are the four primary Kickstarter campaign visuals, deployment specs for our two Part&nbsp;I engineering visuals, and the mandatory pre-launch Kickstarter Hardware Integrity Checklist.
+    </p>
+  </div>
+
+  <!-- 2x2 Responsive Visual Asset Gallery -->
+  <div class="asset-grid grid-2">
+    <!-- Asset 1: Hero Lifestyle -->
+    <figure class="figure-card" style="margin: 0;">
+      <div class="asset-card-head">
+        <h3 style="margin: 0; font-size: 1.05rem;">01 &middot; Campaign Hero &amp; Paid Social Lead Card</h3>
+        <span class="badge badge-success">Primary Above-Fold Slot</span>
+      </div>
+      <img src="{{IMG_KS_HERO}}" alt="CryoCollar Pro Kickstarter Hero Lifestyle" />
+      <figcaption>
+        <strong>Placement:</strong> Kickstarter Project Card (16:9), Hero Video Poster Frame, and Meta/YouTube Pre-Launch VIP Ad Creative. Contrast cues: bone-dry room-temp aluminum can below vs. glowing cyan frost-charge ring and chilled ergonomic mouthpiece above.
+        <div class="asset-spec-row">
+          <span class="badge badge-warn">Launch Rule: Reshoot on Physical CNC EVT2 Unit</span>
+          <span class="badge">Zero CGI Overlays</span>
+        </div>
+      </figcaption>
+    </figure>
+
+    <!-- Asset 2: 3-SKU Lineup -->
+    <figure class="figure-card" style="margin: 0;">
+      <div class="asset-card-head">
+        <h3 style="margin: 0; font-size: 1.05rem;">02 &middot; 3-SKU Tier Ladder Comparison Visual</h3>
+        <span class="badge badge-accent">Reward Selection Anchor</span>
+      </div>
+      <img src="{{IMG_KS_LINEUP}}" alt="CryoStraw Pure, CryoCollar Lite, and CryoCollar Pro Product Lineup" />
+      <figcaption>
+        <strong>Placement:</strong> Section 06 (&ldquo;Choose Your Edition&rdquo;) directly above the Reward Tier comparison matrix. Visually separates <strong>CryoStraw Pure</strong> ($29 passive brushed sleeve), <strong>CryoCollar Lite</strong> ($59 matte PC-ABS USB-C), and <strong>CryoCollar Pro</strong> ($99 CNC space-gray aluminum + dock).
+        <div class="asset-spec-row">
+          <span class="badge badge-warn">Launch Rule: Photograph All 3 Physical EVT Units Side-by-Side</span>
+        </div>
+      </figcaption>
+    </figure>
+
+    <!-- Asset 3: Exploded Knolling -->
+    <figure class="figure-card" style="margin: 0;">
+      <div class="asset-card-head">
+        <h3 style="margin: 0; font-size: 1.05rem;">03 &middot; Subsystem Teardown &amp; Sanitary Knolling Flatlay</h3>
+        <span class="badge badge-accent">Engineering &amp; Hygiene Proof</span>
+      </div>
+      <img src="{{IMG_KS_EXPLODED}}" alt="CryoCollar Hardware BOM Teardown Flatlay" />
+      <figcaption>
+        <strong>Placement:</strong> Mid-page Hygiene &amp; Right-to-Repair section. Shows every serviceable part laid out cleanly: 10-flute 316L auger, open sanitary bore, brazed Cu-foam PCM sleeve, dual Peltier TECs, 360&deg; skived fin ring, micro-blower, and Torx-accessible 2S 18650 skirt cells.
+        <div class="asset-spec-row">
+          <span class="badge badge-success">High Backer-Trust Driver</span>
+          <span class="badge">Bench Teardown Photo</span>
+        </div>
+      </figcaption>
+    </figure>
+
+    <!-- Asset 4: What's in the Box -->
+    <figure class="figure-card" style="margin: 0;">
+      <div class="asset-card-head">
+        <h3 style="margin: 0; font-size: 1.05rem;">04 &middot; &ldquo;What&rsquo;s in the Box&rdquo; Fulfillment Flatlay</h3>
+        <span class="badge">Deliverables Clarity</span>
+      </div>
+      <img src="{{IMG_KS_BOX}}" alt="CryoCollar Pro What's in the Box Flatlay" />
+      <figcaption>
+        <strong>Placement:</strong> Bottom third of campaign page right above the Reward Pledge Cards &amp; Add-Ons menu. Eliminates support tickets by clearly distinguishing base <strong>CryoCollar Pro</strong> items from <strong>Pro Studio Bundle</strong> extras (45W Magnetic Coaster, 242&thinsp;mm bottle tube, 3-spoke glass bridge).
+        <div class="asset-spec-row">
+          <span class="badge">Label Each Item 1&ndash;9</span>
+          <span class="badge">Pre-Production Sample Flatlay</span>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- How the 2 Technical Engineering Visuals from Part I Are Deployed -->
+  <div class="card" style="margin-top: 1.5rem;">
+    <div class="card-header">
+      <div>
+        <span class="badge badge-accent">Cross-Part Visual Integration</span>
+        <h3 style="margin-top: 0.4rem;">How Our Two Part&nbsp;I Technical Engineering Diagrams Deploy on Kickstarter</h3>
+      </div>
+    </div>
+    <p>
+      While Kickstarter strictly bans passing off 3D product renders as real photos, <strong>clearly labeled engineering cross-sections and industrial design R&amp;D sheets are explicitly allowed and strongly boost credibility</strong> among technical backers when paired with real prototype footage:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Part&nbsp;I Engineering Visual</th>
+            <th>Campaign Page Placement</th>
+            <th>Mandatory Caption Disclosure Label</th>
+            <th>Conversion &amp; Backer-Trust Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Technical Visual A:</strong> Three Form Factor Concept Sheet (<a href="#design">Section&nbsp;04</a> &mdash; Pod vs. AeroWand vs. Sidecar)</td>
+            <td><em>&ldquo;Our R&amp;D Journey: Why We Chose a Coaxial Collar&rdquo;</em> section &amp; Backer Update #1</td>
+            <td><code>[Industrial Design R&amp;D Concept Study]</code></td>
+            <td>Proves the team rigorously modeled tipping center-of-gravity and heat rejection across 3 architectures rather than slapping a Peltier onto a straw.</td>
+          </tr>
+          <tr>
+            <td><strong>Technical Visual B:</strong> Concentric Mechanical &amp; Thermal Cutaway (<a href="#mechanical">Section&nbsp;05</a> &mdash; 6-Layer Radial Stack)</td>
+            <td><em>&ldquo;Inside the 450-Watt Copper-Foam Core&rdquo;</em> right below the live thermocouple proof GIF</td>
+            <td><code>[Cross-Sectional Engineering Diagram &mdash; Internal Heat Path]</code></td>
+            <td>Visualizes the sealed copper-foam PCM capacitor, 0.72&thinsp;mm helical flutes, and radial upward air exhaust that an exterior camera cannot see inside a closed metal pod.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Crucial Callout: Kickstarter Hardware & Product Design Integrity Checklist -->
+  <div class="callout warn" style="margin-top: 1.5rem;">
+    <div class="callout-title">Kickstarter Hardware &amp; Product Design Integrity Checklist (Mandatory Before Launch Review)</div>
+    <p>
+      <strong>Why Photorealistic 3D Renders Must NEVER Be Misrepresented as Prototype Photos on Kickstarter:</strong>
+      Under Kickstarter&rsquo;s <em>Design &amp; Tech Honest Presentation Policy</em>, photorealistic 3D CAD renders are <strong>strictly prohibited</strong> as the main project image, reward photography, or simulated performance demonstrations. Using photorealistic renders disguised as studio photography&mdash;or compositing CGI frost, vapor, or digital temperature readouts&mdash;triggers immediate Trust &amp; Safety launch rejection, mid-campaign suspension, or viral hardware-skeptic backlash (the &ldquo;impossible Peltier gadget&rdquo; stigma).
+    </p>
+    <div class="table-wrap" style="margin-bottom: 0.75rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>Pre-Launch Verification Item</th>
+            <th>Required Physical EVT Bench Execution Before Launch Day</th>
+            <th>Policy Gate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight">
+            <td><strong>1. Mandatory Unedited Single-Take Live Digital Thermocouple Proof GIF</strong></td>
+            <td>
+              Film a continuous, single-take, locked-tripod video clip (zero jump cuts, zero speed ramps, stopwatch visible in frame). Submerge <strong>Probe T1</strong> of a NIST-calibrated dual-channel Type-K thermometer (<code>Fluke 52 II</code>) into an open <strong>22.0&thinsp;&deg;C</strong> beverage can; mount <strong>Probe T2</strong> directly inside the liquid stream exiting the CryoCollar mouthpiece pumped at a calibrated <strong>8.0&thinsp;mL/s</strong> (20&thinsp;mL over 2.5&thinsp;s). Show T1 steady at <strong>22.0&thinsp;&deg;C</strong> while T2 plunges live to <strong>9.2&ndash;9.5&thinsp;&deg;C</strong> on Sip #1 and holds &le;&thinsp;10.4&thinsp;&deg;C through Sip #18. Export a 12-second loop GIF for the top of the story page + embed full uncut take on YouTube.
+            </td>
+            <td><span class="badge badge-danger">Mandatory #1 Proof</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Hero Card &amp; 3-SKU Lineup Real Bench Reshoot</strong></td>
+            <td>
+              Reshoot <code>Asset 01 (Hero)</code>, <code>Asset 02 (3-SKU Lineup)</code>, <code>Asset 03 (Teardown)</code>, and <code>Asset 04 (Box Flatlay)</code> using physical CNC-anodized EVT2 <code>Pro</code> hardware, urethane-cast/molded EVT2 <code>Lite</code> shell, and extruded <code>Pure</code> sleeve under real studio lighting with zero CGI retouching.
+            </td>
+            <td><span class="badge badge-warn">Required for KS Approval</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Single-Take Iced-Latte 3-Second Pull-Apart Sink Wash</strong></td>
+            <td>
+              Draw dark espresso + oat milk through the physical EVT2 pod on camera, immediately twist the mouthpiece 90&deg;, pull out the 10-flute 316L auger, rinse for 3 seconds under a kitchen faucet, and hold the open &Oslash;&thinsp;32.0&thinsp;mm bore directly toward the lens so viewers see straight through a spotless tube.
+            </td>
+            <td><span class="badge badge-success">Kills Hygiene Objection</span></td>
+          </tr>
+          <tr>
+            <td><strong>4. Acoustic Meter &amp; 14&deg; Empty-Can Tilt Bench Proof</strong></td>
+            <td>
+              Show a handheld dBA meter at 0.5&thinsp;m reading <strong>&lt;&thinsp;33&thinsp;dBA</strong> during inter-sip active re-freeze, and tilt a drained 12 oz aluminum can (15&thinsp;g residual liquid) with CryoCollar Pro mounted on an inclinometer ramp past <strong>14.0&deg;</strong> without tipping.
+            </td>
+            <td><span class="badge badge-accent">Engineering Trust Bonus</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PART II — SECTION 06: COMPLETE LAUNCH DOCUMENT SUITE (4 DOCUMENTS)     -->
+<!-- ====================================================================== -->
+<section id="cf-docs" class="section">
+  <div class="section-header">
+    <span class="section-eyebrow">Part II &middot; Section 06 &middot; Execution Playbooks &amp; Copyable Assets</span>
+    <h2>Complete Launch Document Suite (4 Ready-to-Use Campaign Documents)</h2>
+    <p class="section-lead">
+      Expand or copy all four operational launch documents below: the timecoded 2:15 Hero Video Script, the 9-Month EVT&rarr;MP Schedule &amp; Official Risks Disclosure, the 12-Question Technical Backer FAQ, and the Pre-Launch $1 VIP Funnel &amp; Press Kit.
+    </p>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- DOCUMENT 1: 2:15 KICKSTARTER HERO VIDEO SCRIPT & STORYBOARD          -->
+  <!-- ==================================================================== -->
+  <details class="deep-dive" open>
+    <summary>
+      <span>Document 01 &mdash; 2:15 Kickstarter Hero Video Script &amp; Timecoded Storyboard</span>
+    </summary>
+    <div class="deep-dive-body">
+      <div class="doc-header-row" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+        <div>
+          <span class="badge badge-success">Runtime: 2 min 15 sec</span>
+          <span class="doc-summary-meta"> &middot; 6-Beat Hardware Conversion Arc &middot; Zero CGI Footage</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy="ksVideoScript">Copy Video Script</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timecode</th>
+              <th>Story Beat</th>
+              <th>On-Camera Visuals (100% Real EVT Hardware)</th>
+              <th>Spoken Audio / On-Screen Super</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="no-unit-convert"><strong>0:00&ndash;0:12</strong></td>
+              <td><strong>Cold Open Hook</strong></td>
+              <td>Tight macro: warm 22.0&thinsp;&deg;C pantry seltzer can pops open. Hand snaps CryoCollar Pro onto rim; cyan LED ring pulses. Instant sip&mdash;dual Fluke thermometer overlay reads <code>Can: 22.0&thinsp;&deg;C &rarr; Sip: 9.4&thinsp;&deg;C</code>.</td>
+              <td><em>&ldquo;This can just came off a warm 22&thinsp;&deg;C shelf. Zero ice. Zero fridge wait. And my very first sip is an ice-cold 9.4&thinsp;&deg;C.&rdquo;</em></td>
+            </tr>
+            <tr>
+              <td class="no-unit-convert"><strong>0:12&ndash;0:35</strong></td>
+              <td><strong>The Problem &amp; Failed Gadgets</strong></td>
+              <td>Split-screen visual: ice glass measured with 105&thinsp;mL diluted meltwater; exploded frozen soda can; desktop USB coaster thermal-camera timelapse still warm at 20&thinsp;min.</td>
+              <td><em>&ldquo;Ice dumps half a cup of flat water into craft drinks. Fridges take 45 minutes. And why haven&rsquo;t USB chillers worked? Because cooling a moving sip in real time takes 450 Watts.&rdquo;</em></td>
+            </tr>
+            <tr class="row-highlight">
+              <td class="no-unit-convert"><strong>0:35&ndash;1:05</strong></td>
+              <td><strong>Unedited Single-Take Thermocouple Proof &amp; Copper-Foam Core</strong></td>
+              <td>Uncut locked-camera bench shot with running stopwatch + Fluke 52 II dual probes (22.0&thinsp;&deg;C can vs. 9.5&thinsp;&deg;C outlet stream at 8.0&thinsp;mL/s). Cut to physical brazed copper-foam PCM cylinder &amp; labeled cutaway diagram.</td>
+              <td><em>&ldquo;Watch this single uncut take. CryoCollar works like a camera flash for cold&mdash;storing solid cold inside 48&thinsp;g of food-safe plant ester infused in brazed copper foam. It discharges 450 Watts as you sip, and quietly re-freezes between sips.&rdquo;</em></td>
+            </tr>
+            <tr>
+              <td class="no-unit-convert"><strong>1:05&ndash;1:30</strong></td>
+              <td><strong>3-Second Pull-Apart Wash &amp; Vessel Demo</strong></td>
+              <td>Oat-milk iced latte drawn through pod &rarr; 90&deg; twist &rarr; solid 316L 10-flute auger slides out &rarr; 3-second tap rinse &rarr; camera peers straight through clean &Oslash;&thinsp;32.0&thinsp;mm bore. Quick 3-shot montage: 12 oz can, longneck beer bottle, pint glass bridge + 14&deg; empty-can tilt test.</td>
+              <td><em>&ldquo;Worried about cleaning iced coffee or beer? Twist 90 degrees, slide out the solid surgical-steel spiral, and rinse in three seconds&mdash;or toss it in the dishwasher. Snap it onto any can, longneck bottle, or pint glass without tipping.&rdquo;</em></td>
+            </tr>
+            <tr>
+              <td class="no-unit-convert"><strong>1:30&ndash;1:55</strong></td>
+              <td><strong>Pure, Lite &amp; Pro Lineup + 45W Desk Coaster</strong></td>
+              <td>Three physical EVT units on studio table: CryoStraw Pure ($29), CryoCollar Lite ($59), CryoCollar Pro ($99) lifting off the 45W Magnetic Pogo-Pin USB-C Desk Coaster ($129 Studio Bundle).</td>
+              <td><em>&ldquo;Pick your edition: CryoStraw Pure for $29 from your home freezer, lightweight USB-C CryoCollar Lite starting at $59, or our CNC aluminum flagship CryoCollar Pro with its 45-Watt magnetic Desk Coaster for unlimited zero-wait cold all day.&rdquo;</em></td>
+            </tr>
+            <tr>
+              <td class="no-unit-convert"><strong>1:55&ndash;2:15</strong></td>
+              <td><strong>Founder Engineering Credibility &amp; Call to Back</strong></td>
+              <td>Founders in thermal lab surrounded by CNC EVT iterations, copper-foam brazing samples, and DFM tooling drawings. End card with Super Early Bird pricing &amp; 30-day countdown.</td>
+              <td><em>&ldquo;Our thermo-fluid physics is validated, our working EVT prototypes are running on the bench today, and our manufacturing partners are ready to cut steel tooling. Back CryoCollar today and make warm, watered-down drinks history.&rdquo;</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-toolbar">
+          <span>kickstarter_hero_video_script_2m15s.txt</span>
+          <button type="button" class="copy-btn" data-copy="ksVideoScript">Copy Video Script</button>
+        </div>
+        <pre><code id="ksVideoScript">CRYOCOLLAR — KICKSTARTER HERO VIDEO SCRIPT (RUNTIME: 2:15)
+Compliance Note: 100% real physical EVT2 hardware footage. Any cross-sectional cutaway diagram carries explicit on-screen label "[Cross-Sectional Engineering Diagram]".
+
+[0:00–0:12] BEAT 1 — COLD OPEN HOOK
+VISUAL: Macro shot in sunlit kitchen. Hand grabs a room-temperature 12 oz sparkling water can off an open pantry shelf (IR/probe tag: 22.0 °C / 71.6 °F). Pop tab clicks open. Hand snaps CryoCollar Pro onto the can rim—360° cyan frost ring illuminates. Founder takes an immediate sip; inline thermocouple tee displays 9.4 °C (48.9 °F) live.
+SUPER: "22.0 °C (72 °F) Can -&gt; 9.4 °C (49 °F) Sip #1. Zero Ice. Zero Wait."
+AUDIO (FOUNDER VO): "This can just came off a warm 72-degree pantry shelf. No ice cubes. No 45-minute wait in the fridge. And from Sip Number One, what hits my lips is a crisp, refrigerator-cold 49 degrees."
+
+[0:12–0:35] BEAT 2 — THE PROBLEM &amp; WHY PAST GADGETS FAILED
+VISUAL: Fast 3-panel practical demo: (1) Pouring 100 mL of melted ice water out of a diluted iced coffee; (2) A burst aluminum can inside a freezer drawer; (3) Thermal camera view of a USB cooling coaster struggling to cool a sweating aluminum can after 25 minutes.
+AUDIO (FOUNDER VO): "Every day we settle for a bad trade-off. Ice melts up to a third of a cup of flat water straight into craft beer, cold brew, and soda. Fridges take 45 minutes. And those USB cooling coasters? They waste half their energy fighting room air. You might wonder—why hasn't anyone built a battery-powered chilling straw? Because chilling a moving sip in real time demands 450 Watts of cooling power."
+
+[0:35–1:05] BEAT 3 — UNEDITED SINGLE-TAKE THERMOCOUPLE PROOF &amp; COPPER-FOAM CORE
+VISUAL: UNCUT SINGLE-TAKE BENCH SHOT (badge in corner: "UNEDITED SINGLE TAKE · 1.0x REAL TIME"). Calibrated Fluke 52 II dual-channel digital thermometer sits beside an open 22.0 °C beverage can and physical EVT2 CryoCollar Pro driven at 8.0 mL/s sip pulses. Probe T1 in can reads 22.0 °C; Probe T2 in mouthpiece stream drops to 9.3 °C within 1.2 seconds and holds 9.5 °C. Cut to close-up of physical brazed copper-foam cylinder + labeled cutaway graphic ("[Cross-Sectional Engineering Diagram]").
+AUDIO (FOUNDER VO): "Watch our calibrated dual-probe bench test in one uncut take: 22.0 °C in the can, 9.5 °C out the mouthpiece. We solved the 450-Watt paradox the same way a smartphone fires a camera flash—with a capacitor. Inside CryoCollar sits 48 grams of food-safe, plant-based Phase-Change Material fused into porous copper foam. As you sip for two and a half seconds, ten spiral micro-flutes pull 450 Watts of heat into that frozen core. During the 25 seconds between sips, a whisper-quiet solid-state Peltier engine re-freezes the core—venting warm air upward and away from your drink."
+
+[1:05–1:30] BEAT 4 — 3-SECOND PULL-APART WASH &amp; CAN / BOTTLE / GLASS DEMO
+VISUAL: Continuous shot at kitchen sink: dark espresso with oat milk is sipped through CryoCollar Pro. Founder twists silicone mouthpiece 90°, slides out the solid electropolished 316L stainless 10-flute auger, rinses external grooves clear in 3 seconds under tap water, and points the hollow 32 mm open bore straight into the camera lens—spotless. Quick sequence: snapping onto a 12 oz soda can, a longneck glass beer bottle (242 mm tube), and an open pint glass (3-spoke bridge), finishing on a 14° inclinometer ramp showing an empty can staying upright.
+AUDIO (FOUNDER VO): "And because nobody wants hidden tubes that trap milk or beer residue, CryoCollar twists apart in one second without tools. Every micro-channel sits on the outside of a solid surgical-steel insert that rinses clean in three seconds or drops in the dishwasher—leaving a wide-open stainless bore you can see straight through. Its low-center-of-gravity battery skirt snaps onto cans, longneck bottles, and pint glasses without tipping—even when your can is empty."
+
+[1:30–1:55] BEAT 5 — PURE, LITE &amp; PRO LINEUP + 45W MAGNETIC DESK COASTER
+VISUAL: Studio table tracking shot across the 3 physical SKUs: (1) CryoStraw Pure ($29 Super Early Bird); (2) CryoCollar Lite ($59 Super Early Bird) plugging into a slim USB-C power bank on a train; (3) CryoCollar Pro ($99 Super Early Bird) lifting effortlessly off its 45W Magnetic Pogo-Pin USB-C Desk Coaster ($129 Studio Bundle).
+AUDIO (FOUNDER VO): "We built an edition for every desk and backpack. Start with CryoStraw Pure at just $29—pop it in your freezer for a full ice-cold can anywhere. Step up to CryoCollar Lite at $59 for lightweight USB-C battery chilling up to 5.5 cans per charge. Or grab our CNC-machined flagship CryoCollar Pro and its 45-Watt Magnetic Desk Coaster—keeping your core 100% frozen silently on your desk for instant, unlimited cold all day."
+
+[1:55–2:15] BEAT 6 — FOUNDER CREDIBILITY, DFM READINESS &amp; CALL TO BACK
+VISUAL: Founder on camera in engineering lab beside 6 generations of machined prototypes, thermal test rig, and Torx T6 replaceable battery pack demonstration. Cut to clean end slate with Kickstarter reward tiers ($29 / $59 / $99 / $129).
+AUDIO (FOUNDER ON CAMERA): "We've spent over a year validating the thermo-fluid math, testing every seal, and designing CryoCollar with surgical-grade 316L stainless steel and a screw-in replaceable battery built to last a decade. Our EVT prototypes work today—now we need your backing to fund production tooling and bring instant, zero-dilution cold to your desk. Pick your reward tier below and back CryoCollar today."</code></pre>
+      </div>
+    </div>
+  </details>
+
+  <!-- ==================================================================== -->
+  <!-- DOCUMENT 2: 9-MONTH EVT -> MP SCHEDULE, CERTS & RISKS DISCLOSURE     -->
+  <!-- ==================================================================== -->
+  <details class="deep-dive">
+    <summary>
+      <span>Document 02 &mdash; 9-Month EVT &rarr; Mass Production Schedule, Certification Matrix &amp; Official &ldquo;Risks &amp; Challenges&rdquo;</span>
+    </summary>
+    <div class="deep-dive-body">
+      <div class="doc-header-row" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+        <div>
+          <span class="badge badge-accent">Month 1 &rarr; Month 9 Delivery Roadmap</span>
+          <span class="doc-summary-meta"> &middot; FCC / CE / UN38.3 / FDA 21 CFR &amp; LFGB Matrix</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy="ksRisksText">Copy Schedule &amp; Risks Disclosure</button>
+      </div>
+
+      <h4>Month-by-Month Hardware Execution Schedule</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Timeline</th>
+              <th>Engineering Phase</th>
+              <th>Key Manufacturing, Tooling &amp; QA Milestones</th>
+              <th>Exit Gate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pre-Launch &ndash; M0</strong></td>
+              <td><strong>EVT1 / EVT2 Complete</strong></td>
+              <td>Coupled thermo-fluid validation, CNC Pro &amp; cast Lite working bench units, supplier RFQ lock, $68.5k NRE tooling quotes frozen.</td>
+              <td>Live Thermocouple Proof Filmed</td>
+            </tr>
+            <tr>
+              <td><strong>Month 1</strong></td>
+              <td><strong>Campaign Close &amp; DFM Freeze</strong></td>
+              <td>Kickstarter funds clear (Day +14); final Moldflow simulation on Lite PC-ABS housings &amp; elastomer collar skirt; PO released for steel molds &amp; 6063-T5 star-fin extrusion dies.</td>
+              <td>100% 3D CAD &amp; Tolerance Stack Frozen</td>
+            </tr>
+            <tr>
+              <td><strong>Months 2&ndash;3</strong></td>
+              <td><strong>T0 / T1 Hard Tooling</strong></td>
+              <td>Injection mold cutting (PC-ABS shell, elastomer skirt, 3-spoke glass bridge, silicone mouthpiece compression mold), 6063-T5 Al extrusion die trial, vacuum furnace Cu-foam brazing fixture build.</td>
+              <td>T1 First-Article Dimensional Pass</td>
+            </tr>
+            <tr>
+              <td><strong>Months 4&ndash;5</strong></td>
+              <td><strong>DVT Build (50 Units)</strong></td>
+              <td>Assemble 50 off-tool DVT units across Pure, Lite &amp; Pro; 500-cycle PCM freeze-thaw stress test, 1.2&thinsp;m drop test, IPX6 water-jet washdown test, 100-cycle dishwasher test on removable augers.</td>
+              <td>Zero PCM Leak / IPX6 Pass</td>
+            </tr>
+            <tr>
+              <td><strong>Month 6</strong></td>
+              <td><strong>Regulatory &amp; Safety Certs</strong></td>
+              <td>Accredited lab testing: <strong>FCC Part 15B / CE EMC &amp; RoHS</strong>, <strong>UN38.3 / IEC 62133-2</strong> Li-Ion transport &amp; cell safety, <strong>USB-IF PD 3.0</strong> sink compliance, <strong>FDA 21 CFR &amp; EU LFGB</strong> food-contact extraction tests.</td>
+              <td>Test Reports &amp; Certs Issued</td>
+            </tr>
+            <tr>
+              <td><strong>Month 7</strong></td>
+              <td><strong>PVT Pilot Run (200 Units)</strong></td>
+              <td>Assembly-line takt-time trial, vacuum PCM fill &amp; helium/pressure-decay hermeticity QC station calibration, end-of-line automated ΔT thermal test jig verification.</td>
+              <td>&ge;&thinsp;98.5% First-Pass Line Yield</td>
+            </tr>
+            <tr>
+              <td><strong>Month 8</strong></td>
+              <td><strong>Mass Production (MP)</strong></td>
+              <td>5,000-unit Batch 1 production run, 100% unit burn-in &amp; laser-weld leak check, AQL 1.0/2.5 third-party pre-shipment inspection, Dangerous Goods Class 9 (UN3481) ocean/air booking to regional hubs.</td>
+              <td>3PL Hub Inbound Cleared</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>Month 9</strong></td>
+              <td><strong>Global 3PL Fulfillment</strong></td>
+              <td>BackerKit address lock; local last-mile tracked dispatch from US, EU, UK, Canada &amp; APAC fulfillment warehouses.</td>
+              <td>100% Backer Tracking Sent</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Compliance &amp; Certification Matrix</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Applicable Standards</th>
+              <th>Applies To</th>
+              <th>Risk Mitigation Strategy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Food-Contact Safety</strong></td>
+              <td>FDA 21 CFR (177.2600 / GRAS 316L &amp; PEEK) &amp; EU 1935/2004 / German LFGB</td>
+              <td>Pure, Lite, Pro</td>
+              <td>Pre-certified raw resin pellets (platinum silicone, PEEK, Tritan) &amp; mill-certified 304/316L stainless only.</td>
+            </tr>
+            <tr>
+              <td><strong>Battery &amp; Air/Sea Transport</strong></td>
+              <td>UN38.3, IEC 62133-2, MSDS / PI967 (UN3481 Li-Ion Contained in Equipment)</td>
+              <td>Lite (18.5&thinsp;Wh), Pro (27.4&thinsp;Wh)</td>
+              <td>Source Tier-1 UL1642/IEC62133 pre-certified 21700 &amp; 18650 cells so lab work covers pack assembly + UN38.3 only.</td>
+            </tr>
+            <tr>
+              <td><strong>EMC &amp; Electronics</strong></td>
+              <td>FCC Part 15B (Unintentional Radiator), CE EMC/RoHS/WEEE, ICES-003</td>
+              <td>Lite, Pro, 45W Desk Coaster</td>
+              <td>Zero Wi-Fi/BLE radio modules inside pod eliminates intentional-radiator FCC ID delays; PWM TEC buck-boost shielded inside metal sleeve.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-toolbar">
+          <span>kickstarter_risks_and_timeline.md</span>
+          <button type="button" class="copy-btn" data-copy="ksRisksText">Copy Schedule &amp; Risks Disclosure</button>
+        </div>
+        <pre><code id="ksRisksText">## Production Timeline &amp; Certification Roadmap (9-Month EVT -&gt; Backer Delivery)
+
+* **Month 0 (Launch):** Working EVT2 prototypes validated on calibrated thermo-fluid bench; DFM tooling quotes locked.
+* **Month 1 (DFM Freeze &amp; Tooling Kickoff):** Funds settle; release purchase orders for injection molds (Lite PC-ABS housing, elastomer anti-tip skirt, 3-spoke glass bridge, platinum-silicone mouthpiece) and 6063-T5 internal star-fin aluminum extrusion dies.
+* **Months 2–3 (T0 / T1 Tooling &amp; Brazing Fixtures):** First-article mold shots (T0), texture/tolerance tuning (T1), and multi-cavity vacuum brazing fixtures for CryoCollar Pro's open-cell copper-foam core.
+* **Months 4–5 (DVT — 50-Unit Engineering Qualification):** 500-cycle PCM freeze-thaw endurance, 1.2 m drop testing, IPX6 washdown ingress testing, and 100-cycle residential dishwasher testing of the pull-apart 10-flute auger.
+* **Month 6 (Certifications):** Accredited lab testing for **FDA 21 CFR &amp; EU LFGB** food-contact compliance, **UN38.3 &amp; IEC 62133-2** lithium battery safety, and **FCC Part 15B / CE EMC &amp; RoHS** (intentionally omitting Wi-Fi/Bluetooth radios avoids lengthy intentional-radiator RF approvals).
+* **Month 7 (PVT — 200-Unit Pilot Run):** Assembly line validation, automated vacuum PCM fill, and 100% end-of-line pressure-decay hermeticity &amp; ΔT chill testing.
+* **Month 8 (Mass Production &amp; Regional Freight):** Batch 1 manufacturing, third-party AQL inspection, and UN3481 Class 9 battery-in-equipment freight to regional 3PL hubs.
+* **Month 9 (Backer Fulfillment):** Local tracked delivery from US, EU, UK, Canada, and APAC warehouses.
+
+---
+
+## Risks &amp; Challenges (Official Kickstarter Mandatory Disclosure)
+
+Hardware manufacturing involves real mechanical, supply-chain, and logistics variables. Rather than promising magic, here are the three sharpest engineering risks on CryoCollar and how we have already engineered mitigations for each:
+
+1. **Copper-Foam Vacuum Brazing &amp; Hermetic PCM Containment (CryoCollar Pro):**  
+   *The Risk:* Achieving uniform low thermal contact resistance (`R_th &lt; 0.010 K/W`) between open-cell C11000 copper foam and the sanitary 316L stainless-steel bore—and sealing liquid bio-ester PCM across thousands of thermal expansion cycles—requires tight brazing and laser-welding process control.  
+   *Our Mitigation:* First, every PCM chamber includes a calibrated compressible expansion headspace and undergoes a 100% automated pressure-decay leak check at PVT/MP before electronics assembly. Second, our bio-ester PCM is a non-toxic, food-grade plant fatty ester—meaning even an extreme puncture scenario poses zero chemical hazard. Third, CryoCollar Lite and Pure use a single-piece extruded 6063-T5 aluminum star-fin chamber that requires zero foam brazing.
+
+2. **Concentric Dual O-Ring Dynamic Seal Tolerances:**  
+   *The Risk:* If the removable 10-flute helical auger fits too tightly inside the 32.0 mm bore, pulling it apart for cleaning feels stiff; if radial clearance exceeds specification, beverage can bypass the helical flutes or weep past the lower dip-tube seal.  
+   *Our Mitigation:* Fluid sealing relies solely on dual replaceable food-grade platinum-silicone radial O-rings compressed in precision CNC/drawn seal lands—decoupling fluid tightness from the 0.72 mm helical heat-transfer gap, which uses three self-centering PEEK standoffs. Every box includes a spare O-ring set.
+
+3. **Lithium-Ion Battery Air/Ocean Freight &amp; Customs (UN38.3 / UN3481):**  
+   *The Risk:* Shipping active battery devices internationally under IATA PI967 / IMDG UN3481 ("Lithium-ion batteries contained in equipment") can add 2–4 weeks of dangerous-goods booking lead time compared to non-battery goods.  
+   *Our Mitigation:* We selected Tier-1 UL1642 / IEC 62133 pre-certified 18650 and 21700 cells under 28 Wh (well below the 100 Wh limit) and built a full 4-week logistics buffer plus consolidated bulk freight into regional US/EU/UK/CA/APAC 3PL hubs before local courier dispatch. We commit to monthly photo-and-data backer updates from T0 tooling straight through final tracking numbers.</code></pre>
+      </div>
+    </div>
+  </details>
+
+  <!-- ==================================================================== -->
+  <!-- DOCUMENT 3: 12-QUESTION BACKER FAQ                                   -->
+  <!-- ==================================================================== -->
+  <details class="deep-dive">
+    <summary>
+      <span>Document 03 &mdash; Complete 12-Question Technical &amp; Everyday Backer FAQ</span>
+    </summary>
+    <div class="deep-dive-body">
+      <div class="doc-header-row" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+        <div>
+          <span class="badge badge-accent">12 High-Intent Backer Questions</span>
+          <span class="doc-summary-meta"> &middot; Carbonation, Hygiene, FAA Carry-On, Zero-Clog, Noise &amp; VAT</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy="ksFaqText">Copy 12-Question FAQ</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>1. Will soda, sparkling water, or beer foam up and go flat?</h4>
+          <p>No. Foaming comes from high pressure drops and rough microscopic nucleation pits. CryoCollar&rsquo;s 10 helical flutes use a wide 0.72&thinsp;mm gap requiring only <strong>4.02&thinsp;kPa</strong> of gentle suction (well below CO<sub>2</sub> cavitation thresholds) over mirror-electropolished 316L stainless steel (<em>R<sub>a</sub></em> &lt;&thinsp;0.2&thinsp;&mu;m)&mdash;preserving fizz better than pouring over rough ice cubes.</p>
+        </div>
+        <div class="card">
+          <h4>2. Can I drink iced coffee with milk, protein shakes, or pulpy juice?</h4>
+          <p>Yes! Unlike micro-tube chillers that trap dairy biofilm, CryoCollar twists apart in 1 second with zero tools. All 10 channels are external grooves on a solid pull-out insert, leaving a straight, smooth &Oslash;&thinsp;32.0&thinsp;mm open bore you can rinse clean in 3 seconds. (Fine citrus pulp passes easily; avoid large boba pearls or chunky smoothie seeds &gt;&thinsp;0.6&thinsp;mm.)</p>
+        </div>
+        <div class="card">
+          <h4>3. Can I bring CryoCollar in my airplane carry-on through TSA?</h4>
+          <p>Yes, 100% FAA &amp; TSA carry-on legal worldwide. CryoCollar Pro&rsquo;s battery is <strong>27.4&thinsp;Wh</strong> (and Lite is <strong>18.5&thinsp;Wh</strong>)&mdash;less than a third of the 100&thinsp;Wh FAA/IATA carry-on limit. Our sealed solid/gel PCM mass is 44&ndash;78&thinsp;g (well under the 100&thinsp;mL/100&thinsp;g 3-1-1 threshold; keep Pure/Pro frozen or carried in your cabin bag, never checked baggage for Li-Ion models).</p>
+        </div>
+        <div class="card">
+          <h4>4. Can my drink freeze solid inside the straw and clog it?</h4>
+          <p>Physically impossible. Instead of 0&thinsp;&deg;C ice, we formulated our food-safe bio-ester Phase-Change Material with a melting plateau at <strong>+2.5&thinsp;&deg;C</strong>, paired with an active NTC thermistor floor cutoff at +0.6&thinsp;&deg;C. Because the channel wall stays safely above 0&thinsp;&deg;C, water-based drinks cannot freeze or clog even if paused for an hour.</p>
+        </div>
+        <div class="card">
+          <h4>5. How loud is the cooling fan while I&rsquo;m working at my desk?</h4>
+          <p>Whisper-quiet: <strong>&le;&thinsp;33&thinsp;dBA</strong> at 0.5&thinsp;m during active inter-sip re-freezing (quieter than a quiet library room or laptop fan under light load). Once the PCM core reaches 100% freeze on the USB-C Desk Coaster, it throttles to a virtually silent 1.8&thinsp;W maintenance mode (&lt;&thinsp;24&thinsp;dBA).</p>
+        </div>
+        <div class="card">
+          <h4>6. Which parts are dishwasher-safe, and can the pod get wet?</h4>
+          <p>Every part that touches your drink&mdash;the removable 10-flute helical auger, platinum-silicone mouthpiece, dip tubes, and 3-spoke glass bridge&mdash;is <strong>100% top- and bottom-rack dishwasher-safe</strong>. The active electronic pod is <strong>IPX6 washdown-sealed</strong> so you can rinse its open central bore right under a kitchen faucet (do not put the battery pod itself inside a hot dishwasher).</p>
+        </div>
+        <div class="card">
+          <h4>7. What is the battery lifespan, and is the battery replaceable?</h4>
+          <p>The high-rate Li-Ion cells retain &ge;&thinsp;80% capacity after <strong>500+ full charge cycles</strong> (~2,000&ndash;3,000 chilled cans). Unlike glued-together gadgets, removing four standard <strong>Torx T6 screws</strong> under the bottom elastomer skirt lets you swap in a fresh plug-and-play battery module in two minutes.</p>
+        </div>
+        <div class="card">
+          <h4>8. Will the 307&thinsp;g pod tip over an empty 12 oz aluminum can?</h4>
+          <p>No. We positioned the dual battery cells radially inside the lower collar skirt <strong>8.0&thinsp;mm below the container rim plane</strong>. Even with an empty 13.5&thinsp;g aluminum can holding just 15&thinsp;g of last-sip drops, static tip angle exceeds <strong>14.0&deg;</strong> (and &gt;&thinsp;28&deg; when 30% full). Longneck bottles (205&thinsp;g glass) and pint glasses (310&thinsp;g) are rock-solid.</p>
+        </div>
+        <div class="card">
+          <h4>9. Can I run CryoCollar off a standard USB-C laptop charger or power bank?</h4>
+          <p>Yes! CryoCollar Pro supports <strong>USB-C PD 3.0 (5V to 20V, up to 45W)</strong> and CryoCollar Lite supports 30W USB-C PD. Plugged into any 30W&ndash;45W laptop charger or airline/travel USB-C PD power bank, both chill continuously with unlimited runtime while charging from 0&rarr;80% in ~32 minutes.</p>
+        </div>
+        <div class="card">
+          <h4>10. Can I use CryoCollar to chill piping-hot freshly brewed coffee (85&thinsp;&deg;C)?</h4>
+          <p>CryoCollar is engineered for room-temperature or cool-pantry beverages (<strong>15&ndash;32&thinsp;&deg;C</strong>). Drawing boiling 85&thinsp;&deg;C liquid would dump ~4&times; the thermal energy per sip and melt the 48&thinsp;g PCM core in 4 sips. Let hot espresso cool to warm room temperature (~28&ndash;32&thinsp;&deg;C) or add a splash of cold milk first, then chill crisp to ~11&thinsp;&deg;C without ice!</p>
+        </div>
+        <div class="card">
+          <h4>11. What warranty and spare-parts support is included?</h4>
+          <p>Every CryoStraw Pure, CryoCollar Lite, and CryoCollar Pro carries a <strong>2-Year Hardware Warranty</strong> covering the thermoelectric engine, sealed PCM chamber, blower, BMS, and electronics, plus long-term direct availability of spare mouthpieces, dip tubes, O-ring kits, and replacement battery packs.</p>
+        </div>
+        <div class="card">
+          <h4>12. How do global shipping, customs duties, and EU/UK VAT work?</h4>
+          <p>Shipping and applicable local VAT/GST are calculated transparently in the post-campaign BackerKit pledge manager right before Month&nbsp;8 dispatch so you never overpay flat estimates. Because we bulk-freight into local <strong>US, EU, UK, Canada, and Australia 3PL hubs</strong>, backers in those regions receive domestic delivery with zero surprise courier brokerage fees at the door.</p>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-toolbar">
+          <span>kickstarter_backer_faq_12q.md</span>
+          <button type="button" class="copy-btn" data-copy="ksFaqText">Copy 12-Question FAQ</button>
+        </div>
+        <pre><code id="ksFaqText"># CryoCollar — Frequently Asked Questions (12 Backer FAQs)
+
+**1. Will carbonated soda, sparkling water, or craft beer foam up and go flat?**
+No. Carbonation breakout happens when a drink hits sharp microscopic burrs or high vacuum suction. CryoCollar's 10 helical flutes feature a 0.72 mm gap requiring just **4.02 kPa (0.58 psi)** of effortless suction over mirror-electropolished 316L surgical stainless steel (`Ra &lt; 0.2 µm`)—keeping seltzers, sodas, and IPAs fizzy without ice dilution.
+
+**2. Is it safe and easy to clean after iced coffee with milk, protein shakes, or juice with pulp?**
+Yes. Twist the silicone mouthpiece 90° and pull out the solid 10-flute stainless insert—zero tools required. Every micro-channel sits on the outside of the removable auger for a 3-second faucet rinse or dishwasher cycle, leaving a straight, smooth 32.0 mm (1.26 in) open stainless bore you can see straight through. Fine juice pulp passes easily (avoid boba pearls or large smoothie seeds &gt; 0.6 mm).
+
+**3. Is CryoCollar legal in TSA / FAA airline carry-on luggage?**
+Yes, 100% carry-on compliant worldwide. CryoCollar Pro contains a **27.4 Wh** Li-Ion pack and Lite contains an **18.5 Wh** cell—far below the 100 Wh FAA/IATA cabin limit—and our hermetically sealed plant-ester PCM weighs 44–78 g (under the 100 g/100 mL cabin limit). Always pack battery-powered Lite/Pro models in your carry-on bag, never checked luggage.
+
+**4. Can my beverage ever freeze solid and clog the internal channels?**
+Physically impossible. Our food-safe bio-ester Phase-Change Material melts at **+2.5 °C (36.5 °F)**—safely above water's 0 °C (32 °F) freezing point—backed by dual NTC thermistors enforcing a +0.6 °C cold-wall floor. Your drink cannot freeze inside the straw even if left sitting between sips.
+
+**5. How loud is the cooling blower on a quiet office desk?**
+Whisper-quiet: **&lt; 33 dBA at 0.5 m (1.6 ft)** during active inter-sip recharging—quieter than a library room. Once fully frozen on the 45W USB-C Desk Coaster, it drops into a near-silent 1.8 W maintenance hold (&lt; 24 dBA).
+
+**6. Is CryoCollar dishwasher-safe?**
+Every wetted food-contact component—the removable 10-flute auger, platinum-silicone mouthpiece, insulated dip tubes, and 3-spoke glass bridge—is **100% dishwasher-safe**. The main electronic pod is **IPX6 washdown-sealed** for direct rinsing under a kitchen tap (do not submerge or place the electronic battery housing inside a dishwasher).
+
+**7. How many years will the battery last, and can I replace it myself?**
+The internal Li-Ion cells are rated for **500+ full cycles** to 80% capacity (~2,000–3,000 chilled cans), while the solid-state Peltier and bio-ester PCM core last 10,000+ cycles. Four standard **Torx T6 screws** under the bottom elastomer collar unlock a plug-in replacement battery module in two minutes.
+
+**8. Won't a 307 g (10.8 oz) device tip over an empty 12 oz aluminum can?**
+No. CryoCollar places its battery cells radially inside a low-center-of-gravity skirt extending **8.0 mm below the container rim plane**. Even on a drained 13.5 g aluminum can with 15 g of residual drops, the tip angle exceeds **14.0°** (and &gt; 28° when 30% full).
+
+**9. Can I power or recharge CryoCollar from a USB-C power bank or laptop brick?**
+Yes. CryoCollar Pro supports **45W USB-C PD 3.0** and Lite supports **30W USB-C PD**. Plugged into any compatible USB-C PD wall charger or travel power bank, you get unlimited continuous pass-through drink chilling plus a 0-&gt;80% battery &amp; PCM recharge in ~32 minutes.
+
+**10. Can I chill boiling-hot freshly brewed coffee (85 °C / 185 °F) in one pass?**
+CryoCollar is designed for room-temperature and warm-day beverages (**15–32 °C / 59–90 °F**). Piping-hot 85 °C liquid carries ~4x the thermal load and would deplete the PCM core in four sips. Let hot espresso cool near room temp (~30 °C) first, then draw crisp ~11 °C iced coffee with zero watery ice!
+
+**11. What warranty comes with my Kickstarter pledge?**
+All Kickstarter units include a **2-Year Full Hardware Warranty** plus guaranteed spare-part availability (O-rings, mouthpieces, extra dip tubes, and replacement battery packs).
+
+**12. How are shipping, VAT/GST, and customs handled?**
+Actual carrier shipping rates and applicable EU/UK/CA VAT/GST are collected cleanly in our BackerKit survey right before Month 8 shipment. Orders ship in bulk to local **US, EU, UK, Canada, and APAC 3PL warehouses** first, so packages arrive via domestic courier with no surprise customs brokerage fees at delivery.</code></pre>
+      </div>
+    </div>
+  </details>
+
+  <!-- ==================================================================== -->
+  <!-- DOCUMENT 4: $1 VIP FUNNEL, PRESS RELEASE & VIRAL VIDEO HOOKS         -->
+  <!-- ==================================================================== -->
+  <details class="deep-dive">
+    <summary>
+      <span>Document 04 &mdash; Pre-Launch $1 VIP Funnel Playbook, Embargoed Media Press Release &amp; Viral Short-Form Video Hooks</span>
+    </summary>
+    <div class="deep-dive-body">
+      <div class="doc-header-row" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+        <div>
+          <span class="badge badge-success">Target: 30% Funded ($15,000) in &lt; 2 Hours</span>
+          <span class="doc-summary-meta"> &middot; VIP Math + Media Release + 3 TikTok/Reels Hooks</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy="ksPressText">Copy VIP Playbook &amp; Press Kit</button>
+      </div>
+
+      <h4>1. Pre-Launch $1 VIP Reservation Funnel Math (Targeting 30%+ Day-1 Funding in 120 Minutes)</h4>
+      <p>
+        Kickstarter&rsquo;s category ranking algorithm weights <strong>first-2-hour backer velocity</strong> more heavily than almost any other signal. Crossing <strong>30% of our $50,000 goal ($15,000) within 120 minutes</strong> triggers organic <em>Design &amp; Tech &rarr; Popular</em> discovery while giving paid Day-1 ads high social proof. Charging a refundable <strong>$1 VIP Reservation Deposit</strong> (which locks the $59 Lite / $99 Pro Super Early Bird tier + a free $12 Spare Silicone Mouthpiece Pack) lifts Day-1 conversion from ~2% (free email leads) to <strong>20%&ndash;28%</strong>:
+      </p>
+      <div class="table-wrap no-unit-convert">
+        <table>
+          <thead>
+            <tr>
+              <th>Pre-Launch Cohort Metric</th>
+              <th>Minimum Velocity Target (30% in 2 Hrs)</th>
+              <th>Baseline Target (60% in 2 Hrs / 100% Day 1)</th>
+              <th>Breakout Target (100% Funded in 2 Hrs)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pre-Launch Meta/TikTok Ad Spend</strong></td>
+              <td>$14,500</td>
+              <td>$27,500</td>
+              <td>$44,000</td>
+            </tr>
+            <tr>
+              <td><strong>Opt-In Email Leads (@ $2.15 CPL)</strong></td>
+              <td>6,750 leads</td>
+              <td>12,800 leads</td>
+              <td>20,500 leads</td>
+            </tr>
+            <tr>
+              <td><strong>$1 VIP Depositors (~11% of Leads, ~$19.30 CPA)</strong></td>
+              <td><strong>750 VIPs</strong> ($750 offset)</td>
+              <td><strong>1,400 VIPs</strong> ($1,400 offset)</td>
+              <td><strong>2,250 VIPs</strong> ($2,250 offset)</td>
+            </tr>
+            <tr>
+              <td><strong>First-2-Hour VIP Conversion (20% @ $100 Blended AOV)</strong></td>
+              <td>150 backers = <strong>$15,000 (30% Goal)</strong></td>
+              <td>280 backers = <strong>$28,000 (56% Goal)</strong></td>
+              <td>450 backers = <strong>$45,000 (90% Goal)</strong></td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>Total Day-1 Gross (28% 24h VIP + 1.8% Non-VIP Email)</strong></td>
+              <td><strong>$31,800 (64% Day 1)</strong></td>
+              <td><strong>$59,700 (119% Funded Day 1)</strong></td>
+              <td><strong>$95,900 (192% Funded Day 1)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>2. Three High-Retention Viral Short-Form Video Hooks (TikTok / Instagram Reels / YouTube Shorts)</h4>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-accent">Hook A &middot; Physics Split-Screen</span>
+          <h4 style="margin-top: 0.45rem;">&ldquo;22&thinsp;&deg;C Warm Cola vs. Dual Digital Thermometer&rdquo;</h4>
+          <p>
+            <strong>0&ndash;2s Visual:</strong> Hand pours room-temp 22.0&thinsp;&deg;C cola into a can, snaps CryoCollar Pro on top, and flips on a giant dual-probe Fluke readout. <strong>Payoff:</strong> Bottom probe stays 22.0&thinsp;&deg;C while top sip probe crashes to 9.3&thinsp;&deg;C live in 1.2 seconds with zero ice.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-success">Hook B &middot; Anti-Dilution Taste Test</span>
+          <h4 style="margin-top: 0.45rem;">&ldquo;How Much Tap Water Does Ice Dump Into Your Iced Latte?&rdquo;</h4>
+          <p>
+            <strong>0&ndash;2s Visual:</strong> Pouring hot-pantry cold brew over ice vs. through CryoCollar, then straining out remaining ice and measuring volume in a graduated cylinder. <strong>Payoff:</strong> Ice glass gained 102&thinsp;mL of watery melt; CryoCollar glass is 9.5&thinsp;&deg;C at 100% pure espresso strength.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-warn">Hook C &middot; Satisfying ASMR Hygiene</span>
+          <h4 style="margin-top: 0.45rem;">&ldquo;The 3-Second Chocolate-Milk Straw Torture Test&rdquo;</h4>
+          <p>
+            <strong>0&ndash;2s Visual:</strong> Drawing thick chocolate milk through CryoCollar, then starting a phone stopwatch at the kitchen sink. <strong>Payoff:</strong> Quarter-turn click, solid steel spiral slides out, 3-second tap rinse, camera zooms straight through a mirror-clean open bore at <code>00:03.1</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-toolbar">
+          <span>embargoed_press_release_and_vip_playbook.md</span>
+          <button type="button" class="copy-btn" data-copy="ksPressText">Copy VIP Playbook &amp; Press Kit</button>
+        </div>
+        <pre><code id="ksPressText"># 1. PRE-LAUNCH $1 VIP RESERVATION FUNNEL PLAYBOOK
+
+**Objective:** Cross **30% of our $50,000 goal ($15,000) within 120 minutes** of launch and **100%+ ($50,000+) within 24 hours**.
+
+* **Step 1 — Lead Capture Landing Page:** High-contrast uncut thermocouple GIF above the fold ("22 °C Warm Can -&gt; 9.5 °C Sip #1. Zero Ice."). Email opt-in targets &lt;= $2.15 Cost Per Lead (CPL).
+* **Step 2 — Instant $1 VIP Upgrade Offer:** Thank-you page offers a refundable **$1 VIP Deposit** locking guaranteed Super Early Bird pricing ($59 CryoCollar Lite / $99 CryoCollar Pro — up to $60 off MSRP) + a free **$12 Spare Platinum-Silicone Mouthpiece Pack**.
+* **Step 3 — Private VIP Secret-Perk Link (T-Minus 15 Minutes):** Text (SMS) + email secret Kickstarter link to the 750–1,400 VIP depositors 15 minutes before public announcement:
+  * **750 VIPs** x 20% 2-hour conversion x $100 blended AOV = **$15,000 in 2 Hours (30% Funded Floor)**
+  * **1,400 VIPs** x 20% 2-hour conversion x $100 blended AOV = **$28,000 in 2 Hours (56% Funded)** -&gt; **$59,700 Day 1 (119% Funded)**
+
+---
+
+# 2. EMBARGOED MEDIA PRESS RELEASE (TECH, DESIGN &amp; GEAR OUTLETS)
+
+**FOR EMBARGOED RELEASE UNTIL:** [Launch Date], 9:00 AM ET  
+**MEDIA CONTACT:** press@cryocollar.com | Press Kit &amp; Uncut Bench Test Video: cryocollar.com/press  
+
+### CryoCollar Solves the "450-Watt Sip Paradox" With a Pocket-Sized USB-C Copper-Foam Refrigerator Collar That Chills Warm Drinks From Sip #1—With Zero Ice
+
+*Using a sealed plant-based phase-change thermal capacitor inside brazed copper foam and a 3-second dishwasher-safe pull-apart surgical-steel core, CryoCollar drops room-temperature 22 °C (72 °F) cans, bottles, and glasses to 9.5 °C (49 °F) on demand.*
+
+**SAN FRANCISCO, CA** — Today on Kickstarter, thermal hardware startup **CryoCollar** unveiled the first portable USB-C inline beverage chiller capable of dropping room-temperature canned, bottled, and poured drinks by 12.5 °C (22.5 °F) instantaneously from the very first sip—without ice dilution, container condensation, or waiting 45 minutes for a refrigerator.
+
+For years, portable beverage chillers failed a fundamental thermodynamic mismatch: while chilling an entire 355 mL (12 fl oz) drink requires only ~5 Wh of energy, cooling a moving 8.0 mL/s human sip in real time demands **450 Watts of instantaneous thermal power**—fifteen times more than a compact battery-powered Peltier cooler can produce directly.
+
+CryoCollar bridges that 15:1 gap by acting as a **solid-state thermal capacitor**. Inside its 307-gram (10.8 oz) CNC-anodized aluminum collar sits 48 grams of food-safe +2.5 °C (36.5 °F) plant-derived bio-ester Phase-Change Material (PCM) vacuum-infused into 88%-porous brazed copper foam. During a 2.5-second sip, beverage spirals through ten mirror-electropolished 316L stainless-steel flutes, discharging 450 Watts of stored cooling power. During the 20–35 seconds between sips, a whisper-quiet (&lt;33 dBA) solid-state Bismuth-Telluride thermoelectric engine continuously re-freezes the core while exhausting warm air radially away from the vessel.
+
+**Key Engineering Highlights:**
+* **Instant Cold, Zero Dilution:** Drops 22.0 °C (71.6 °F) beverages to **9.5 °C (49.1 °F)** off its 45W Magnetic USB-C Desk Coaster (or **10.4 °C / 50.7 °F** untethered) across **3.9 to 6.0 cans per battery charge**.
+* **3-Second Tool-Free Sanitary Disassembly:** A 90-degree twist extracts the solid 316L stainless-steel helical auger so every micro-channel becomes an exposed, dishwasher-safe external groove—leaving a straight, see-through 32.0 mm open stainless bore safe for iced lattes, craft beer, and pulpy juice.
+* **Universal Anti-Tip Fit:** A low-center-of-gravity battery skirt snaps onto 12/16 oz cans, longneck glass bottles, and open pint glasses without tipping even empty aluminum cans, while a screw-in Torx T6 battery tray ensures right-to-repair longevity.
+
+**Pricing &amp; Availability:**
+CryoCollar launches today on Kickstarter in three editions: the passive home-freezer **CryoStraw Pure ($29 Super Early Bird, $49 MSRP)**, the lightweight USB-C rechargeable **CryoCollar Lite ($59 Super Early Bird, $99 MSRP)**, and the flagship CNC-aluminum **CryoCollar Pro ($99 Super Early Bird, $159 MSRP; $129 Studio Bundle with 45W Magnetic USB-C Desk Coaster)**. Global shipping is scheduled for [Month 9].
+
+---
+
+# 3. THREE VIRAL SHORT-FORM VIDEO HOOKS (TIKTOK / REELS / SHORTS)
+
+1. **Hook 1 — "The Single-Take Dual-Thermometer Challenge" (18 sec):**
+   * *0:00–0:03:* "Everyone in the comments said a USB-C straw can't chill a warm soda in real time. Watch the calibrated Fluke thermometer—zero cuts."
+   * *0:03–0:13:* Probe 1 inside warm pantry cola can reads `22.0 °C (71.6 °F)`. Probe 2 in mouthpiece stream drops live to `9.3 °C (48.7 °F)` in 1.2 seconds.
+   * *0:13–0:18:* Pop open copper-foam cutaway prop: "450-Watt copper-foam thermal capacitor. Link in bio for $1 VIP Super Early Bird."
+
+2. **Hook 2 — "Measuring How Much Water Ice Secretly Dumps in Your Drink" (22 sec):**
+   * *0:00–0:03:* "Here is why your iced coffee tastes like brown tap water after ten minutes."
+   * *0:03–0:15:* Side-by-side pour of 355 mL room-temp cold brew: Glass A chilled with ice cubes vs. Glass B sipped through CryoCollar. Strain ice and measure volume—Glass A gained **104 mL of diluted water**; Glass B is 9.5 °C at 100% full flavor.
+   * *0:15–0:22:* "Ice-cold from Sip #1. Zero dilution."
+
+3. **Hook 3 — "The 3-Second Oat-Milk Latte Cleanability Test" (16 sec):**
+   * *0:00–0:03:* "'Yeah, cool gadget, but how gross does the inside get after iced coffee?' Start the timer."
+   * *0:03–0:12:* Sip thick iced oat latte -&gt; twist mouthpiece 90° -&gt; slide out solid stainless spiral -&gt; 3-second faucet rinse -&gt; hold wide-open 32 mm stainless tube directly up to camera lens (`Timer: 00:03.1`).
+   * *0:12–0:16:* "Zero hidden tubes. Dishwasher safe."</code></pre>
+      </div>
+    </div>
+  </details>
+</section>

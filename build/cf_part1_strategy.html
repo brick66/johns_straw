@@ -1,0 +1,1676 @@
+<!-- ====================================================================== -->
+<!-- PART II: CROWDFUNDING STRATEGY, LOW-COST SKUs & KICKSTARTER ECONOMICS  -->
+<!-- ====================================================================== -->
+<style>
+  /* Zero-specificity layout defaults so shell.html overrides cleanly without conflict */
+  :where(.part-banner, .cf-hero-banner) {
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+    border: 1px solid var(--accent-border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 1.85rem;
+    margin-bottom: 1.35rem;
+    box-shadow: var(--shadow-md);
+  }
+  :where(.cf-subnav) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.65rem 0.85rem;
+    margin: 1.15rem 0 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xs);
+    scrollbar-width: none;
+  }
+  :where(.cf-subnav)::-webkit-scrollbar { display: none; }
+  :where(.cf-subnav a) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.82rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 650;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  :where(.cf-subnav a:hover) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+    text-decoration: none;
+  }
+  :where(.tier-grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.15rem;
+    margin: 1.35rem 0 1.75rem;
+  }
+  :where(.tier-card) {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.3rem 1.4rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    position: relative;
+  }
+  :where(.tier-card.featured) {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);
+    background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 28%);
+  }
+
+  /* Scoped Part II Strategy & Calculator Helpers */
+  .cf-subnav-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-right: 0.25rem;
+  }
+  .cf-funnel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin: 1.35rem 0;
+  }
+  @media (max-width: 900px) {
+    .cf-funnel-grid { grid-template-columns: 1fr; }
+  }
+  .cf-stage-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-pill);
+    padding: 0.24rem 0.62rem;
+    margin-bottom: 0.6rem;
+  }
+  .cf-ve-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0 1.65rem;
+  }
+  .cf-ve-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--success);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 1.2rem;
+    box-shadow: var(--shadow-xs);
+  }
+  .cf-ve-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+  .cf-ve-delta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--success);
+    background: var(--success-soft);
+    border: 1px solid var(--success-border);
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .cf-tier-price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.35rem 0 0.55rem;
+  }
+  .cf-tier-price {
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .cf-tier-msrp {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .cf-tier-tiers {
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    padding: 0.42rem 0.65rem;
+    margin-bottom: 0.55rem;
+  }
+  .cf-tier-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+  .cf-tier-footer {
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.77rem;
+    color: var(--muted);
+  }
+
+  /* Interactive Campaign Economics & Break-Even Calculator */
+  #cf-economics .cf-calc-shell {
+    background: var(--surface);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-top: 1.75rem;
+    box-shadow: var(--shadow-md);
+  }
+  #cf-economics .cf-calc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #cf-economics .cf-calc-presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.9rem 0 1.15rem;
+  }
+  #cf-economics .cf-preset-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 0.4rem 0.78rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.79rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  #cf-economics .cf-preset-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  #cf-economics .cf-preset-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  [data-theme="dark"] #cf-economics .cf-preset-btn.active {
+    color: #0b1120;
+  }
+  #cf-economics .cf-calc-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    gap: 1.35rem;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    #cf-economics .cf-calc-layout { grid-template-columns: 1fr; }
+  }
+  #cf-economics .cf-calc-controls {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.2rem;
+  }
+  #cf-economics .cf-slider-group {
+    margin-bottom: 1.05rem;
+  }
+  #cf-economics .cf-slider-group:last-child {
+    margin-bottom: 0;
+  }
+  #cf-economics .cf-slider-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.32rem;
+    font-size: 0.82rem;
+  }
+  #cf-economics .cf-slider-label {
+    font-weight: 650;
+    color: var(--text);
+  }
+  #cf-economics .cf-slider-val {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--accent);
+  }
+  #cf-economics .cf-slider-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: 0.22rem;
+    line-height: 1.35;
+  }
+  #cf-economics input[type="range"].cf-range {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin: 0.15rem 0;
+  }
+  #cf-economics .cf-addon-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding-top: 0.85rem;
+    margin-top: 0.9rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    user-select: none;
+  }
+  #cf-economics .cf-addon-toggle input {
+    margin-top: 0.18rem;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  #cf-economics .cf-out-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 680px) {
+    #cf-economics .cf-out-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  #cf-economics .cf-out-tile {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 0.95rem;
+  }
+  #cf-economics .cf-out-label {
+    font-size: 0.72rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  #cf-economics .cf-out-val {
+    font-family: var(--font-mono);
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  #cf-economics .cf-out-val.positive { color: var(--success); }
+  #cf-economics .cf-out-val.negative { color: var(--danger); }
+  #cf-economics .cf-out-val.warn { color: var(--warning); }
+  #cf-economics .cf-out-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    line-height: 1.35;
+  }
+  #cf-economics .cf-bar-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.95rem;
+  }
+  #cf-economics .cf-stack-bar {
+    display: flex;
+    width: 100%;
+    height: 22px;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    margin: 0.65rem 0;
+  }
+  #cf-economics .cf-seg {
+    height: 100%;
+    transition: width 0.2s ease;
+  }
+  #cf-economics .cf-seg-fees { background: #64748b; }
+  #cf-economics .cf-seg-cogs { background: #0284c7; }
+  #cf-economics .cf-seg-ads  { background: #d97706; }
+  #cf-economics .cf-seg-nre  { background: #7c3aed; }
+  #cf-economics .cf-seg-prof { background: #059669; }
+  #cf-economics .cf-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.1rem;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+  }
+  #cf-economics .cf-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-variant-numeric: tabular-nums;
+  }
+  #cf-economics .cf-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  #cf-economics .cf-milestones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.65rem;
+  }
+</style>
+
+<!-- ====================================================================== -->
+<!-- PART II LANDMARK BANNER & HEADLINE KPIs                                -->
+<!-- ====================================================================== -->
+<section id="crowdfunding" class="section">
+  <div class="part-banner cf-hero-banner">
+    <div class="section-eyebrow">Part II &middot; Crowdfunding Strategy, Low-Cost SKU Engineering &amp; Launch Kit</div>
+    <h2>Commercializing CryoCollar: From Validated Thermo-Fluids to a Profitable Kickstarter Launch</h2>
+    <p class="section-lead" style="margin-bottom: 0.85rem;">
+      A breakthrough thermal architecture still fails commercially if priced above consumer impulse thresholds or launched on a platform that penalizes hardware CAC. Part II translates our first-principles simulation into a <strong>3-tier Good&ndash;Better&ndash;Best hardware lineup</strong>—anchored by a value-engineered <strong>$29.80 BOM USB-C rechargeable edition (<code>CryoCollar Lite</code>)</strong> and a <strong>$11.80 BOM passive freezer core (<code>CryoStraw Pure</code>)</strong>—paired with complete unit economics and ready-to-publish Kickstarter assets.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+      <span class="badge badge-accent">3 Physics-Validated SKUs</span>
+      <span class="badge badge-success">45% Active BOM Reduction ($54.50 &rarr; $29.80)</span>
+      <span class="badge">$68,500 Total Tooling &amp; Certs NRE</span>
+      <span class="badge">Kickstarter Hardware Integrity Compliant</span>
+    </div>
+  </div>
+
+  <!-- Quick Sub-Navigation Strip -->
+  <nav class="cf-subnav" aria-label="Part II Crowdfunding sections">
+    <span class="cf-subnav-label">Jump to:</span>
+    <a href="#cf-platforms">09 &middot; Platform Matrix</a>
+    <a href="#cf-lite-sku">10 &middot; Low-Cost SKUs &amp; BOM</a>
+    <a href="#cf-economics">11 &middot; Pricing &amp; Economics Sim</a>
+    <a href="#cf-campaign-page">12 &middot; KS Campaign Page</a>
+    <a href="#cf-assets">13 &middot; Visuals &amp; Render Rules</a>
+    <a href="#cf-docs">14 &middot; Video, Timeline, FAQ &amp; PR</a>
+  </nav>
+
+  <!-- 4 Crowdfunding Headline KPI Cards -->
+  <div class="kpi-grid no-unit-convert">
+    <div class="kpi-card">
+      <div class="kpi-label">Recommended Platform</div>
+      <div class="kpi-value">Kickstarter + InDemand</div>
+      <div class="kpi-sub">9.3/10 score &middot; $1 VIP &rarr; 30-day KS sprint &rarr; IGG InDemand</div>
+    </div>
+    <div class="kpi-card kpi-success">
+      <div class="kpi-label">Hero Sweet-Spot Pledge</div>
+      <div class="kpi-value">$99&ndash;$129 Pro / $69 Lite</div>
+      <div class="kpi-sub">Plus $29 Pure impulse tier &middot; ~$108 blended AOV target</div>
+    </div>
+    <div class="kpi-card kpi-success">
+      <div class="kpi-label">Low-Cost Lite BOM Cut</div>
+      <div class="kpi-value">&minus;45% ($29.80)</div>
+      <div class="kpi-sub">Cut from $54.50 Pro via extruded Al star-fin + flat TECs</div>
+    </div>
+    <div class="kpi-card kpi-warning">
+      <div class="kpi-label">Public Momentum Goal</div>
+      <div class="kpi-value">$50,000</div>
+      <div class="kpi-sub">2-hr Day-1 algorithm surge &middot; NRE Break-Even $112k</div>
+    </div>
+  </div>
+
+  <!-- Full-Bleed Hero Lifestyle Figure -->
+  <figure class="figure-card">
+    <img src="{{IMG_KS_HERO}}" alt="CryoCollar Pro Kickstarter Hero Lifestyle" />
+    <figcaption>
+      <strong>Kickstarter Hero Positioning (&ldquo;Ice-Cold From Sip #1. Zero Ice. Zero Waiting.&rdquo;):</strong> Flagship <code>CryoCollar Pro</code> docked on its 45&thinsp;W Magnetic USB-C Desk Coaster, holding its 48&thinsp;g copper-foam bio-ester PCM capacitor at 100% solid freeze so a room-temperature 22.0&thinsp;&deg;C beverage exits the mouthpiece at <strong>9.5&thinsp;&deg;C</strong> (&minus;12.5&thinsp;K drop) across 18 sips of 20&thinsp;mL at 8.0&thinsp;mL/s.
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ====================================================================== -->
+<!-- SECTION 9: CROWDFUNDING PLATFORM MATRIX & 3-STAGE LAUNCH FUNNEL        -->
+<!-- ====================================================================== -->
+<section id="cf-platforms" class="section">
+  <div class="section-header">
+    <span class="section-eyebrow">Section 09 &middot; Platform Strategy &amp; Funnel Architecture</span>
+    <h2>Crowdfunding Platform Comparison &amp; Hybrid Launch Funnel</h2>
+    <p class="section-lead">
+      For a novel consumer thermal gadget priced between $29 and $139, platform choice dictates organic marketplace discovery (often 28&ndash;38% of total pledges), paid Meta/YouTube return on ad spend (ROAS), and prototype disclosure rules.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>Hardware Crowdfunding Platform Decision Matrix</h3>
+      <span class="badge badge-success">Winner: Kickstarter Primary + Indiegogo InDemand</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Score</th>
+            <th>Platform &amp; Payment Fees</th>
+            <th>Organic Hardware Backer Pool</th>
+            <th>Prototype &amp; 3D Render Rules</th>
+            <th>Backer Trust &amp; Paid Ad ROAS Lift</th>
+            <th>Strategic Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight">
+            <td><strong>Kickstarter</strong><br /><span class="badge badge-success">Primary Launch</span></td>
+            <td><strong>9.3 / 10</strong></td>
+            <td><strong>5.0%</strong> platform + ~<strong>3.5%</strong> Stripe (~8.5% total; $0 if goal missed)</td>
+            <td><strong>Largest globally</strong> (<em>Design &amp; Tech &rarr; Product Design</em> feeds 28&ndash;38% organic discovery when funded Day 1)</td>
+            <td><strong>Strict Hardware Rules:</strong> Working physical EVT prototype mandatory; <strong>bans photorealistic 3D renders</strong>; requires unedited live demo</td>
+            <td><strong>Highest trust &amp; 1.4&ndash;1.8&times; ROAS lift</strong> on Meta/YouTube ads due to All-or-Nothing safety &amp; category rank social proof</td>
+            <td><strong>Stage 2:</strong> 30-day flagship sprint ($50,000 public goal)</td>
+          </tr>
+          <tr>
+            <td><strong>Indiegogo</strong><br /><span class="badge badge-accent">Stage 3 Bridge</span></td>
+            <td><strong>7.6 / 10</strong></td>
+            <td><strong>5.0%</strong> platform + ~<strong>3.5%</strong> Stripe + wire/reserve holds (~8.8% eff.)</td>
+            <td><strong>Moderate</strong> (smaller native gadget browse traffic than KS; stronger international tech-perk remarketing)</td>
+            <td><strong>Permissive at Concept/Prototype stage:</strong> Allows renders labeled by development stage; Flexible or Fixed funding</td>
+            <td><strong>25&ndash;35% lower cold-ad conversion</strong> as a primary launchpad due to past Flexible-Funding hardware failures</td>
+            <td><strong>Stage 3:</strong> <em>InDemand</em> evergreen pre-orders during tooling (Months 2&ndash;8)</td>
+          </tr>
+          <tr>
+            <td><strong>BackerKit</strong><br /><span class="badge">Pledge Manager</span></td>
+            <td><strong>7.1 / 10</strong></td>
+            <td><strong>5.0%</strong> platform + ~<strong>3.5%</strong> Stripe (~8.5% total)</td>
+            <td><strong>Niche</strong> (exceptional for tabletop, RPGs &amp; repeat creators; smaller cold consumer appliance discovery pool)</td>
+            <td><strong>Moderate-Strict:</strong> Requires clear prototype disclosure; allows technical illustrations with prototype proof</td>
+            <td>High trust among superbackers, but lacks mainstream consumer press recognition vs. &ldquo;Live on Kickstarter&rdquo;</td>
+            <td><strong>Post-Campaign:</strong> Survey shipping collection &amp; +12&ndash;16% add-on upsells</td>
+          </tr>
+          <tr>
+            <td><strong>Direct Shopify / LaunchBoom</strong><br /><span class="badge">Pre-Launch &amp; DTC</span></td>
+            <td><strong>6.8 / 10</strong></td>
+            <td><strong>~2.9% + $0.30</strong> Shop Pay / Stripe only (0% platform commission)</td>
+            <td><strong>Zero (0% organic marketplace)</strong> &mdash; 100% of traffic must be bought via paid ads, PR, or organic social</td>
+            <td><strong>Unrestricted</strong> (full creative &amp; pixel control, instant A/B price testing)</td>
+            <td><strong>Highest CAC ($38&ndash;$55)</strong> during 6&ndash;9 month pre-orders; high risk of Stripe rolling reserves (10&ndash;25%) on delayed shipment</td>
+            <td><strong>Stage 1 &amp; 4:</strong> $1 VIP pre-launch funnel &amp; post-fulfillment MSRP store</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Critical Hardware Rule Callout -->
+  <div class="callout warn">
+    <div class="callout-title">Kickstarter Hardware Compliance Mandate: Photorealistic 3D Render Ban &amp; Live EVT Thermocouple Proof</div>
+    <p>
+      Under Kickstarter&rsquo;s <em>Hardware &amp; Product Design Guidelines</em>, <strong>photorealistic 3D CAD renders are strictly prohibited as main product photos or simulated lifestyle shots</strong>, and simulated digital temperature overlays are grounds for campaign suspension. To pass Trust &amp; Safety review on submission #1, our main campaign hero and demonstration media must feature: (1) <strong>real camera photography of our CNC/3D-printed physical EVT bench unit</strong>, (2) clearly labeled non-photorealistic 2D/cutaway technical schematics strictly for internal heat-exchanger explanation, and (3) an <strong>unedited, single-take video with a calibrated dual-channel K-type digital thermometer</strong> visibly showing a 22.0&thinsp;&deg;C can inlet and <strong>9.5&thinsp;&deg;C</strong> live sip stream exiting the mouthpiece.
+    </p>
+  </div>
+
+  <!-- 3-Stage Hybrid Launch Funnel -->
+  <h3>The 3-Stage Hybrid Launch Funnel</h3>
+  <div class="cf-funnel-grid">
+    <div class="card">
+      <div class="cf-stage-tag">Stage 01 &middot; T&minus;45 to T&minus;1 Days</div>
+      <h4>$1 VIP Reservation Deposit Funnel</h4>
+      <p>
+        Before launching publicly, short-form thermodynamic demo videos (&ldquo;Room-Temp Can &rarr; Ice-Cold Sip in 0 Seconds&rdquo;) drive traffic to a LaunchBoom/Shopify landing page. Visitors place a <strong>refundable $1 VIP Deposit</strong> ($3.50&ndash;$6.00 lead cost) to lock guaranteed Super Early Bird pricing ($59 Lite / $99 Pro / $129 Studio) plus a free spare silicone mouthpiece.
+      </p>
+      <p class="no-unit-convert" style="font-size: 0.84rem; color: var(--text);">
+        <strong>Target Math:</strong> 2,200 VIP depositors &times; 30% Day-1 conversion &times; $105 AOV = <strong>~$69,300 in &lt;2 hours</strong> (138% of $50,000 public goal).
+      </p>
+    </div>
+
+    <div class="card recommended">
+      <div class="cf-stage-tag">Stage 02 &middot; Days 1 to 30</div>
+      <h4>Kickstarter 30-Day All-or-Nothing Sprint</h4>
+      <p>
+        Crossing 100% funded within 120 minutes triggers Kickstarter&rsquo;s <em>Design &amp; Tech</em> popularity algorithm, unlocking organic superbacker browse traffic and &ldquo;Projects We Love&rdquo; editorial eligibility. Tiered Early Bird scarcity caps maintain mid-campaign velocity while <strong>$150k / $300k / $500k stretch goals</strong> mobilize existing backers to share.
+      </p>
+      <p class="no-unit-convert" style="font-size: 0.84rem; color: var(--text);">
+        <strong>Post-Sprint Lift:</strong> BackerKit survey collects exact regional shipping + adds <strong>12&ndash;15% high-margin accessory upsells</strong> (extra dip tubes &amp; desk coasters).
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="cf-stage-tag">Stage 03 &middot; Months 2 to 8</div>
+      <h4>Indiegogo InDemand Pre-Order Bridge</h4>
+      <p>
+        Within 72 hours of Kickstarter close, the campaign migrates seamlessly into <strong>Indiegogo InDemand</strong>—carrying over the full Kickstarter total dollar tally and backer count for instant social proof, while stepping prices up by +$10 ($79 Lite / $129 Pro / $149 Studio) to reward original Kickstarter backers.
+      </p>
+      <p class="no-unit-convert" style="font-size: 0.84rem; color: var(--text);">
+        <strong>MOQ Synergy:</strong> Captures press/viral latecomers during T0/T1 mold cutting to push factory volume comfortably past our <strong>5,000-unit BOM tier</strong>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- SECTION 10: ENGINEERING THE LOW-COST SKUs & COSTED BOM                 -->
+<!-- ====================================================================== -->
+<section id="cf-lite-sku" class="section">
+  <div class="section-header">
+    <span class="section-eyebrow">Section 10 &middot; Value Engineering &amp; Multi-SKU DFM</span>
+    <h2>Engineering the Low-Cost Versions: <code>CryoCollar Lite</code> &amp; <code>CryoStraw Pure</code></h2>
+    <p class="section-lead">
+      At a $54.50 factory BOM ($109&ndash;$139 Kickstarter pledge), flagship <code>CryoCollar Pro</code> delights hardware enthusiasts—but consumer kitchen/beverage crowdfunding peaks in unit velocity under <strong>$75</strong>. By attacking the five highest-cost custom manufacturing steps in <code>Pro</code> while preserving the exact phase-change thermal-capacitor physics, we cut active BOM by <strong>45% ($54.50 &rarr; $29.80)</strong> and created an ultra-accessible <strong>$29 passive impulse tier</strong>.
+    </p>
+  </div>
+
+  <!-- 3-SKU Product Lineup Visual -->
+  <figure class="figure-card">
+    <img src="{{IMG_KS_LINEUP}}" alt="CryoStraw Pure, CryoCollar Lite, and CryoCollar Pro Product Lineup" />
+    <figcaption>
+      <strong>Three-Tier Hardware Architecture:</strong> Left—<strong><code>CryoStraw Pure</code></strong> ($29 SEB / $49 MSRP, 194&thinsp;g passive home-freezer core with 78&thinsp;g bio-ester PCM). Center—<strong><code>CryoCollar Lite</code></strong> ($59 SEB / $69 EB / $99 MSRP, 254&thinsp;g value-engineered 30&thinsp;W USB-C rechargeable edition in matte PC-ABS). Right—<strong><code>CryoCollar Pro</code> + Studio Coaster</strong> ($99 SEB Pod / $129 Studio Bundle / $189 MSRP, 307&thinsp;g CNC space-gray aluminum with brazed copper-foam core and 45&thinsp;W magnetic desk dock).
+    </figcaption>
+  </figure>
+
+  <!-- 5 Value-Engineering Breakthroughs -->
+  <h3>Five DFM Value-Engineering Breakthroughs (Cutting Active BOM by 45%: $54.50 &rarr; $29.80)</h3>
+  <div class="cf-ve-list">
+    <div class="cf-ve-item">
+      <div class="cf-ve-top">
+        <h4>1. Extruded 6063-T5 Star-Fin Al Block vs. Brazed Cu Foam</h4>
+        <span class="cf-ve-delta">$11.50 &rarr; $2.10 (&minus;82%)</span>
+      </div>
+      <p>
+        Vacuum-brazing open-cell C11000 copper foam is an expensive batch furnace operation ($11.50). Replacing it with a continuous <strong>flat-sided extruded 6063-T5 aluminum cylinder with 16 internal radial star fins</strong> ($2.10 raw extrusion, 44&thinsp;g +2.5&thinsp;&deg;C PCM) raises conduction resistance only marginally from 0.0095&thinsp;K/W to <strong>0.014&thinsp;K/W</strong> while slashing core cost by $9.40.
+      </p>
+    </div>
+
+    <div class="cf-ve-item">
+      <div class="cf-ve-top">
+        <h4>2. Standard Flat 30&times;30 mm TECs vs. Custom Curved Bi<sub>2</sub>Te<sub>3</sub></h4>
+        <span class="cf-ve-delta">$12.80 &rarr; $4.30 (&minus;66%)</span>
+      </div>
+      <p>
+        Because the extruded aluminum star-fin block has <strong>machined flat exterior facets</strong>, we eliminate custom curved/faceted Peltier modules ($12.80) and clamp <strong>2&times; off-the-shelf flat 30&thinsp;&times;&thinsp;30&thinsp;mm 127-couple <code>TEC1-12706</code> modules</strong> ($4.30/pair) directly to the flats, driven at 22&thinsp;W in their high-COP sub-<em>I</em><sub>max</sub> sweet spot.
+      </p>
+    </div>
+
+    <div class="cf-ve-item">
+      <div class="cf-ve-top">
+        <h4>3. Molded/Stamped 304SS-Tritan Core vs. 5-Axis CNC 316L</h4>
+        <span class="cf-ve-delta">$13.00 &rarr; $4.20 (&minus;68%)</span>
+      </div>
+      <p>
+        Replacing the 5-axis CNC electropolished 316L auger ($7.80) and hydroformed 316L-clad copper liner ($5.20) with a <strong>stamped/overmolded food-grade 304SS / Eastman Tritan&trade; 10-flute helical auger</strong> ($2.40, 0.74&thinsp;mm gap) inside a <strong>drawn seamless 304SS sanitary tube</strong> ($1.80) preserves tool-free dishwasher hygiene and &epsilon; = 58.2% effectiveness.
+      </p>
+    </div>
+
+    <div class="cf-ve-item">
+      <div class="cf-ve-top">
+        <h4>4. Single High-Density 21700 Cell vs. 2S 18650 Balanced Skirt</h4>
+        <span class="cf-ve-delta">$9.40 &rarr; $5.80 (&minus;38%)</span>
+      </div>
+      <p>
+        Swapping the dual-cell 2S 18650 skirt pack + cell-balancing BMS ($9.40) for <strong>1&times; high-density 5,000&thinsp;mAh <code>21700</code> Li-Ion cell</strong> (18.5&thinsp;Wh, $3.60) paired with a <strong>1S buck-boost 30&thinsp;W USB-C PD BMS</strong> ($2.20) eliminates multi-cell balancing hardware, simplifies UN38.3 pack certification, and trims total pod weight to <strong>254&thinsp;g</strong>.
+      </p>
+    </div>
+
+    <div class="cf-ve-item">
+      <div class="cf-ve-top">
+        <h4>5. Matte PC-ABS Molded Shell &amp; Direct USB-C Port</h4>
+        <span class="cf-ve-delta">$6.40 &rarr; $1.90 (&minus;70%)</span>
+      </div>
+      <p>
+        Replacing the multi-setup CNC bead-blasted anodized aluminum shell ($6.40) with a <strong>matte UV-stabilized PC-ABS injection-molded enclosure</strong> ($1.90) with a gasketed direct 30&thinsp;W USB-C PD port—and making the $6.80 BOM Magnetic Desk Coaster exclusive to <code>Pro Studio</code>—completes the 45% active cost reduction.
+      </p>
+    </div>
+  </div>
+
+  <!-- 3-SKU Physics & Commercial Spec Comparison Table -->
+  <div class="card">
+    <div class="card-header">
+      <h3>Validated 3-SKU Physics &amp; Commercial Comparison Matrix</h3>
+      <span class="badge badge-accent">Benchmark: 355&thinsp;mL @ 22.0&thinsp;&deg;C &middot; <span>18</span> &times; 20&thinsp;mL sips @ 8.0&thinsp;mL/s</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Specification / Benchmark</th>
+            <th><code>CryoStraw Pure</code><br /><span class="badge">Entry Passive Core</span></th>
+            <th><code>CryoCollar Lite</code><br /><span class="badge badge-accent">Volume USB-C Sweet Spot</span></th>
+            <th><code>CryoCollar Pro</code> (&amp; <code>Studio</code>)<br /><span class="badge badge-success">Flagship Hero Anchor</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Refrigeration Architecture</strong></td>
+            <td>Passive freezer-charged PCM core (zero battery, zero electronics, 0&thinsp;dBA)</td>
+            <td>Active 22&thinsp;W dual flat <code>TEC1-12706</code> + PCM buffer + direct 30&thinsp;W USB-C PD</td>
+            <td>Active 30&thinsp;W dual curved high-COP Bi<sub>2</sub>Te<sub>3</sub> + Cu-foam PCM + 45&thinsp;W USB-C / Magnetic Dock</td>
+          </tr>
+          <tr>
+            <td><strong>PCM Thermal Capacitor</strong></td>
+            <td><strong>78&thinsp;g</strong> +2.5&thinsp;&deg;C bio-ester PCM (16.5&thinsp;kJ) in extruded 6063-T5 star-fin Al (<em>R</em><sub>th</sub> = 0.014&thinsp;K/W)</td>
+            <td><strong>44&thinsp;g</strong> +2.5&thinsp;&deg;C bio-ester PCM (9.3&thinsp;kJ) in flat-sided extruded 6063-T5 star-fin Al (<em>R</em><sub>th</sub> = 0.014&thinsp;K/W)</td>
+            <td><strong>48&thinsp;g</strong> +2.5&thinsp;&deg;C bio-ester PCM (10.2&thinsp;kJ) in 88%-porosity brazed C11000 Cu foam (<em>R</em><sub>th</sub> = 0.0095&thinsp;K/W)</td>
+          </tr>
+          <tr>
+            <td><strong>Sanitary Bore &amp; Removable Auger</strong></td>
+            <td>Drawn 304SS bore + 304SS/Tritan 10-flute auger (0.74&thinsp;mm gap, &epsilon; = 58.2%)</td>
+            <td>Drawn 304SS bore + 304SS/Tritan 10-flute auger (0.74&thinsp;mm gap, &epsilon; = 58.2%)</td>
+            <td>316L-clad Cu bore + electropolished CNC 316L 10-flute auger (0.72&thinsp;mm gap, &epsilon; = 63.9%)</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>Avg Sip Outlet (Pre-Frozen / Docked)</strong></td>
+            <td><strong>10.6&thinsp;&deg;C</strong> (&minus;11.4&thinsp;K drop; Sip #1: 10.3&thinsp;&deg;C &rarr; Sip #18: 10.9&thinsp;&deg;C)</td>
+            <td><strong>10.6&thinsp;&deg;C</strong> (&minus;11.4&thinsp;K drop on USB-C pre-freeze)</td>
+            <td><strong>9.5&thinsp;&deg;C</strong> (&minus;12.5&thinsp;K drop off 45&thinsp;W Magnetic Desk Coaster)</td>
+          </tr>
+          <tr>
+            <td><strong>Avg Sip Outlet (4-Min Battery Pre-Chill)</strong></td>
+            <td>N/A (re-freezes in home freezer)</td>
+            <td><strong>12.7&thinsp;&deg;C</strong> avg (<strong>10.7&thinsp;&deg;C</strong> first sip, &minus;9.3&thinsp;K avg drop)</td>
+            <td><strong>10.4&thinsp;&deg;C</strong> avg (<strong>9.6&thinsp;&deg;C</strong> first sip, &minus;11.6&thinsp;K avg drop)</td>
+          </tr>
+          <tr>
+            <td><strong>Battery &amp; Untethered Endurance</strong></td>
+            <td>None &mdash; chills <strong>1 full 355&thinsp;mL can</strong> per freezer charge</td>
+            <td>1&times; 21700 (<strong>18.5&thinsp;Wh</strong>, 5,000&thinsp;mAh) &rarr; <strong>5.5 cans</strong> (USB pre-frozen) / <strong>3.6 cans</strong> (portable) / &infin; on USB-C</td>
+            <td>2S 18650 low-CG skirt (<strong>27.4&thinsp;Wh</strong>) &rarr; <strong>6.0 cans</strong> (docked start) / <strong>3.9 cans</strong> (portable) / &infin; on Coaster</td>
+          </tr>
+          <tr>
+            <td><strong>Oral Suction &amp; Total Dry Mass</strong></td>
+            <td><strong>3.89&thinsp;kPa</strong> &middot; <strong>194&thinsp;g</strong></td>
+            <td><strong>3.89&thinsp;kPa</strong> &middot; <strong>254&thinsp;g</strong> (matte UV PC-ABS shell)</td>
+            <td><strong>4.02&thinsp;kPa</strong> &middot; <strong>307&thinsp;g</strong> (CNC space-gray Al + 360&deg; cyan LED ring)</td>
+          </tr>
+          <tr>
+            <td><strong>Ex-Works BOM / Landed COGS (5k MOQ)</strong></td>
+            <td><strong>$11.80 BOM</strong> / $14.20 landed</td>
+            <td><strong>$29.80 BOM</strong> / $34.10 landed</td>
+            <td><strong>$54.50 Pod BOM</strong> ($59.80 landed) &middot; <strong>$61.30 Studio BOM</strong> ($67.40 landed)</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>Kickstarter Pledge / Retail MSRP</strong></td>
+            <td><strong>$29 SEB</strong> / <strong>$35 KS</strong> ($49 MSRP)</td>
+            <td><strong>$59 SEB</strong> / <strong>$69 EB</strong> / <strong>$79 KS</strong> ($99 MSRP)</td>
+            <td>Pod: <strong>$99 SEB / $109 EB / $119 KS</strong> ($159 MSRP)<br />Studio: <strong>$129 EA / $139 KS</strong> ($189 MSRP)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Expandable Deep-Dive: Teardown Knolling Flatlay + Line-Item BOM + $68,500 Tooling/Cert Budget -->
+  <details class="deep-dive">
+    <summary>
+      <span>Deep-Dive 10A &mdash; Hardware Teardown Flatlay, Line-Item Costed BOM (@ 5,000-Unit MOQ) &amp; $68,500 DFM Tooling / Certification Budget</span>
+    </summary>
+    <div class="deep-dive-body">
+      <figure class="figure-card" style="margin-top: 0.25rem;">
+        <img src="{{IMG_KS_EXPLODED}}" alt="CryoCollar Hardware BOM Teardown Flatlay" />
+        <figcaption>
+          <strong>DFM Teardown &amp; Subsystem Knolling Flatlay:</strong> Exploded subsystem comparison showing the removable 10-flute helical auger, sanitary stainless inner bore, hermetically sealed bio-ester PCM thermal capacitor, dual Peltier thermoelectric modules, radial fin heat sink + centrifugal micro-blower, high-drain Li-Ion cells, USB-C PD BMS, and stepped elastomer container collar.
+        </figcaption>
+      </figure>
+
+      <h4>Table 10A &mdash; Complete Line-Item Costed Factory BOM &amp; Landed COGS (@ 5,000-Unit MOQ)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subsystem / BOM Line Item</th>
+              <th>Engineering &amp; DFM Specification Notes</th>
+              <th class="num">Pure</th>
+              <th class="num">Lite</th>
+              <th class="num">Pro Pod</th>
+              <th class="num">Pro Studio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. PCM Conduction Matrix &amp; Core</strong></td>
+              <td>Pure: 78&thinsp;g PCM + extruded 6063-T5 star-fin ($2.25 Al + $1.65 PCM) &middot; Lite: $2.10 flat-sided 6063-T5 star-fin + $1.15 44&thinsp;g PCM &middot; Pro: vacuum-brazed C11000 Cu-foam + 48&thinsp;g PCM ($11.50)</td>
+              <td class="num">$3.90</td>
+              <td class="num">$3.25</td>
+              <td class="num">$11.50</td>
+              <td class="num">$11.50</td>
+            </tr>
+            <tr>
+              <td><strong>2. Active TEC &amp; Fin-Blower Engine</strong></td>
+              <td>Pure: passive ($0) &middot; Lite: 2&times; flat 30&thinsp;&times;&thinsp;30&thinsp;mm <code>TEC1-12706</code> ($4.30) + Al pin-fins &amp; 1.2&thinsp;W blower ($3.95) &middot; Pro: curved high-COP Bi<sub>2</sub>Te<sub>3</sub> + 360&deg; skived Cu/Al fin-blower ($12.80)</td>
+              <td class="num">$0.00</td>
+              <td class="num">$8.25</td>
+              <td class="num">$12.80</td>
+              <td class="num">$12.80</td>
+            </tr>
+            <tr>
+              <td><strong>3. Removable 10-Flute Auger &amp; Tube</strong></td>
+              <td>Pure/Lite: stamped/molded 304SS/Tritan auger ($2.40) + silicone mouthpiece &amp; 132&thinsp;mm can dip tube ($1.25&ndash;$1.45) &middot; Pro: 5-axis CNC electropolished 316L auger + PEEK dip tube ($7.80)</td>
+              <td class="num">$3.65</td>
+              <td class="num">$3.85</td>
+              <td class="num">$7.80</td>
+              <td class="num">$7.80</td>
+            </tr>
+            <tr>
+              <td><strong>4. Sanitary Inner Bore &amp; FKM Seals</strong></td>
+              <td>Pure/Lite: drawn seamless 304SS tube ($1.80) + dual food-grade O-rings ($0.45&ndash;$0.55) &middot; Pro: hydroformed 0.18&thinsp;mm 316L-clad Cu bore + FKM seals ($5.20)</td>
+              <td class="num">$2.25</td>
+              <td class="num">$2.35</td>
+              <td class="num">$5.20</td>
+              <td class="num">$5.20</td>
+            </tr>
+            <tr>
+              <td><strong>5. Battery Pack, BMS &amp; Control PCB</strong></td>
+              <td>Pure: none ($0) &middot; Lite: 1&times; 21700 18.5&thinsp;Wh cell ($3.60) + 1S buck-boost USB-C BMS ($2.20) + NTC/sip PCB ($1.90) &middot; Pro: 2S 18650 skirt pack + balancer + IMU/360&deg; LED PCB ($9.40)</td>
+              <td class="num">$0.00</td>
+              <td class="num">$7.70</td>
+              <td class="num">$9.40</td>
+              <td class="num">$9.40</td>
+            </tr>
+            <tr>
+              <td><strong>6. Outer Housing &amp; Elastomer Collar</strong></td>
+              <td>Pure: double-wall insulating TPE/PC sleeve ($1.15) &middot; Lite: matte UV PC-ABS shell ($1.90) + rim skirt ($1.10) &middot; Pro: CNC bead-blasted space-gray anodized Al housing + stepped collar ($6.40)</td>
+              <td class="num">$1.15</td>
+              <td class="num">$3.00</td>
+              <td class="num">$6.40</td>
+              <td class="num">$6.40</td>
+            </tr>
+            <tr>
+              <td><strong>7. FATP Assembly, Leak &amp; Burn-In QA</strong></td>
+              <td>Ultrasonic/laser closure, IPX5/IPX6 pressure-decay test, thermal pull-down QC &amp; food-safe wash</td>
+              <td class="num">$0.85</td>
+              <td class="num">$1.40</td>
+              <td class="num">$1.40</td>
+              <td class="num">$1.40</td>
+            </tr>
+            <tr>
+              <td><strong>8. Studio Dock &amp; Multi-Vessel Kit</strong></td>
+              <td>45&thinsp;W Magnetic Pogo-Pin USB-C Desk Coaster ($4.60) + 242&thinsp;mm Longneck Bottle Tube, 3-Spoke Pint Glass Bridge &amp; Pouch ($2.20)</td>
+              <td class="num">$0.00</td>
+              <td class="num">$0.00</td>
+              <td class="num">$0.00</td>
+              <td class="num">$6.80</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>Total Ex-Works Factory BOM (FOB)</strong></td>
+              <td><strong>5,000-unit MOQ tiered supplier contracts (Shenzhen / Dongguan tier-1 appliance CM)</strong></td>
+              <td class="num"><strong>$11.80</strong></td>
+              <td class="num"><strong>$29.80</strong></td>
+              <td class="num"><strong>$54.50</strong></td>
+              <td class="num"><strong>$61.30</strong></td>
+            </tr>
+            <tr>
+              <td><strong>9. Retail Packaging &amp; USB-C Cable</strong></td>
+              <td>FSC molded-pulp insert, color sleeve box, braided USB-C PD cable (active SKUs), quick-start card</td>
+              <td class="num">$1.15</td>
+              <td class="num">$1.85</td>
+              <td class="num">$2.20</td>
+              <td class="num">$2.65</td>
+            </tr>
+            <tr>
+              <td><strong>10. Ocean Freight, UN3481 DG &amp; Duty</strong></td>
+              <td>Consolidated FCL ocean freight, UN3481 Li-Ion hazmat handling, marine insurance &amp; import tariff</td>
+              <td class="num">$1.25</td>
+              <td class="num">$2.45</td>
+              <td class="num">$3.10</td>
+              <td class="num">$3.45</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>Total Landed 3PL Warehouse COGS</strong></td>
+              <td><strong>All-in landed unit cost ready for pick-and-pack fulfillment</strong></td>
+              <td class="num"><strong>$14.20</strong></td>
+              <td class="num"><strong>$34.10</strong></td>
+              <td class="num"><strong>$59.80</strong></td>
+              <td class="num"><strong>$67.40</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Table 10B &mdash; $68,500 DFM Production Tooling, Fixtures &amp; Regulatory Certification Budget</h4>
+      <div class="table-wrap no-unit-convert">
+        <table>
+          <thead>
+            <tr>
+              <th>NRE Category</th>
+              <th>Tooling / Certification Deliverable</th>
+              <th>Shared Across SKUs</th>
+              <th>Lead Time</th>
+              <th class="num">Budget ($)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Extrusion Tooling</strong></td>
+              <td>Custom 6063-T5 hollow 16-point internal radial star-fin aluminum extrusion mandrel &amp; die</td>
+              <td><code>Pure</code> &amp; <code>Lite</code></td>
+              <td>3 weeks</td>
+              <td class="num">$4,200</td>
+            </tr>
+            <tr>
+              <td><strong>Plastic Injection Molds</strong></td>
+              <td>2-cavity hardened NAK80 steel mold for matte UV PC-ABS housing, top cap &amp; vent grille</td>
+              <td><code>Lite</code> (&amp; <code>Pure</code> sleeve)</td>
+              <td>6 weeks</td>
+              <td class="num">$14,500</td>
+            </tr>
+            <tr>
+              <td><strong>Auger Overmold &amp; Stamp</strong></td>
+              <td>Food-grade Eastman Tritan&trade; / 304SS 10-flute helical auger injection mold &amp; stamping die</td>
+              <td><code>Pure</code> &amp; <code>Lite</code></td>
+              <td>6 weeks</td>
+              <td class="num">$11,800</td>
+            </tr>
+            <tr>
+              <td><strong>LSR Silicone Molds</strong></td>
+              <td>Platinum-cured LSR molds: 90&deg; twist mouthpiece, universal can/bottle skirt &amp; 3-spoke glass bridge</td>
+              <td>All 3 SKUs</td>
+              <td>5 weeks</td>
+              <td class="num">$9,500</td>
+            </tr>
+            <tr>
+              <td><strong>Coaster &amp; CNC Fixtures</strong></td>
+              <td>Magnetic pogo-pin Desk Coaster housing mold + 5-axis CNC workholding &amp; anodizing racks</td>
+              <td><code>Pro</code> &amp; <code>Pro Studio</code></td>
+              <td>5 weeks</td>
+              <td class="num">$8,500</td>
+            </tr>
+            <tr>
+              <td><strong>FATP Factory Test Jigs</strong></td>
+              <td>Automated bio-ester PCM vacuum-dosing station, laser-weld fixture &amp; IPX6 air-decay tester</td>
+              <td>All 3 SKUs</td>
+              <td>4 weeks</td>
+              <td class="num">$6,200</td>
+            </tr>
+            <tr>
+              <td><strong>Battery &amp; Transport Certs</strong></td>
+              <td>UN38.3 lithium transport testing, IEC 62133 / UL 2056 cell-pack safety &amp; air/sea MSDS</td>
+              <td><code>Lite</code> (21700) &amp; <code>Pro</code> (2S)</td>
+              <td>5 weeks</td>
+              <td class="num">$5,400</td>
+            </tr>
+            <tr>
+              <td><strong>EMC &amp; Electrical Safety</strong></td>
+              <td>FCC Part 15B unintentional radiator, CE EMC/RoHS/REACH &amp; USB-C PD 3.0 compliance lab audit</td>
+              <td><code>Lite</code>, <code>Pro</code> &amp; Coaster</td>
+              <td>4 weeks</td>
+              <td class="num">$4,600</td>
+            </tr>
+            <tr>
+              <td><strong>Food-Contact Lab Certs</strong></td>
+              <td>FDA 21 CFR 177 / NSF-51 &amp; EU LFGB migration/extractables testing (316L, 304SS, Tritan, LSR, PEEK)</td>
+              <td>All 3 SKUs</td>
+              <td>3 weeks</td>
+              <td class="num">$3,800</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>Total Program NRE</strong></td>
+              <td><strong>$54,700 DFM Hard Tooling/Fixtures + $13,800 Third-Party Safety &amp; Food-Contact Certifications</strong></td>
+              <td><strong>Full Lineup Ready</strong></td>
+              <td><strong>8 wks parallel</strong></td>
+              <td class="num"><strong>$68,500</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ====================================================================== -->
+<!-- SECTION 11: PRICING STRATEGY, 7-TIER LADDER & INTERACTIVE ECONOMICS    -->
+<!-- ====================================================================== -->
+<section id="cf-economics" class="section">
+  <div class="section-header">
+    <span class="section-eyebrow">Section 11 &middot; Pricing Psychology &amp; Kickstarter Unit Economics</span>
+    <h2>Sweet-Spot Pricing Ladder, Stretch Goals &amp; Interactive Break-Even Model</h2>
+    <p class="section-lead">
+      Our 7-tier reward architecture applies classic hardware price anchoring: <code>CryoStraw Pure</code> ($29) converts cold-traffic impulse skeptics, <code>CryoCollar Lite</code> ($59&ndash;$79) captures the high-volume sub-$75 gadget sweet spot, and the <strong><code>CryoCollar Pro Studio Bundle</code> ($129&ndash;$139)</strong> drives peak dollar contribution—adding <strong>+$20 to +$30 in pledge revenue</strong> for just <strong>+$7.60 in landed accessory COGS</strong>.
+    </p>
+  </div>
+
+  <!-- Why $50k Public Goal vs $112k Production Gate Callout -->
+  <div class="callout info no-unit-convert">
+    <div class="callout-title">Financial Discipline: Why a $50,000 Public Goal Paired with a $112,000 Internal Production Gate?</div>
+    <p>
+      Kickstarter&rsquo;s discovery algorithm ranks campaigns heavily by <strong>time-to-100%-funded</strong>. Publishing a $50,000 goal lets our $1 VIP deposit cohort push the bar past 100% within 2 hours of launch—unlocking organic category ranking. Internally, our <strong>Minimum Viable Production Gate is $112,000 (~1,080 backers)</strong>, which covers 100% of unit manufacturing COGS, 8.5% platform/payment fees, 3PL subsidies, and the $32.5k T0 hard-tooling deposit (with the remaining $36.0k of our $68.5k total NRE recovered across our 5,000-unit MOQ in InDemand), while <strong>~$240k&ndash;$265k (~2,300&ndash;2,500 backers)</strong> recovers 100% of the $68,500 NRE inside the 30-day sprint alone.
+    </p>
+  </div>
+
+  <!-- 7-Tier Kickstarter Reward Ladder -->
+  <h3>Complete 7-Tier Kickstarter Reward Ladder</h3>
+  <div class="tier-grid">
+    <!-- Tier 1: $1 VIP -->
+    <div class="tier-card no-unit-convert">
+      <div>
+        <div class="card-header" style="margin-bottom: 0.35rem;">
+          <span class="badge">Tier 01 &middot; Pre-Launch</span>
+          <span class="badge badge-accent">VIP Lock</span>
+        </div>
+        <h4>$1 VIP Super-Early-Bird Pass</h4>
+        <div class="cf-tier-price-row">
+          <span class="cf-tier-price">$1</span>
+          <span style="font-size: 0.8rem; color: var(--success); font-weight: 650;">Locks up to $60 off + $9 Bonus</span>
+        </div>
+        <div class="cf-tier-tiers">Pre-Launch Reservation (Refundable)</div>
+        <ul class="cf-tier-list">
+          <li>Guarantees Day-1 Super Early Bird tier availability for 48 hours</li>
+          <li><strong>Free Bonus:</strong> Spare platinum-silicone angled mouthpiece ($9 MSRP) added to survey</li>
+          <li>VIP private Discord/update access during EVT bench testing</li>
+        </ul>
+      </div>
+      <div class="cf-tier-footer">
+        <span>Target: 2,200+ VIPs</span>
+        <span>~30% Day-1 Conv.</span>
+      </div>
+    </div>
+
+    <!-- Tier 2: CryoStraw Pure -->
+    <div class="tier-card">
+      <div>
+        <div class="card-header" style="margin-bottom: 0.35rem;">
+          <span class="badge">Tier 02 &middot; Impulse Entry</span>
+          <span class="badge badge-success">Save up to 41%</span>
+        </div>
+        <h4><code>CryoStraw Pure</code> (Passive Core)</h4>
+        <div class="cf-tier-price-row no-unit-convert">
+          <span class="cf-tier-price">$29</span>
+          <span class="cf-tier-msrp">$49 MSRP</span>
+        </div>
+        <div class="cf-tier-tiers no-unit-convert">SEB: $29 (300 cap) &middot; KS Special: $35</div>
+        <ul class="cf-tier-list">
+          <li>194&thinsp;g passive freezer-charged pod (78&thinsp;g +2.5&thinsp;&deg;C bio-ester PCM, zero electronics)</li>
+          <li>Chills 1 full 355&thinsp;mL warm drink to <strong>10.6&thinsp;&deg;C</strong> avg with zero ice dilution</li>
+          <li>Pull-apart 10-flute dishwasher-safe auger + 132&thinsp;mm can/tumbler dip tube</li>
+        </ul>
+      </div>
+      <div class="cf-tier-footer no-unit-convert">
+        <span>Landed COGS: $14.20</span>
+        <span>Net Contrib: +$10.13&ndash;$15.62</span>
+      </div>
+    </div>
+
+    <!-- Tier 3: CryoCollar Lite -->
+    <div class="tier-card">
+      <div>
+        <div class="card-header" style="margin-bottom: 0.35rem;">
+          <span class="badge badge-accent">Tier 03 &middot; Volume Sweet Spot</span>
+          <span class="badge badge-success">Save up to 40%</span>
+        </div>
+        <h4><code>CryoCollar Lite</code> (30W USB-C)</h4>
+        <div class="cf-tier-price-row no-unit-convert">
+          <span class="cf-tier-price">$59</span>
+          <span class="cf-tier-msrp">$99 MSRP</span>
+        </div>
+        <div class="cf-tier-tiers no-unit-convert">SEB: $59 (400) &middot; EB: $69 (600) &middot; KS: $79</div>
+        <ul class="cf-tier-list">
+          <li>254&thinsp;g active USB-C rechargeable chiller (22&thinsp;W dual TEC, 44&thinsp;g star-fin Al PCM, 18.5&thinsp;Wh 21700)</li>
+          <li><strong>10.6&thinsp;&deg;C</strong> avg USB pre-frozen (5.5 cans) / <strong>12.7&thinsp;&deg;C</strong> portable (3.6 cans)</li>
+          <li>Includes 132&thinsp;mm can dip tube + braided USB-C PD charging cable</li>
+        </ul>
+      </div>
+      <div class="cf-tier-footer no-unit-convert">
+        <span>Landed COGS: $34.10</span>
+        <span>Net Contrib: +$16.78&ndash;$35.08</span>
+      </div>
+    </div>
+
+    <!-- Tier 4: CryoCollar Pro -->
+    <div class="tier-card">
+      <div>
+        <div class="card-header" style="margin-bottom: 0.35rem;">
+          <span class="badge">Tier 04 &middot; Flagship Pod</span>
+          <span class="badge badge-success">Save up to 38%</span>
+        </div>
+        <h4><code>CryoCollar Pro</code> (Cu-Foam CNC)</h4>
+        <div class="cf-tier-price-row no-unit-convert">
+          <span class="cf-tier-price">$99</span>
+          <span class="cf-tier-msrp">$159 MSRP</span>
+        </div>
+        <div class="cf-tier-tiers no-unit-convert">SEB: $99 (350) &middot; EB: $109 (500) &middot; KS: $119</div>
+        <ul class="cf-tier-list">
+          <li>307&thinsp;g CNC anodized space-gray Al pod, brazed Cu-foam 48&thinsp;g PCM, 30&thinsp;W Bi<sub>2</sub>Te<sub>3</sub>, 27.4&thinsp;Wh low-CG skirt</li>
+          <li>Electropolished 316L 10-flute auger (<strong>10.4&thinsp;&deg;C</strong> portable / <strong>9.5&thinsp;&deg;C</strong> USB-C pre-frozen)</li>
+          <li>360&deg; cyan LED frost ring, IPX6 washdown body, can dip tube + 100&thinsp;W braided USB-C cable</li>
+        </ul>
+      </div>
+      <div class="cf-tier-footer no-unit-convert">
+        <span>Landed COGS: $59.80</span>
+        <span>Net Contrib: +$27.38&ndash;$45.68</span>
+      </div>
+    </div>
+
+    <!-- Tier 5: CryoCollar Pro Studio Bundle (FEATURED HERO) -->
+    <div class="tier-card featured">
+      <div>
+        <div class="card-header" style="margin-bottom: 0.35rem;">
+          <span class="badge badge-accent">Tier 05 &middot; Most Popular Hero</span>
+          <span class="badge badge-success">Save $60 (32%)</span>
+        </div>
+        <h4><code>CryoCollar Pro Studio Bundle</code></h4>
+        <div class="cf-tier-price-row no-unit-convert">
+          <span class="cf-tier-price">$129</span>
+          <span class="cf-tier-msrp">$189 MSRP</span>
+        </div>
+        <div class="cf-tier-tiers no-unit-convert">Early Adopter: $129 (600) &middot; KS Bundle: $139</div>
+        <ul class="cf-tier-list">
+          <li>Everything in <code>CryoCollar Pro</code> + <strong>45&thinsp;W Magnetic Pogo-Pin USB-C Desk Coaster</strong> (0&thinsp;s wait, <strong>9.5&thinsp;&deg;C</strong> sips, 6.0 cans untethered)</li>
+          <li><strong>242&thinsp;mm Longneck Bottle Dip Tube</strong> + <strong>3-Spoke Pint Glass Rim Bridge</strong></li>
+          <li>Microfiber travel pouch + priority batch #1 fulfillment</li>
+        </ul>
+      </div>
+      <div class="cf-tier-footer no-unit-convert">
+        <span>Landed COGS: $67.40</span>
+        <span><strong>Net Contrib: +$46.93&ndash;$56.08</strong></span>
+      </div>
+    </div>
+
+    <!-- Tier 6: Duo Pack -->
+    <div class="tier-card">
+      <div>
+        <div class="card-header" style="margin-bottom: 0.35rem;">
+          <span class="badge">Tier 06 &middot; Partner / Couple</span>
+          <span class="badge badge-success">$99.50 / Pod (Save 37%)</span>
+        </div>
+        <h4><code>CryoCollar Pro</code> Duo Pack (2&times;)</h4>
+        <div class="cf-tier-price-row no-unit-convert">
+          <span class="cf-tier-price">$199</span>
+          <span class="cf-tier-msrp">$318 MSRP</span>
+        </div>
+        <div class="cf-tier-tiers no-unit-convert">Kickstarter Duo Bundle ($119 Savings)</div>
+        <ul class="cf-tier-list">
+          <li><strong>2&times; Complete <code>CryoCollar Pro</code> Pods</strong> (307&thinsp;g CNC Al + Cu-foam core)</li>
+          <li><strong>2&times; 132&thinsp;mm Can Tubes + 2&times; 242&thinsp;mm Longneck Bottle Tubes + 2&times; Glass Bridges</strong></li>
+          <li>Mix-and-match unlocked anodized colorways in post-campaign survey</li>
+        </ul>
+      </div>
+      <div class="cf-tier-footer no-unit-convert">
+        <span>Landed COGS: $116.40</span>
+        <span>Net Contrib: +$60.48 (30.4%)</span>
+      </div>
+    </div>
+
+    <!-- Tier 7: Party 4-Pack -->
+    <div class="tier-card">
+      <div>
+        <div class="card-header" style="margin-bottom: 0.35rem;">
+          <span class="badge">Tier 07 &middot; Patio &amp; Office</span>
+          <span class="badge badge-success">$89.75 / Pod (Save 47%)</span>
+        </div>
+        <h4><code>CryoCollar Pro</code> Party 4-Pack</h4>
+        <div class="cf-tier-price-row no-unit-convert">
+          <span class="cf-tier-price">$359</span>
+          <span class="cf-tier-msrp">$672 MSRP</span>
+        </div>
+        <div class="cf-tier-tiers no-unit-convert">Host / Studio 4-Pack ($313 Savings)</div>
+        <ul class="cf-tier-list">
+          <li><strong>4&times; Complete <code>CryoCollar Pro</code> Pods</strong> + <strong>2&times; 45&thinsp;W Magnetic USB-C Desk Coasters</strong></li>
+          <li>4&times; Can Dip Tubes, 4&times; Longneck Bottle Tubes &amp; 4&times; Pint Glass Rim Bridges</li>
+          <li>Consolidated single-carton 3PL fulfillment saves ~40% on per-unit shipping</li>
+        </ul>
+      </div>
+      <div class="cf-tier-footer no-unit-convert">
+        <span>Landed COGS: $244.80</span>
+        <span>Net Contrib: +$75.88 (21.1%)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 Margin-Safe Stretch Goals -->
+  <h3>Three Margin-Safe, Zero-Scope-Creep Stretch Goals</h3>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-accent">$150k Unlock</span>
+        <h4>Glacier Silver &amp; Raw Copper Finishes</h4>
+      </div>
+      <p>
+        Unlocks two additional finishes alongside Space Gray: <strong>Glacier Clear-Anodized Silver</strong> and <strong>Brushed Copper-Tint Anodized</strong> on <code>Pro</code> (plus matching Arctic White &amp; Slate masterbatch on <code>Lite</code>). Zero new mold steel required—purely anodizing bath/resin split above 1,500-unit MOQ.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-accent">$300k Unlock</span>
+        <h4>Molded Ballistic EVA Travel Case</h4>
+      </div>
+      <p>
+        Custom compression-molded dual-compartment ballistic nylon EVA hardshell case (holds pod, both dip tubes, and USB-C cable hygienically in backpacks). Added free to all <code>Pro Studio</code>, <code>Duo</code>, and <code>Party 4-Pack</code> pledges ($1.85 BOM offset by 3,000-unit supplier tier discount).
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="badge badge-accent">$500k Unlock</span>
+        <h4>Tumbler &amp; Cocktail Shorty Kit</h4>
+      </div>
+      <p>
+        Includes a stubby <strong>88&thinsp;mm rocks/cocktail dip tube</strong> (for neat cold brew, whiskey highballs &amp; lowball glasses) plus a universal silicone straw-hole grommet for 30&ndash;40 oz insulated tumblers—included free for every hardware backer (+$0.95 BOM).
+      </p>
+    </div>
+  </div>
+
+  <!-- Per-Tier Unit Economics Waterfall Table -->
+  <div class="card no-unit-convert">
+    <div class="card-header">
+      <h3>Per-Tier Unit Economics Waterfall (Pledge &rarr; Net Contribution Margin)</h3>
+      <span class="badge">Base Postage Collected in Survey &middot; Creator 3PL Handling Subsidy Included</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Reward Tier &amp; Price Tranche</th>
+            <th class="num">Pledge ($)</th>
+            <th class="num">5.0% KS + 3.5% Stripe</th>
+            <th class="num">Landed COGS</th>
+            <th class="num">3PL Pick/Pack Subsidy</th>
+            <th class="num">Net Contribution ($)</th>
+            <th class="num">Contrib. Margin (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CryoStraw Pure &mdash; Super Early Bird</strong></td>
+            <td class="num">$29.00</td>
+            <td class="num">&minus;$2.47</td>
+            <td class="num">&minus;$14.20</td>
+            <td class="num">&minus;$2.20</td>
+            <td class="num"><strong>+$10.13</strong></td>
+            <td class="num">34.9%</td>
+          </tr>
+          <tr>
+            <td><strong>CryoStraw Pure &mdash; Kickstarter Special</strong></td>
+            <td class="num">$35.00</td>
+            <td class="num">&minus;$2.98</td>
+            <td class="num">&minus;$14.20</td>
+            <td class="num">&minus;$2.20</td>
+            <td class="num"><strong>+$15.62</strong></td>
+            <td class="num">44.6%</td>
+          </tr>
+          <tr>
+            <td><strong>CryoCollar Lite &mdash; Super Early Bird</strong></td>
+            <td class="num">$59.00</td>
+            <td class="num">&minus;$5.02</td>
+            <td class="num">&minus;$34.10</td>
+            <td class="num">&minus;$3.10</td>
+            <td class="num"><strong>+$16.78</strong></td>
+            <td class="num">28.4%</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>CryoCollar Lite &mdash; Early Bird (Volume Core)</strong></td>
+            <td class="num"><strong>$69.00</strong></td>
+            <td class="num">&minus;$5.87</td>
+            <td class="num">&minus;$34.10</td>
+            <td class="num">&minus;$3.10</td>
+            <td class="num"><strong>+$25.93</strong></td>
+            <td class="num"><strong>37.6%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>CryoCollar Lite &mdash; Kickstarter Special</strong></td>
+            <td class="num">$79.00</td>
+            <td class="num">&minus;$6.72</td>
+            <td class="num">&minus;$34.10</td>
+            <td class="num">&minus;$3.10</td>
+            <td class="num"><strong>+$35.08</strong></td>
+            <td class="num">44.4%</td>
+          </tr>
+          <tr>
+            <td><strong>CryoCollar Pro &mdash; Super Early Bird</strong></td>
+            <td class="num">$99.00</td>
+            <td class="num">&minus;$8.42</td>
+            <td class="num">&minus;$59.80</td>
+            <td class="num">&minus;$3.40</td>
+            <td class="num"><strong>+$27.38</strong></td>
+            <td class="num">27.7%</td>
+          </tr>
+          <tr>
+            <td><strong>CryoCollar Pro &mdash; Early Bird</strong></td>
+            <td class="num">$109.00</td>
+            <td class="num">&minus;$9.27</td>
+            <td class="num">&minus;$59.80</td>
+            <td class="num">&minus;$3.40</td>
+            <td class="num"><strong>+$36.53</strong></td>
+            <td class="num">33.5%</td>
+          </tr>
+          <tr>
+            <td><strong>CryoCollar Pro &mdash; Kickstarter Special</strong></td>
+            <td class="num">$119.00</td>
+            <td class="num">&minus;$10.12</td>
+            <td class="num">&minus;$59.80</td>
+            <td class="num">&minus;$3.40</td>
+            <td class="num"><strong>+$45.68</strong></td>
+            <td class="num">38.4%</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>Pro Studio Bundle &mdash; Early Adopter (Hero Anchor)</strong></td>
+            <td class="num"><strong>$129.00</strong></td>
+            <td class="num">&minus;$10.97</td>
+            <td class="num">&minus;$67.40</td>
+            <td class="num">&minus;$3.70</td>
+            <td class="num"><strong>+$46.93</strong></td>
+            <td class="num"><strong>36.4%</strong></td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>Pro Studio Bundle &mdash; Kickstarter Bundle</strong></td>
+            <td class="num"><strong>$139.00</strong></td>
+            <td class="num">&minus;$11.82</td>
+            <td class="num">&minus;$67.40</td>
+            <td class="num">&minus;$3.70</td>
+            <td class="num"><strong>+$56.08</strong></td>
+            <td class="num"><strong>40.3%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>CryoCollar Pro &mdash; Duo Pack (2&times; Pods)</strong></td>
+            <td class="num">$199.00</td>
+            <td class="num">&minus;$16.92</td>
+            <td class="num">&minus;$116.40</td>
+            <td class="num">&minus;$5.20</td>
+            <td class="num"><strong>+$60.48</strong></td>
+            <td class="num">30.4%</td>
+          </tr>
+          <tr>
+            <td><strong>CryoCollar Pro &mdash; Party 4-Pack (4&times; Pods + 2&times; Docks)</strong></td>
+            <td class="num">$359.00</td>
+            <td class="num">&minus;$30.52</td>
+            <td class="num">&minus;$244.80</td>
+            <td class="num">&minus;$7.80</td>
+            <td class="num"><strong>+$75.88</strong></td>
+            <td class="num">21.1%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- INTERACTIVE CROWDFUNDING CAMPAIGN ECONOMICS & BREAK-EVEN CALCULATOR  -->
+  <!-- ==================================================================== -->
+  <div class="cf-calc-shell no-unit-convert" id="cfEconCalc">
+    <div class="cf-calc-head">
+      <div>
+        <span class="section-eyebrow" style="margin-bottom: 0.25rem;">Interactive Financial Model</span>
+        <h3 style="margin-bottom: 0.25rem;">Kickstarter Campaign P&amp;L &amp; NRE Break-Even Simulator</h3>
+        <p style="font-size: 0.86rem; margin-bottom: 0;">
+          Sweep total backer volume, SKU mix (<code>Lite/Pure</code> vs. <code>Pro/Studio</code>), and paid ad spend % to stress-test Gross Funding, 8.5% KS/Stripe fees, Landed COGS, $68,500 Tooling/Certs recovery, and exact Break-Even Backer Count.
+        </p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+        <span class="badge badge-accent" id="cfCalcGoalBadge">544% of $50k Public Goal</span>
+        <span class="badge badge-success" id="cfCalcGateBadge">Clears $112k Gate &amp; $68.5k Full NRE</span>
+      </div>
+    </div>
+
+    <!-- Scenario Presets -->
+    <div class="cf-calc-presets" role="group" aria-label="Campaign financial presets">
+      <span class="cf-subnav-label">Scenario Presets:</span>
+      <button type="button" class="cf-preset-btn" data-backers="500" data-mix="55" data-ads="6" data-addons="0">Public Goal ($50k Sprint)</button>
+      <button type="button" class="cf-preset-btn" data-backers="1080" data-mix="57" data-ads="7" data-addons="0">$112k Production Gate</button>
+      <button type="button" class="cf-preset-btn active" data-backers="2800" data-mix="58" data-ads="10" data-addons="0">Base Target (2,800 Backers)</button>
+      <button type="button" class="cf-preset-btn" data-backers="6000" data-mix="62" data-ads="14" data-addons="1">Breakout Hit (6,000 Backers)</button>
+    </div>
+
+    <div class="cf-calc-layout">
+      <!-- Left Column: Sliders -->
+      <div class="cf-calc-controls">
+        <div class="cf-slider-group">
+          <div class="cf-slider-row">
+            <label class="cf-slider-label" for="cfSliderBackers">Total Hardware Backers</label>
+            <span class="cf-slider-val" id="cfValBackers">2,800 backers</span>
+          </div>
+          <input type="range" class="cf-range" id="cfSliderBackers" min="300" max="10000" step="50" value="2800" />
+          <div class="cf-slider-sub" id="cfSubUnits">3,108 total hardware pods shipped across single &amp; multi-pack tiers</div>
+        </div>
+
+        <div class="cf-slider-group">
+          <div class="cf-slider-row">
+            <label class="cf-slider-label" for="cfSliderMix">Flagship Pro / Studio Mix</label>
+            <span class="cf-slider-val" id="cfValMix">58% Pro &middot; 42% Lite/Pure</span>
+          </div>
+          <input type="range" class="cf-range" id="cfSliderMix" min="15" max="85" step="1" value="58" />
+          <div class="cf-slider-sub" id="cfSubMix">Blended Revenue/Backer: $105.50 &middot; 58% Pro/Studio, 33% Lite, 9% Pure</div>
+        </div>
+
+        <div class="cf-slider-group">
+          <div class="cf-slider-row">
+            <label class="cf-slider-label" for="cfSliderAds">Paid Ad Spend (% of Gross)</label>
+            <span class="cf-slider-val" id="cfValAds">10% (10.0&times; Blended ROAS)</span>
+          </div>
+          <input type="range" class="cf-range" id="cfSliderAds" min="0" max="30" step="1" value="10" />
+          <div class="cf-slider-sub">Blends paid Meta/YouTube acquisition with 0%-fee organic KS &amp; $1 VIP conversions</div>
+        </div>
+
+        <label class="cf-addon-toggle" for="cfCheckAddons">
+          <input type="checkbox" id="cfCheckAddons" />
+          <span><strong>Include +12% BackerKit Survey Add-Ons</strong> (extra bottle dip tubes, magnetic desk coasters &amp; mouthpieces at 58% net margin after Stripe fee)</span>
+        </label>
+      </div>
+
+      <!-- Right Column: Live Readouts & Revenue Stack -->
+      <div>
+        <div class="cf-out-kpis">
+          <div class="cf-out-tile">
+            <div class="cf-out-label">Gross Campaign Funding</div>
+            <div class="cf-out-val" id="cfOutGross">$262,625</div>
+            <div class="cf-out-sub" id="cfOutGrossSub">AOV $105.05 / backer</div>
+          </div>
+
+          <div class="cf-out-tile">
+            <div class="cf-out-label">KS (5%) + Stripe (3.5%) Fees</div>
+            <div class="cf-out-val" id="cfOutFees">$22,323</div>
+            <div class="cf-out-sub">8.5% combined platform &amp; card processing</div>
+          </div>
+
+          <div class="cf-out-tile">
+            <div class="cf-out-label">Manufacturing COGS + 3PL</div>
+            <div class="cf-out-val" id="cfOutCogs">$145,512</div>
+            <div class="cf-out-sub" id="cfOutCogsSub">Landed factory COGS + 3PL pick/pack</div>
+          </div>
+
+          <div class="cf-out-tile">
+            <div class="cf-out-label">Paid Marketing / Ad Spend</div>
+            <div class="cf-out-val" id="cfOutAds">$31,515</div>
+            <div class="cf-out-sub" id="cfOutAdsSub">$12.61 CAC per converted backer</div>
+          </div>
+
+          <div class="cf-out-tile">
+            <div class="cf-out-label">$68.5k Tooling/Certs Coverage</div>
+            <div class="cf-out-val positive" id="cfOutNre">100.0% Covered</div>
+            <div class="cf-out-sub" id="cfOutNreSub">$63,275 pre-NRE contribution vs. $68,500</div>
+          </div>
+
+          <div class="cf-out-tile">
+            <div class="cf-out-label">Net Campaign Profit</div>
+            <div class="cf-out-val" id="cfOutProfit">+$0</div>
+            <div class="cf-out-sub" id="cfOutProfitSub">After 100% of $68,500 NRE deducted</div>
+          </div>
+        </div>
+
+        <!-- Stacked Revenue Allocation Bar -->
+        <div class="cf-bar-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem;">
+            <strong style="font-size: 0.86rem;">Where Every Campaign Dollar Goes</strong>
+            <span style="font-family: var(--font-mono); font-size: 0.79rem; color: var(--text);" id="cfBreakEvenReadout">
+              Full-$68.5k Break-Even: <strong>2,707 backers</strong> ($284,370 gross)
+            </span>
+          </div>
+
+          <div class="cf-stack-bar" aria-hidden="true">
+            <div class="cf-seg cf-seg-fees" id="cfSegFees" style="width: 8.5%;" title="Platform &amp; Payment Fees"></div>
+            <div class="cf-seg cf-seg-cogs" id="cfSegCogs" style="width: 55.4%;" title="Landed COGS &amp; 3PL"></div>
+            <div class="cf-seg cf-seg-ads" id="cfSegAds" style="width: 12.0%;" title="Paid Ad Spend"></div>
+            <div class="cf-seg cf-seg-nre" id="cfSegNre" style="width: 24.1%;" title="$68.5k Tooling &amp; Certs NRE"></div>
+            <div class="cf-seg cf-seg-prof" id="cfSegProf" style="width: 0%;" title="Net Campaign Profit"></div>
+          </div>
+
+          <div class="cf-legend">
+            <span class="cf-leg-item"><span class="cf-dot" style="background:#64748b;"></span>Fees: <strong id="cfLegFees">8.5%</strong></span>
+            <span class="cf-leg-item"><span class="cf-dot" style="background:#0284c7;"></span>COGS+3PL: <strong id="cfLegCogs">55.4%</strong></span>
+            <span class="cf-leg-item"><span class="cf-dot" style="background:#d97706;"></span>Ads: <strong id="cfLegAds">12.0%</strong></span>
+            <span class="cf-leg-item"><span class="cf-dot" style="background:#7c3aed;"></span>$68.5k NRE: <strong id="cfLegNre">24.1%</strong></span>
+            <span class="cf-leg-item"><span class="cf-dot" style="background:#059669;"></span>Net Profit: <strong id="cfLegProf">0.0%</strong></span>
+          </div>
+
+          <!-- Dynamic Milestone & Stretch-Goal Unlock Pills -->
+          <div class="cf-milestones" id="cfMilestones">
+            <span class="badge badge-success" data-thresh="50000">$50k Public Goal</span>
+            <span class="badge badge-success" data-thresh="112000">$112k Production Gate</span>
+            <span class="badge badge-success" data-thresh="150000">$150k Anodized Colors</span>
+            <span class="badge" data-thresh="300000">$300k Molded EVA Case</span>
+            <span class="badge" data-thresh="500000">$500k Cocktail Shorty Kit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var root = document.getElementById('cfEconCalc');
+      if (!root) return;
+
+      var slBackers = document.getElementById('cfSliderBackers');
+      var slMix = document.getElementById('cfSliderMix');
+      var slAds = document.getElementById('cfSliderAds');
+      var chkAddons = document.getElementById('cfCheckAddons');
+      var presetBtns = Array.prototype.slice.call(root.querySelectorAll('.cf-preset-btn'));
+
+      var NRE_TOTAL = 68500;
+      var PUBLIC_GOAL = 50000;
+      var PROD_GATE = 112000;
+
+      /*
+       * Cohort unit economics derived directly from the 7-tier Waterfall Table:
+       * - Flagship Cohort (40% Pro Pod @ $110.50 blended, 48% Pro Studio @ $133.50 blended, 12% Duo/4-Pack @ $239.00 blended):
+       *     AOV = $136.96, Landed COGS = $72.99, 3PL Subsidy = $3.86, Pods/Backer = 1.19
+       * - Budget Cohort (78% CryoCollar Lite @ $70.20 blended, 22% CryoStraw Pure @ $33.20 blended):
+       *     AOV = $62.06, Landed COGS = $29.72, 3PL Subsidy = $2.90, Pods/Backer = 1.00
+       */
+      var FLAGSHIP = { aov: 136.96, cogs: 72.99, ship3pl: 3.86, units: 1.19 };
+      var BUDGET   = { aov: 62.06,  cogs: 29.72, ship3pl: 2.90, units: 1.00 };
+
+      function fmtUSD(n, showPlus) {
+        var abs = Math.round(Math.abs(n));
+        var s = '$' + abs.toLocaleString('en-US');
+        if (n < -0.5) return '\u2212' + s;
+        if (showPlus && n > 0.5) return '+' + s;
+        return s;
+      }
+
+      function computeEconomics() {
+        var backers = parseInt(slBackers.value, 10) || 2500;
+        var pFlag = (parseInt(slMix.value, 10) || 58) / 100;
+        var pBudg = 1 - pFlag;
+        var adPct = (parseInt(slAds.value, 10) || 0) / 100;
+        var withAddons = !!(chkAddons && chkAddons.checked);
+
+        var baseAov = pFlag * FLAGSHIP.aov + pBudg * BUDGET.aov;
+        var baseCogs = pFlag * FLAGSHIP.cogs + pBudg * BUDGET.cogs;
+        var base3pl = pFlag * FLAGSHIP.ship3pl + pBudg * BUDGET.ship3pl;
+        var unitsPerBacker = pFlag * FLAGSHIP.units + pBudg * BUDGET.units;
+
+        // BackerKit post-campaign add-ons: +12% gross lift, 3.5% Stripe only (no 5% KS fee on external survey add-ons) or modeled consistently, 38.5% accessory COGS
+        var addonRev = withAddons ? baseAov * 0.12 : 0;
+        var addonCogs = withAddons ? addonRev * 0.365 : 0;
+        var addonFee = withAddons ? addonRev * 0.055 : 0; // 3.5% Stripe + 2% survey fee
+
+        var effAov = baseAov + addonRev;
+        var gross = backers * effAov;
+
+        var ksStripeFeePerBacker = baseAov * 0.085 + addonFee;
+        var totalFees = backers * ksStripeFeePerBacker;
+
+        var cogs3plPerBacker = baseCogs + base3pl + addonCogs;
+        var totalCogs3pl = backers * cogs3plPerBacker;
+
+        var adSpendPerBacker = baseAov * adPct; // Paid ads acquire initial pledge gross
+        var totalAds = backers * adSpendPerBacker;
+
+        var contribPerBacker = effAov - ksStripeFeePerBacker - cogs3plPerBacker - adSpendPerBacker;
+        var preNreProfit = backers * contribPerBacker;
+        var netProfit = preNreProfit - NRE_TOTAL;
+        var totalUnits = Math.round(backers * unitsPerBacker);
+
+        // Update Slider Labels
+        var litePct = Math.round(pBudg * 78);
+        var purePct = Math.max(0, Math.round(pBudg * 100) - litePct);
+        document.getElementById('cfValBackers').textContent = backers.toLocaleString('en-US') + ' backers';
+        document.getElementById('cfSubUnits').textContent =
+          totalUnits.toLocaleString('en-US') + ' total hardware pods shipped (' +
+          (totalUnits >= 5000 ? '5,000-unit Tier-1 MOQ unlocked' : Math.round((totalUnits / 5000) * 100) + '% of 5,000-unit full-run MOQ') + ')';
+
+        document.getElementById('cfValMix').textContent =
+          Math.round(pFlag * 100) + '% Pro \u00b7 ' + Math.round(pBudg * 100) + '% Lite/Pure';
+        document.getElementById('cfSubMix').textContent =
+          'Blended Revenue/Backer: $' + effAov.toFixed(2) + ' \u00b7 ' +
+          Math.round(pFlag * 100) + '% Pro/Studio, ' + litePct + '% Lite, ' + purePct + '% Pure';
+
+        if (adPct === 0) {
+          document.getElementById('cfValAds').textContent = '0% (100% Organic / VIP)';
+        } else {
+          document.getElementById('cfValAds').textContent =
+            Math.round(adPct * 100) + '% (' + (1 / adPct).toFixed(1) + '\u00d7 Blended ROAS)';
+        }
+
+        // Update KPI Tiles
+        document.getElementById('cfOutGross').textContent = fmtUSD(gross, false);
+        document.getElementById('cfOutGrossSub').textContent =
+          '$' + effAov.toFixed(2) + '/backer' + (withAddons ? ' (incl. survey add-ons)' : ' (pure KS pledge)');
+
+        document.getElementById('cfOutFees').textContent = fmtUSD(totalFees, false);
+        document.getElementById('cfOutCogs').textContent = fmtUSD(totalCogs3pl, false);
+        document.getElementById('cfOutCogsSub').textContent =
+          '$' + cogs3plPerBacker.toFixed(2) + '/backer (' + ((totalCogs3pl / gross) * 100).toFixed(1) + '% of gross)';
+
+        document.getElementById('cfOutAds').textContent = fmtUSD(totalAds, false);
+        document.getElementById('cfOutAdsSub').textContent =
+          adPct > 0 ? ('$' + adSpendPerBacker.toFixed(2) + ' blended CAC / backer') : 'Zero paid ad spend';
+
+        var nreEl = document.getElementById('cfOutNre');
+        var nreCovPct = Math.max(0, (preNreProfit / NRE_TOTAL) * 100);
+        nreEl.classList.remove('positive', 'negative', 'warn');
+        if (nreCovPct >= 100) {
+          nreEl.textContent = '100% Covered';
+          nreEl.classList.add('positive');
+          document.getElementById('cfOutNreSub').textContent =
+            fmtUSD(preNreProfit, false) + ' contribution covers $68,500 NRE';
+        } else if (nreCovPct >= 47) {
+          nreEl.textContent = nreCovPct.toFixed(1) + '% Covered';
+          nreEl.classList.add('warn');
+          document.getElementById('cfOutNreSub').textContent =
+            'Covers $32.5k T0 mold gate; ' + fmtUSD(NRE_TOTAL - preNreProfit, false) + ' amortized to InDemand';
+        } else {
+          nreEl.textContent = nreCovPct.toFixed(1) + '% Covered';
+          nreEl.classList.add('negative');
+          document.getElementById('cfOutNreSub').textContent =
+            fmtUSD(NRE_TOTAL - Math.max(0, preNreProfit), false) + ' NRE shortfall on KS alone';
+        }
+
+        var profEl = document.getElementById('cfOutProfit');
+        profEl.classList.remove('positive', 'negative');
+        profEl.textContent = fmtUSD(netProfit, true);
+        profEl.classList.add(netProfit >= 0 ? 'positive' : 'negative');
+        var netMarginPct = (netProfit / gross) * 100;
+        document.getElementById('cfOutProfitSub').textContent =
+          (netMarginPct >= 0 ? '+' : '\u2212') + Math.abs(netMarginPct).toFixed(1) + '% net margin after $68.5k NRE';
+
+        // Header Badges
+        var goalPct = Math.round((gross / PUBLIC_GOAL) * 100);
+        var goalBadge = document.getElementById('cfCalcGoalBadge');
+        goalBadge.textContent = goalPct.toLocaleString('en-US') + '% of $50k Public Goal';
+        goalBadge.className = 'badge ' + (gross >= PUBLIC_GOAL ? 'badge-accent' : 'badge-danger');
+
+        var gateBadge = document.getElementById('cfCalcGateBadge');
+        if (netProfit >= 0) {
+          gateBadge.textContent = '100% NRE Recovered + Profitable';
+          gateBadge.className = 'badge badge-success';
+        } else if (gross >= PROD_GATE && preNreProfit >= 32500) {
+          gateBadge.textContent = 'Clears $112k Production Gate (InDemand NRE Payback)';
+          gateBadge.className = 'badge badge-warn';
+        } else {
+          gateBadge.textContent = 'Below $112k Production Gate';
+          gateBadge.className = 'badge badge-danger';
+        }
+
+        // Break-Even Backer Count Readout
+        var beEl = document.getElementById('cfBreakEvenReadout');
+        if (contribPerBacker <= 1) {
+          beEl.innerHTML = 'Full-$68.5k Break-Even: <strong style="color:var(--danger);">Unreachable (Ad % exceeds unit margin)</strong>';
+        } else {
+          var beBackers = Math.ceil(NRE_TOTAL / contribPerBacker);
+          var beGross = beBackers * effAov;
+          var gateBackers = Math.max(Math.ceil(PROD_GATE / effAov), Math.ceil(32500 / contribPerBacker));
+          beEl.innerHTML =
+            'Full-$68.5k NRE Break-Even: <strong>' + beBackers.toLocaleString('en-US') + ' backers</strong> (' +
+            fmtUSD(beGross, false) + ') &middot; $112k Gate: <strong>' + gateBackers.toLocaleString('en-US') + '</strong>';
+        }
+
+        // Stacked Horizontal Dollar-Allocation Bar (normalized cleanly to 100% of Gross when profitable, or 100% of Total Outflows when in deficit)
+        var denom = Math.max(gross, totalFees + totalCogs3pl + totalAds + NRE_TOTAL);
+        var wFees = (totalFees / denom) * 100;
+        var wCogs = (totalCogs3pl / denom) * 100;
+        var wAds  = (totalAds / denom) * 100;
+        var wNre  = (NRE_TOTAL / denom) * 100;
+        var wProf = netProfit > 0 ? (netProfit / denom) * 100 : 0;
+
+        document.getElementById('cfSegFees').style.width = wFees.toFixed(2) + '%';
+        document.getElementById('cfSegCogs').style.width = wCogs.toFixed(2) + '%';
+        document.getElementById('cfSegAds').style.width  = wAds.toFixed(2) + '%';
+        document.getElementById('cfSegNre').style.width  = wNre.toFixed(2) + '%';
+        document.getElementById('cfSegProf').style.width = wProf.toFixed(2) + '%';
+
+        document.getElementById('cfLegFees').textContent = ((totalFees / gross) * 100).toFixed(1) + '%';
+        document.getElementById('cfLegCogs').textContent = ((totalCogs3pl / gross) * 100).toFixed(1) + '%';
+        document.getElementById('cfLegAds').textContent  = ((totalAds / gross) * 100).toFixed(1) + '%';
+        document.getElementById('cfLegNre').textContent  = ((NRE_TOTAL / gross) * 100).toFixed(1) + '%';
+        document.getElementById('cfLegProf').textContent =
+          netProfit >= 0 ? ('+' + ((netProfit / gross) * 100).toFixed(1) + '%') : ('\u2212' + (Math.abs(netProfit / gross) * 100).toFixed(1) + '%');
+
+        // Milestone & Stretch-Goal Unlock Badges
+        var pills = root.querySelectorAll('#cfMilestones [data-thresh]');
+        for (var i = 0; i < pills.length; i++) {
+          var t = parseInt(pills[i].getAttribute('data-thresh'), 10);
+          var unlocked = gross >= t;
+          pills[i].className = 'badge ' + (unlocked ? 'badge-success' : '');
+        }
+      }
+
+      function clearPresetActive() {
+        presetBtns.forEach(function (b) { b.classList.remove('active'); });
+      }
+
+      [slBackers, slMix, slAds].forEach(function (el) {
+        el.addEventListener('input', function () {
+          clearPresetActive();
+          computeEconomics();
+        });
+      });
+
+      if (chkAddons) {
+        chkAddons.addEventListener('change', function () {
+          clearPresetActive();
+          computeEconomics();
+        });
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          slBackers.value = btn.getAttribute('data-backers');
+          slMix.value = btn.getAttribute('data-mix');
+          slAds.value = btn.getAttribute('data-ads');
+          if (chkAddons) chkAddons.checked = btn.getAttribute('data-addons') === '1';
+          clearPresetActive();
+          btn.classList.add('active');
+          computeEconomics();
+        });
+      });
+
+      computeEconomics();
+    })();
+  </script>
+</section>

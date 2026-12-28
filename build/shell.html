@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CryoCollar — USB-C Refrigerator Straw Engineering Analysis</title>
-  <meta name="description" content="First-principles thermo-fluid physics, interactive simulator, industrial design, and Rev 1.0 engineering specification for a USB-C refrigerator straw." />
+  <title>CryoCollar — USB-C Refrigerator Straw Engineering Analysis &amp; Kickstarter Launch Kit</title>
+  <meta name="description" content="Part I: First-principles thermo-fluid physics, interactive simulator, industrial design, and Rev 1.0 engineering specification. Part II: Value-engineered SKU architecture, unit economics, and complete Kickstarter launch kit." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230284c7'/%3E%3Cpath d='M16 5v22M7 10.5l18 11M25 10.5l-18 11' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -259,14 +259,14 @@
     }
 
     .header-inner {
-      max-width: var(--container-max);
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 1.25rem;
+      padding: 0 1rem;
       min-height: var(--header-height);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.65rem;
     }
 
     .brand {
@@ -318,7 +318,7 @@
     .site-nav {
       display: flex;
       align-items: center;
-      gap: 0.15rem;
+      gap: 0.12rem;
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
@@ -330,10 +330,10 @@
     }
 
     .nav-link {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 550;
       color: var(--muted);
-      padding: 0.38rem 0.62rem;
+      padding: 0.36rem 0.5rem;
       border-radius: var(--radius-xs);
       white-space: nowrap;
       transition: color 0.15s ease, background-color 0.15s ease;
@@ -349,6 +349,37 @@
       color: var(--accent);
       background: var(--accent-soft);
       font-weight: 650;
+    }
+
+    .nav-link-accent {
+      color: var(--success);
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius-pill);
+      padding: 0.3rem 0.68rem;
+      margin-left: 0.22rem;
+      font-weight: 650;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .nav-link-accent:hover {
+      color: var(--success);
+      background: var(--success-soft);
+      border-color: var(--success);
+      text-decoration: none;
+    }
+
+    .nav-link-accent.active {
+      color: #ffffff;
+      background: var(--success);
+      border-color: var(--success);
+      box-shadow: 0 2px 8px var(--success-soft);
+    }
+
+    [data-theme="dark"] .nav-link-accent.active {
+      color: #052e16;
+      background: var(--success);
+      border-color: var(--success);
     }
 
     .header-controls {
@@ -1123,6 +1154,500 @@
     }
 
     /* ==========================================================================
+       12B. PART II: CROWDFUNDING STRATEGY & KICKSTARTER LAUNCH KIT DESIGN SYSTEM
+       ========================================================================== */
+    #code.section {
+      border-bottom: none;
+      padding-bottom: 1.25rem;
+    }
+
+    #crowdfunding.section {
+      padding-top: 0.65rem;
+    }
+
+    /* Part I -> Part II Architectural Transition Divider */
+    .part-transition {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.25rem 0 1.75rem;
+    }
+
+    .part-transition-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-strong), var(--success-border));
+    }
+
+    .part-transition-line:last-child {
+      background: linear-gradient(90deg, var(--success-border), var(--border-strong), transparent);
+    }
+
+    .part-transition-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.45rem 1.05rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--success-border);
+      box-shadow: var(--shadow-xs);
+      text-align: center;
+    }
+
+    .part-transition-tag {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent), var(--success));
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--radius-pill);
+    }
+
+    [data-theme="dark"] .part-transition-tag {
+      color: #052e16;
+    }
+
+    .part-transition-text {
+      font-size: 0.8rem;
+      font-weight: 650;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    /* Landmark Part II Header Card (.part-banner / .cf-hero-banner) */
+    .part-banner,
+    .cf-hero-banner {
+      position: relative;
+      border-radius: calc(var(--radius-lg) + 2px);
+      padding: 2rem 2.15rem;
+      margin: 0.5rem 0 1.65rem;
+      border: 1.5px solid transparent;
+      background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        linear-gradient(135deg, var(--accent), var(--success)) border-box;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .part-banner::before,
+    .cf-hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(640px circle at 100% 0%, var(--success-soft), transparent 58%),
+        radial-gradient(640px circle at 0% 100%, var(--accent-soft), transparent 58%);
+      z-index: 0;
+    }
+
+    .part-banner > *,
+    .cf-hero-banner > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .part-banner h1,
+    .cf-hero-banner h1,
+    .part-banner h2,
+    .cf-hero-banner h2 {
+      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.032em;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Pill Sub-Navigation (.cf-subnav) */
+    .cf-subnav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.55rem 0.75rem;
+      margin: 1.15rem 0 1.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .cf-subnav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cf-subnav ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.42rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cf-subnav li {
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .cf-subnav-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 0 0.4rem 0 0.35rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cf-subnav a,
+    .cf-subnav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.82rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .cf-subnav a:hover,
+    .cf-subnav-link:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      text-decoration: none;
+    }
+
+    .cf-subnav a.active,
+    .cf-subnav-link.active {
+      color: var(--success);
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      font-weight: 680;
+    }
+
+    /* Reward Pricing Tier Grid & Cards (.tier-grid & .tier-card) */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 1.15rem;
+      margin: 1.35rem 0 1.75rem;
+    }
+
+    .tier-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+
+    .tier-card + .tier-card {
+      margin-top: 0;
+    }
+
+    .tier-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .tier-card.featured,
+    .tier-card.recommended {
+      border: 1.5px solid var(--success);
+      box-shadow: 0 0 0 3px var(--success-soft), var(--shadow-md);
+      background: linear-gradient(180deg, var(--success-soft) 0%, var(--surface) 84px);
+    }
+
+    .tier-eyebrow,
+    .tier-kicker,
+    .tier-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .tier-card.featured .tier-eyebrow,
+    .tier-card.featured .tier-kicker,
+    .tier-card.featured .tier-tag {
+      color: var(--success);
+    }
+
+    .tier-title,
+    .tier-name,
+    .tier-card h3,
+    .tier-card h4 {
+      font-size: 1.1rem;
+      font-weight: 750;
+      color: var(--text);
+      margin: 0 0 0.35rem 0;
+    }
+
+    .tier-price-row,
+    .tier-pricing {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.6rem;
+      margin: 0.4rem 0 0.75rem;
+    }
+
+    .tier-price,
+    .price-tag {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-msrp,
+    .msrp-strike,
+    .tier-card del,
+    .tier-card s {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .savings-badge,
+    .tier-save,
+    .tier-discount {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0.28rem 0.58rem;
+      border-radius: var(--radius-pill);
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+      white-space: nowrap;
+    }
+
+    .tier-desc,
+    .tier-subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+
+    .tier-features,
+    .tier-list,
+    .tier-card ul {
+      margin: 0.5rem 0 0.95rem;
+      padding-left: 1.2rem;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.52;
+    }
+
+    .tier-card li {
+      margin-bottom: 0.36rem;
+    }
+
+    .tier-footer,
+    .tier-meta {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.79rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    /* Editorial Kickstarter Campaign Story Preview (.ks-preview-frame & .ks-progress-bar) */
+    .ks-preview-frame {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin: 1.4rem 0 1.75rem;
+      position: relative;
+    }
+
+    .ks-preview-frame::before {
+      content: "";
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, #059669 0%, #10b981 58%, var(--accent) 100%);
+    }
+
+    .ks-topbar,
+    .ks-preview-topbar,
+    .ks-preview-header,
+    .ks-browser-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+      padding: 0.75rem 1.4rem;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .ks-campaign-header,
+    .ks-hero-header {
+      padding: 1.6rem 1.75rem 1.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ks-preview-body,
+    .ks-story-body,
+    .ks-story-content {
+      padding: 1.65rem 1.75rem;
+    }
+
+    .ks-funding-card,
+    .ks-funding-box,
+    .ks-funding-strip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+    }
+
+    .ks-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-3);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin: 0.55rem 0;
+    }
+
+    .ks-progress-bar {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #059669, #10b981);
+      overflow: hidden;
+      transition: width 0.3s ease;
+    }
+
+    .ks-progress-bar:has(> *) {
+      width: 100%;
+      background: var(--surface-3);
+      margin: 0.55rem 0;
+    }
+
+    .ks-progress-bar > * {
+      display: block;
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #059669, #10b981);
+    }
+
+    .ks-trust-pills,
+    .ks-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.85rem 0;
+    }
+
+    .ks-story-section,
+    .ks-story-block {
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ks-story-section:first-child,
+    .ks-story-block:first-child {
+      padding-top: 0;
+    }
+
+    .ks-story-section:last-child,
+    .ks-story-block:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* 2x2 Kickstarter Visual Asset Gallery (.asset-grid) */
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin: 1.4rem 0 1.75rem;
+    }
+
+    .asset-grid .figure-card,
+    .asset-grid .card,
+    .asset-grid .asset-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .asset-grid .figure-card figcaption {
+      flex: 1;
+    }
+
+    /* Document Header Row aligning titles with .copy-btn (.doc-header-row) */
+    .doc-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .doc-header-row h2,
+    .doc-header-row h3,
+    .doc-header-row h4 {
+      margin: 0;
+    }
+
+    .doc-header-row .copy-btn {
+      flex-shrink: 0;
+    }
+
+    :where(input[type="range"]) {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
        13. RESPONSIVE & PRINT RULES
        ========================================================================== */
     @media (max-width: 960px) {
@@ -1140,10 +1665,14 @@
         padding-top: 0.45rem;
         margin-top: 0.2rem;
       }
+      .part-banner,
+      .cf-hero-banner {
+        padding: 1.55rem 1.5rem;
+      }
     }
 
     @media (max-width: 680px) {
-      .grid-2, .grid-3, .grid-4 {
+      .grid-2, .grid-3, .grid-4, .asset-grid, .tier-grid {
         grid-template-columns: 1fr;
       }
       .report-main {
@@ -1151,6 +1680,27 @@
       }
       .section {
         padding: 2rem 0;
+      }
+      .part-banner,
+      .cf-hero-banner {
+        padding: 1.3rem 1.15rem;
+      }
+      .ks-campaign-header,
+      .ks-hero-header,
+      .ks-preview-body,
+      .ks-story-body,
+      .ks-story-content {
+        padding: 1.2rem 1.1rem;
+      }
+      .cf-subnav {
+        border-radius: var(--radius-md);
+      }
+      .part-transition {
+        gap: 0.5rem;
+      }
+      .part-transition-pill {
+        border-radius: var(--radius-md);
+        padding: 0.5rem 0.8rem;
       }
       details.deep-dive > summary {
         flex-wrap: wrap;
@@ -1165,14 +1715,14 @@
     }
 
     @media print {
-      .site-header, .depth-toggle, .unit-toggle, .theme-btn, .copy-btn {
+      .site-header, .depth-toggle, .unit-toggle, .theme-btn, .copy-btn, .cf-subnav {
         display: none !important;
       }
       body {
         background: #ffffff;
         color: #0f172a;
       }
-      .card, .figure-card, details.deep-dive {
+      .card, .tier-card, .figure-card, .ks-preview-frame, details.deep-dive {
         box-shadow: none;
         break-inside: avoid;
       }
@@ -1182,7 +1732,7 @@
 <body>
   <header class="site-header" role="banner">
     <div class="header-inner">
-      <a href="#overview" class="brand" aria-label="CryoCollar Engineering Analysis">
+      <a href="#overview" class="brand" aria-label="CryoCollar Engineering Analysis and Kickstarter Launch Kit">
         <span class="brand-mark" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17"/>
@@ -1191,7 +1741,7 @@
         </span>
         <span class="brand-text">
           <span class="brand-name">CryoCollar</span>
-          <span class="brand-sub">Engineering Analysis</span>
+          <span class="brand-sub">Engineering &amp; Launch Kit</span>
         </span>
       </a>
 
@@ -1203,6 +1753,7 @@
         <a class="nav-link" href="#tradeoffs">Trade-Offs</a>
         <a class="nav-link" href="#spec">Spec</a>
         <a class="nav-link" href="#code">Code</a>
+        <a class="nav-link nav-link-accent" href="#crowdfunding">Kickstarter Kit</a>
       </nav>
 
       <div class="header-controls">
@@ -1233,12 +1784,23 @@
     <!-- {{SECTIONS_PART_1}} -->
     <!-- {{SIMULATOR_SECTION}} -->
     <!-- {{SECTIONS_PART_2}} -->
+
+    <div class="part-transition" role="separator" aria-label="Transition from Part I Engineering Analysis to Part II Kickstarter Launch Kit">
+      <div class="part-transition-line" aria-hidden="true"></div>
+      <div class="part-transition-pill">
+        <span class="part-transition-tag">Part II</span>
+        <span class="part-transition-text">Commercialization, Low-Cost SKU Architecture &amp; Kickstarter Launch Kit</span>
+      </div>
+      <div class="part-transition-line" aria-hidden="true"></div>
+    </div>
+
+    <!-- {{CROWDFUNDING_SECTION}} -->
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div><strong>CryoCollar Pro (Rev 1.0)</strong> — First-Principles Thermo-Fluid &amp; Product Architecture Report</div>
-      <div>100% Self-Contained Offline Engineering Whitepaper &amp; Interactive Simulator</div>
+      <div><strong>CryoCollar (Rev 1.0)</strong> — Part I: First-Principles Thermo-Fluid Engineering &amp; Part II: Complete Kickstarter Launch Kit</div>
+      <div>100% Self-Contained Offline Engineering Whitepaper, Simulator &amp; Crowdfunding Suite</div>
     </div>
   </footer>
 
@@ -1313,21 +1875,19 @@
         return out;
       }
 
-      function convertRangeOrSingle(rawNum, fn, dec) {
-        var rangeRe = /^((?:[~≈≤≥]\s*)?)([+\-\u2212]?\d[\d,.]*)\s*([–\-×↔]|to|vs\.)\s*([+\-\u2212]?\d[\d,.]*)$/;
-        var m = rawNum.match(rangeRe);
-        if (m) {
-          var prefix = m[1] || '';
-          var a = parseNum(m[2]);
-          var sep = m[3] === 'to' ? ' to ' : (m[3] === 'vs.' ? ' vs. ' : (m[3] === '×' ? ' × ' : (m[3] === '↔' ? ' ↔ ' : '–')));
-          var b = parseNum(m[4]);
-          var signA = m[2].charAt(0) === '+';
-          var signB = m[4].charAt(0) === '+';
-          return prefix + fmtSmart(fn(a), dec, signA) + sep + fmtSmart(fn(b), dec, signB);
-        }
+      function hasBlockedPrefix(str, offset) {
+        if (!offset || offset <= 0) return false;
+        var prev = str.charAt(offset - 1);
+        if (/[$€£¥:#A-Za-z0-9_.]/.test(prev)) return true;
+        var lookback = str.slice(Math.max(0, offset - 4), offset);
+        if (/[$€£¥]\s*$/.test(lookback)) return true;
+        return false;
+      }
+
+      function convertSingleNum(rawSingle, fn, dec) {
         var singleRe = /^((?:[~≈≤≥]\s*)?)([+\-\u2212]?\d[\d,.]*)$/;
-        var s = rawNum.match(singleRe);
-        if (!s) return rawNum;
+        var s = rawSingle.trim().match(singleRe);
+        if (!s) return rawSingle;
         var pfx = s[1] || '';
         var n = parseNum(s[2]);
         var hasPlus = s[2].charAt(0) === '+';
@@ -1338,103 +1898,141 @@
         return pfx + res;
       }
 
+      function convertRangeOrSingle(rawNum, fn, dec) {
+        if (rawNum.indexOf('×') !== -1) {
+          var dimParts = rawNum.split(/\s*×\s*/);
+          if (dimParts.length >= 2) {
+            return dimParts.map(function (p) {
+              var pVal = Math.abs(parseNum(p));
+              var pDec = dec !== undefined ? dec : (pVal < 2 ? 3 : 2);
+              return convertSingleNum(p, fn, pDec);
+            }).join(' × ');
+          }
+        }
+        var rangeRe = /^((?:[~≈≤≥]\s*)?)([+\-\u2212]?\d[\d,.]*)\s*([–\-↔]|to|vs\.)\s*([+\-\u2212]?\d[\d,.]*)$/;
+        var m = rawNum.match(rangeRe);
+        if (m) {
+          var prefix = m[1] || '';
+          var a = parseNum(m[2]);
+          var sep = m[3] === 'to' ? ' to ' : (m[3] === 'vs.' ? ' vs. ' : (m[3] === '↔' ? ' ↔ ' : '–'));
+          var b = parseNum(m[4]);
+          var signA = m[2].charAt(0) === '+';
+          var signB = m[4].charAt(0) === '+';
+          return prefix + fmtSmart(fn(a), dec, signA) + sep + fmtSmart(fn(b), dec, signB);
+        }
+        return convertSingleNum(rawNum, fn, dec);
+      }
+
       function convertTextToImperial(text) {
         if (!text || !/\d/.test(text)) return text;
-        var NUM = '(?:(?:[~≈≤≥]\\s*)?[+\\-\\u2212]?\\d[\\d,.]*(?:\\s*(?:[–\\-×↔]|to|vs\\.)\\s*[+\\-\\u2212]?\\d[\\d,.]*)?)';
+        // Scalar ranges exclude '×' so counts like "18 × 20 mL" convert only "20 mL" -> "18 × 0.68 fl oz"
+        var NUM = '(?:(?:[~≈≤≥]\\s*)?[+\\-\\u2212]?\\d[\\d,.]*(?:\\s*(?:[–\\-↔]|to|vs\\.)\\s*[+\\-\\u2212]?\\d[\\d,.]*)?)';
+        // Linear dimensions (mm, m) support 2D/3D "56 × 88 mm" or "30 × 30 × 3.8 mm"
+        var NUM_DIM = '(?:(?:[~≈≤≥]\\s*)?[+\\-\\u2212]?\\d[\\d,.]*(?:\\s*(?:[–\\-×↔]|to|vs\\.)\\s*[+\\-\\u2212]?\\d[\\d,.]*){0,2})';
         var SP = '[\\s\\u00a0\\u2009]*';
+        var SP_REQ = '[\\s\\u00a0\\u2009]+';
         var out = text;
 
+        function repl(re, converter) {
+          out = out.replace(re, function (full, n, offset, str) {
+            if (hasBlockedPrefix(str, offset)) return full;
+            return converter(n, full);
+          });
+        }
+
         // 1. Compound thermal/fluid units first (longest match first)
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'J/\\(kg[·•]K\\)', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'J/\\(kg[·•]K\\)', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 0.000238846; }, 2) + '\u2009BTU/(lb·°F)';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'J/\\(g[·•]K\\)', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'J/\\(g[·•]K\\)', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 0.238846; }, 3) + '\u2009BTU/(lb·°F)';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + '(?:W/\\(m²[·•]K\\)|W/m²K)', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + '(?:W/\\(m²[·•]K\\)|W/m²K)', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 0.17611; }, 0) + '\u2009BTU/(h·ft²·°F)';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + '(?:W/\\(m[·•]K\\)|W/m[·•]K)', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + '(?:W/\\(m[·•]K\\)|W/m[·•]K)', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 0.577789; }, 2) + '\u2009BTU/(h·ft·°F)';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'kJ/kg(?![A-Za-z])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'kJ/kg(?![A-Za-z])', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 0.429923; }, 1) + '\u2009BTU/lb';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'kg/m³', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'kg/m³', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 0.062428; }, 1) + '\u2009lb/ft³';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'g/cm³', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'g/cm³', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 62.428; }, 1) + '\u2009lb/ft³';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'W/K(?![A-Za-z])', 'g'), function (_, n) {
-          var dec = parseNum(n) < 1 ? 3 : 1;
+        repl(new RegExp('(' + NUM + ')' + SP + 'W/K(?![A-Za-z])', 'g'), function (n) {
+          var dec = Math.abs(parseNum(n)) < 1 ? 3 : 1;
           return convertRangeOrSingle(n, function (v) { return v * 1.89563; }, dec) + '\u2009BTU/(h·°F)';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'K/W(?![A-Za-z])', 'g'), function (_, n) {
-          var dec = parseNum(n) < 0.05 ? 4 : 3;
+        repl(new RegExp('(' + NUM + ')' + SP + 'K/W(?![A-Za-z])', 'g'), function (n) {
+          var dec = Math.abs(parseNum(n)) < 0.05 ? 4 : 3;
           return convertRangeOrSingle(n, function (v) { return v * 0.527528; }, dec) + '\u2009°F·h/BTU';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'mL/s(?![A-Za-z])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'mL/s(?![A-Za-z])', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v / 29.5735; }, 2) + '\u2009fl oz/s';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'm/s(?![A-Za-z])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'm/s(?![A-Za-z])', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 3.28084; }, 2) + '\u2009ft/s';
         });
 
         // 2. Temperature deltas phrased as "X °C colder/warmer" or "only X °C" before absolute °C
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + '°C(\\s+(?:colder|warmer))', 'gi'), function (_, n, tail) {
+        out = out.replace(new RegExp('(' + NUM + ')' + SP + '°C(\\s+(?:colder|warmer))', 'gi'), function (full, n, tail, offset, str) {
+          if (hasBlockedPrefix(str, offset)) return full;
           return convertRangeOrSingle(n, function (v) { return v * 1.8; }, 1) + '\u2009°F' + tail;
         });
-        out = out.replace(new RegExp('(only\\s+)(' + NUM + ')' + SP + '°C(?![A-Za-z])', 'gi'), function (_, lead, n) {
+        out = out.replace(new RegExp('(only\\s+)(' + NUM + ')' + SP + '°C(?![A-Za-z])', 'gi'), function (full, lead, n, offset, str) {
+          if (hasBlockedPrefix(str, offset + lead.length)) return full;
           return lead + convertRangeOrSingle(n, function (v) { return v * 1.8; }, 1) + '\u2009°F';
         });
 
         // 3. Absolute temperatures (°C -> °F)
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + '°C(?![A-Za-z])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + '°C(?![A-Za-z])', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 1.8 + 32; }, 1) + '\u2009°F';
         });
 
-        // 4. Temperature differences (K -> °F)
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'K(?![A-Za-z/])', 'g'), function (_, n) {
+        // 4. Temperature differences (K -> °F); require whitespace so $112K / 4K / 10K never match
+        repl(new RegExp('(' + NUM + ')' + SP_REQ + 'K(?![A-Za-z/])', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 1.8; }, 1) + '\u2009°F';
         });
 
         // 5. Area, length, roughness, volume, pressure, energy, mass
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'cm²', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'cm²', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v / 6.4516; }, 1) + '\u2009in²';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'mm(?![A-Za-z])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM_DIM + ')' + SP + 'mm(?![A-Za-z])', 'g'), function (n) {
           var v0 = Math.abs(parseNum(n));
-          var dec = v0 < 2 ? 3 : 2;
+          var dec = n.indexOf('×') !== -1 ? undefined : (v0 < 2 ? 3 : 2);
           return convertRangeOrSingle(n, function (v) { return v / 25.4; }, dec) + '\u2009in';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + '[μµ]m(?![A-Za-z])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + '[μµ]m(?![A-Za-z])', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 39.3701; }, 1) + '\u2009µin';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'mL(?![A-Za-z/])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'mL(?![A-Za-z/])', 'g'), function (n) {
           var v0 = Math.abs(parseNum(n));
           var dec = v0 >= 50 ? 1 : 2;
           return convertRangeOrSingle(n, function (v) { return v / 29.5735; }, dec) + '\u2009fl oz';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'kPa(?![A-Za-z])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'kPa(?![A-Za-z])', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 0.145038; }, 2) + '\u2009psi';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'kJ(?![A-Za-z/])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'kJ(?![A-Za-z/])', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 0.947817; }, 1) + '\u2009BTU';
         });
-        out = out.replace(new RegExp('(' + NUM + ')[\\s\\u00a0\\u2009]+J(?![A-Za-z/])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP_REQ + 'J(?![A-Za-z/])', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 0.000947817; }, 2) + '\u2009BTU';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'kg(?![A-Za-z/])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'kg(?![A-Za-z/])', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 2.20462; }, 1) + '\u2009lb';
         });
-        out = out.replace(new RegExp('(' + NUM + ')' + SP + 'g(?![A-Za-z/])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM + ')' + SP + 'g(?![A-Za-z/])', 'g'), function (n) {
           var v0 = Math.abs(parseNum(n));
           var dec = v0 < 30 ? 2 : 1;
           return convertRangeOrSingle(n, function (v) { return v / 28.3495; }, dec) + '\u2009oz';
         });
         // Meters only when separated by whitespace (never matches "4m" or "7m" minutes)
-        out = out.replace(new RegExp('(' + NUM + ')[\\s\\u00a0\\u2009]+m(?![A-Za-z/²³])', 'g'), function (_, n) {
+        repl(new RegExp('(' + NUM_DIM + ')' + SP_REQ + 'm(?![A-Za-z/²³])', 'g'), function (n) {
           return convertRangeOrSingle(n, function (v) { return v * 3.28084; }, 1) + '\u2009ft';
         });
 
@@ -1451,7 +2049,7 @@
           if (!node) return;
           if (node.nodeType === 1) {
             var tag = node.tagName ? node.tagName.toUpperCase() : '';
-            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'PRE' || tag === 'CODE') return;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'PRE' || tag === 'CODE' || tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
             if (node.id === 'simulator' || node.id === 'code') return;
             if (node.classList && node.classList.contains('no-unit-convert')) return;
             for (var i = 0; i < node.childNodes.length; i++) {
@@ -1585,42 +2183,74 @@
         }
       });
 
-      function setActiveNav(id) {
-        if (!navMap[id]) return;
-        navLinks.forEach(function (link) {
-          var match = link === navMap[id];
-          link.classList.toggle('active', match);
-          if (match) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
+      var cfSubLinks = Array.prototype.slice.call(document.querySelectorAll('.cf-subnav a[href^="#"]'));
+      var cfSubMap = {};
+      cfSubLinks.forEach(function (link) {
+        var href = link.getAttribute('href') || '';
+        if (href.charAt(0) === '#') {
+          cfSubMap[href.slice(1)] = link;
+        }
+      });
+
+      function resolveNavKey(id) {
+        if (!id) return null;
+        if (navMap[id]) return id;
+        if (id === 'mechanical' && navMap['design']) return 'design';
+        if ((id === 'crowdfunding' || id.indexOf('cf-') === 0) && navMap['crowdfunding']) return 'crowdfunding';
+        return null;
       }
 
-      var observedSections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+      function setActiveNav(id, rawSectionId) {
+        if (navMap[id]) {
+          navLinks.forEach(function (link) {
+            var match = link === navMap[id];
+            link.classList.toggle('active', match);
+            if (match) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        }
+        if (cfSubLinks.length) {
+          cfSubLinks.forEach(function (link) {
+            var match = !!(rawSectionId && cfSubMap[rawSectionId] === link);
+            link.classList.toggle('active', match);
+          });
+        }
+      }
+
+      var rawObserved = Array.prototype.slice.call(
+        document.querySelectorAll('main section[id], main [id="crowdfunding"], main [id^="cf-"]')
+      );
+      var seenIds = {};
+      var observedSections = rawObserved.filter(function (el) {
+        if (!el.id || seenIds[el.id]) return false;
+        if (!resolveNavKey(el.id)) return false;
+        seenIds[el.id] = true;
+        return true;
+      });
+
       if ('IntersectionObserver' in window && observedSections.length) {
-        var visibleRatios = {};
+        var visibleHeights = {};
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             var id = entry.target.id;
-            // Map #mechanical into #design nav tab if present
-            var navKey = navMap[id] ? id : (id === 'mechanical' && navMap['design'] ? 'design' : null);
-            if (!navKey) return;
-            visibleRatios[id] = entry.isIntersecting ? entry.intersectionRatio : 0;
+            if (!resolveNavKey(id)) return;
+            visibleHeights[id] = entry.isIntersecting ? entry.intersectionRect.height : 0;
           });
           var bestId = null;
           var bestScore = 0;
-          Object.keys(visibleRatios).forEach(function (id) {
-            if (visibleRatios[id] > bestScore) {
-              bestScore = visibleRatios[id];
+          Object.keys(visibleHeights).forEach(function (id) {
+            if (visibleHeights[id] > bestScore) {
+              bestScore = visibleHeights[id];
               bestId = id;
             }
           });
           if (bestId) {
-            var targetKey = navMap[bestId] ? bestId : (bestId === 'mechanical' ? 'design' : bestId);
-            setActiveNav(targetKey);
+            var targetKey = resolveNavKey(bestId);
+            if (targetKey) setActiveNav(targetKey, bestId);
           }
         }, {
           rootMargin: '-18% 0px -58% 0px',
-          threshold: [0, 0.1, 0.25, 0.5, 0.75]
+          threshold: [0, 0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1]
         });
 
         observedSections.forEach(function (sec) {
